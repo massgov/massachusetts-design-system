@@ -14,8 +14,8 @@
 }
 
 #storybook-docs .mds-main-navigation-guidance h4 {
-  font-size: var(--mds-text-heading-font-size-xs);
-  line-height: var(--mds-text-heading-line-height-xs);
+  font-size: var(--mds-text-heading-font-size-sm);
+  line-height: var(--mds-text-heading-line-height-sm);
 }
 
 #storybook-docs .mds-main-navigation-guidance li + li {

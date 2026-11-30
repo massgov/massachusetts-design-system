@@ -7,6 +7,11 @@ import { renderUtilityNav } from '../../utils/component-renderers.js';
 import { controlCategories } from '../../utils/controlCategories.js';
 import './utility-nav.examples.css';
 
+const utilityNavStoryDefaults = {
+  ...utilityNavDefaults,
+  navigationType: 'none'
+};
+
 function createPreview(html, className = '') {
   const preview = document.createElement('div');
 
@@ -24,17 +29,6 @@ function renderPlayground(args) {
 }
 
 const utilityNavExamples = [
-  {
-    label: 'Default',
-    args: utilityNavDefaults
-  },
-  {
-    label: 'Hamburger menu only',
-    args: {
-      ...utilityNavDefaults,
-      actionButtons: []
-    }
-  },
   {
     label: 'Utility buttons only',
     args: {
@@ -73,7 +67,7 @@ function renderAllExamples() {
 const utilityNavControls = {
   navigationType: {
     control: 'select',
-    options: ['menu', 'home-link', 'none'],
+    options: ['home-link', 'none'],
     table: {
       category: controlCategories.design
     }
@@ -111,7 +105,7 @@ const meta = {
   title: 'Components/Utility Navigation',
   render: renderPlayground,
   argTypes: utilityNavControls,
-  args: utilityNavDefaults,
+  args: utilityNavStoryDefaults,
   parameters: {
     layout: 'fullscreen'
   }
@@ -120,7 +114,7 @@ const meta = {
 export default meta;
 
 export const Playground = {
-  args: utilityNavDefaults
+  args: utilityNavStoryDefaults
 };
 
 

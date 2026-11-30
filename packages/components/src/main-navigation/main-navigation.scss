@@ -75,7 +75,7 @@
   }
 
   &__parent {
-    @include mixins.text("label-lg");
+    @include mixins.text("body-lg");
 
     display: flex;
     align-items: center;

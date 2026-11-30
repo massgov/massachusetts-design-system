@@ -6,7 +6,7 @@ import './main-navigation.guidance.css';
 
 <div className="mds-main-navigation-guidance">
 
-# Main navigation guidance
+# Main menu guidance
 
 ---
 
@@ -16,13 +16,13 @@ import './main-navigation.guidance.css';
 
 #### Do
 
-- Use short (recommended: 30 character max), descriptive labels that help people understand the destination or group of destinations
-- Keep navigation parent links to the highest priority links or groupings (recommended: 6 max)
-- Give child items distinct labels so people can tell the destinations apart
+- Use short, descriptive labels that help people understand a destination or group of destinations
+- Keep main menu items focused on the site's primary destinations and groups
+- Give sub menu items distinct labels so people can tell destinations apart
 
 #### Don’t
 
-- Don't use labels that make a destination difficult to distinguish from other navigation items
+- Use vague or similar labels that make destinations difficult to distinguish
 
 ---
 
@@ -32,22 +32,21 @@ import './main-navigation.guidance.css';
 
 #### When to use
 
-- Use the navigation bar for the main sections of a website or application
-- Use a parent without children when selecting the item should take people directly to a destination
-- Use a parent with children to group related destinations in a submenu. The parent opens the submenu and does not navigate to a separate destination
+- Use Horizontal when main menu items need to appear in a row
+- Use Stacked when main menu items need to appear vertically, including in narrower layouts
+- Use a main menu item with sub menu items to group related destinations; selecting it opens the submenu instead of navigating to a separate landing page
+- Use a main menu item without sub menu items when selecting it should navigate directly to a destination
 
 #### When not to use
 
-- Don't use the navigation bar for utility actions or tools that are separate from the site's main information hierarchy. Use [Utility navigation](?path=/docs/components-utility-navigation--overview) for global utilities that need to remain available alongside the main navigation.
-- Don't use the navigation bar to move between sections within a single page.
+- Don't use the main menu for personalization controls outside the site's primary navigation; use [Utility navigation](?path=/docs/components-utility-navigation--overview) instead
+- Don't use the main menu to move between sections within a single page
 
 ### Responsive behavior
 
-- On desktop, navigation items appear horizontally. A parent with children opens a submenu over the page content
-- People can open a submenu by hovering over or activating its parent item
-- On smaller screens, navigation items appear vertically in a menu over the page content, with a scrim behind the menu
-- A parent with children expands to show its child items inline
-- When the current page is a child item, its parent starts expanded so people can see the current location within the navigation hierarchy
+- Horizontal and Stacked can be used independently or together as part of a responsive layout
+- When the layout changes from Horizontal to Stacked, sub menu items change from a dropdown to an expanded list beneath their main menu item
+- In Stacked, the main menu item containing the current sub menu item starts expanded so people can see their location in the navigation
 
 ---
 
@@ -55,24 +54,27 @@ import './main-navigation.guidance.css';
 
 ### Mouse control
 
-- People can open a submenu by hovering over or clicking a parent with children
-- People can select a child item to navigate to its destination
-- The current location remains visually distinct when someone hovers over another navigation item
+- Clicking a main menu item with sub menu items opens its submenu
+- Clicking a main menu item without sub menu items, or a sub menu item, navigates to the selected destination
+- Clicking elsewhere on the page closes the open submenu and removes focus from the main menu item that opened it
 
 ### Touch control
 
-- People can tap a parent with children to expand or collapse its child items
-- People can tap a parent without children or a child item to navigate to its destination
+- Tapping a main menu item opens its submenu or navigates directly, depending on whether it has sub menu items
+- Tapping a sub menu item navigates to its destination
+- Tapping elsewhere on the page closes the open submenu and removes focus from the main menu item that opened it
 
 ### Keyboard control
 
-- People can move through the interactive navigation items in a logical order using the keyboard
+- Tab and Shift+Tab move focus through the navigation items
+- Enter or Space on a focused main menu item with sub menu items opens its submenu and moves focus to the first sub menu item
+- Enter or Space on a focused main menu item without sub menu items, or a focused sub menu item, navigates to its destination
+- Escape closes an open submenu and removes focus from the main menu
 
 ### Assistive technology
 
-- The navigation structure should communicate which items navigate directly and which parent items expose child destinations.
-- People using assistive technology can identify which items navigate to a destination and which parent items open a submenu
-- People using assistive technology can identify the current destination and the relationship between parent and child items
+- People using assistive technology can distinguish main menu items that navigate directly to a destination from those that open a submenu
+- People using assistive technology can identify the current destination and understand how sub menu items relate to their main menu item
 
 ---
 
@@ -80,9 +82,9 @@ import './main-navigation.guidance.css';
 
 <div>
 
-[Menu](?path=/docs/components-menu--guidance) — Use the Menu guidance for decisions specific to the submenu displayed by a parent with children.
+[Dropdown menu](?path=/docs/components-menu--guidance) — see its guidance for decisions specific to the submenu opened by a main menu item
 
-[Utility navigation](?path=/docs/components-utility-navigation--overview) — Use utility navigation for global tools and utilities that sit outside the site's primary information hierarchy.
+[Utility navigation](?path=/docs/components-utility-navigation--overview) — use for global utilities and personalization controls outside the site's primary navigation
 
 </div>
 

@@ -15,7 +15,7 @@ function renderPlayground(args) {
 }
 
 export default {
-  title: 'Components/Main Navigation',
+  title: 'Components/Main Menu',
   render: renderPlayground,
   args: mainNavigationDefaults,
   parameters: { layout: 'fullscreen' },

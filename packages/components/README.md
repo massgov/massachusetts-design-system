@@ -111,7 +111,7 @@ When adding a new component, keep its distributable files in `dist/<component>/`
 - `dist/<component>/<component>.html`
 - `dist/<component>/<component>.twig`
 
-## Main navigation
+## Main menu
 
 Render `main-navigation.twig` using the defaults and options from
 `src/main-navigation/main-navigation.data.js`. The `Responsive` variant is
