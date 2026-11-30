@@ -53,6 +53,7 @@ const textInputControls = {
     table: { category: controlCategories.content }
   },
   detailsContent: {
+    if: { arg: 'detailsText', truthy: true },
     control: 'text',
     description: 'Supports rich text.',
     table: { category: controlCategories.content }
