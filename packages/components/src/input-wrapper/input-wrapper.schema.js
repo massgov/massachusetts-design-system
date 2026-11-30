@@ -7,6 +7,5 @@ export const inputWrapperSchema = {
   detailsContent: { type: 'string', default: '' },
   error: { type: 'boolean', default: false },
   errorMessage: { type: 'string', default: 'There is an error' },
-  disabled: { type: 'boolean', default: false },
-  controlMarkup: { type: 'string', default: '' },
+  disabled: { type: 'boolean', default: false }
 };

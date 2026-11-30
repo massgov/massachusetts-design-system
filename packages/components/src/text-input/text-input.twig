@@ -30,8 +30,22 @@
 {% endif %}
 {% set textInputAttributeExclusions = ['aria-describedby', 'aria-invalid', 'class', 'disabled', 'id', 'name', 'placeholder', 'required', 'type'] %}
 
-{% set textInputControlMarkup %}
-<div class="mds-text-input">
+{%
+  embed 'input-wrapper.twig' with {
+    id: textInputId,
+    label: textInputLabel,
+    labelPosition: 'above',
+    required: textInputRequired,
+    helpText: textInputHelpText,
+    detailsText: textInputDetailsText,
+    detailsContent: textInputDetailsContent,
+    error: textInputError,
+    errorMessage: textInputErrorMessage,
+    disabled: textInputDisabled,
+    htmlAttributes: { class: 'mds-text-input' }
+  }
+%}
+{% block control %}
   <input
     class="{{ textInputClass|e }}"
     id="{{ textInputId|e }}"
@@ -61,22 +75,5 @@
       aria-invalid="true"
     {% endif %}
   >
-</div>
-{% endset %}
-
-{%
-  include 'input-wrapper.twig' with {
-    id: textInputId,
-    label: textInputLabel,
-    labelPosition: 'above',
-    required: textInputRequired,
-    helpText: textInputHelpText,
-    detailsText: textInputDetailsText,
-    detailsContent: textInputDetailsContent,
-    error: textInputError,
-    errorMessage: textInputErrorMessage,
-    disabled: textInputDisabled,
-    controlMarkup: textInputControlMarkup,
-    htmlAttributes: { class: 'mds-text-input' }
-  }
-%}
+{% endblock %}
+{% endembed %}

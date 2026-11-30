@@ -19,8 +19,14 @@
 {% set inputWrapperDisabled = disabled is defined ? disabled : inputWrapperDefaults.disabled %}
 {% set inputWrapperError = (error is defined ? error : inputWrapperDefaults.error) and not inputWrapperDisabled %}
 {% set inputWrapperErrorMessage = errorMessage is defined ? errorMessage : inputWrapperDefaults.errorMessage %}
-{% set inputWrapperControlMarkup = controlMarkup is defined ? controlMarkup : inputWrapperDefaults.controlMarkup %}
+{% set inputWrapperHtmlAttributes = htmlAttributes|default({}) %}
 {% set inputWrapperClass = 'mds-input-wrapper mds-input-wrapper--' ~ inputWrapperLabelPosition ~ (inputWrapperError ? ' mds-input-wrapper--error' : '') ~ (inputWrapperDisabled ? ' mds-input-wrapper--disabled' : '') ~ (inputWrapperHtmlAttributes.class|default('') ? ' ' ~ inputWrapperHtmlAttributes.class : '') %}
+
+{% set inputWrapperControlMarkup %}
+{% block control %}
+  {{ controlMarkup|default('')|raw }}
+{% endblock %}
+{% endset %}
 
 {% set inputWrapperLabelMarkup %}
 <div class="mds-input-wrapper__label-row">

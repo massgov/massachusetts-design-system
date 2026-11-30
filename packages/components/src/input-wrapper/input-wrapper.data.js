@@ -10,5 +10,4 @@ export const inputWrapperExampleData = {
   ...inputWrapperDefaults,
   id: 'example-input',
   helpText: 'Help text goes here',
-  controlMarkup: '<input id="example-input" name="example" type="text" aria-describedby="example-input-help">'
 };
