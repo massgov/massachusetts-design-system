@@ -36,7 +36,7 @@ const textInputControls = {
     table: { category: controlCategories.design }
   },
   errorMessage: {
-    if: { arg: 'error' },
+    if: { arg: 'error', eq: true },
     control: 'text',
     table: { category: controlCategories.design }
   },
