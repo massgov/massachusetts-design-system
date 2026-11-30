@@ -10,7 +10,7 @@
 {% set textInputHelpText = helpText is defined ? helpText : textInputDefaults.helpText %}
 {% set textInputRequired = required|default(textInputDefaults.required) %}
 {% set textInputType = type is defined and type in textInputTypes ? type : textInputDefaults.type %}
-{% set textInputName = name is defined ? name : textInputDefaults.name %}
+{% set textInputName = name is defined ? name : textInputDefaults.name|default('') %}
 {% set textInputDetailsText = detailsText is defined ? detailsText : textInputDefaults.detailsText %}
 {% set textInputDetailsContent = detailsContent is defined ? detailsContent : textInputDefaults.detailsContent %}
 {% set textInputPlaceholder = placeholder is defined ? placeholder : textInputDefaults.placeholder %}
