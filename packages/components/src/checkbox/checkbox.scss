@@ -1,0 +1,171 @@
+@use "pkg:@massds/mds-styles/scss" as mixins;
+@use "../details-toggle/details-toggle";
+@use "../icon/icon";
+
+.mds-checkbox {
+  @include mixins.box-sizing-reset;
+  @include mixins.text("body");
+
+  inline-size: 320px;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--mds-content-brand-neutral-default);
+
+  &__legend {
+    @include mixins.text("label");
+
+    max-inline-size: 100%;
+    margin: 0 0 var(--mds-space-2xs);
+    padding: 0;
+    overflow-wrap: anywhere;
+  }
+
+  &__required {
+    font-size: var(--mds-text-label-font-size-lg);
+    color: var(--mds-content-utility-danger-mid);
+  }
+
+  &__help,
+  &__description,
+  &__error {
+    @include mixins.text("caption");
+
+    color: var(--mds-content-brand-neutral-muted);
+    overflow-wrap: anywhere;
+  }
+
+  &__help {
+    margin-block: calc(var(--mds-space-3xs) * -1) var(--mds-space-2xs);
+  }
+
+  &__details {
+    margin-block-end: var(--mds-space-2xs);
+  }
+
+  &__error {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--mds-space-3xs);
+    margin-block-end: var(--mds-space-2xs);
+    color: var(--mds-content-utility-danger-mid);
+  }
+
+  &__error-icon {
+    display: block;
+    flex: none;
+    padding-block: 1px;
+    line-height: 0;
+  }
+
+  &__option {
+    display: flex;
+    align-items: flex-start;
+    min-block-size: 44px;
+    min-inline-size: 44px;
+    cursor: pointer;
+  }
+
+  &__control {
+    position: relative;
+    display: block;
+    flex: 0 0 44px;
+    inline-size: 44px;
+    block-size: 44px;
+  }
+
+  &__input {
+    appearance: none;
+    display: block;
+    inline-size: 24px;
+    block-size: 24px;
+    margin: 10px;
+    padding: 0;
+    border: 1px solid var(--mds-border-brand-neutral-high);
+    border-radius: var(--mds-radius-xs);
+    background: var(--mds-base-white);
+    cursor: pointer;
+
+    &:checked,
+    &:indeterminate {
+      border-color: var(--mds-border-brand-primary-mid);
+      background: var(--mds-interactive-brand-primary-mid);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--mds-focus-on-light);
+      outline-offset: 1px;
+    }
+
+    &:disabled {
+      border-color: var(--mds-border-brand-neutral-low);
+      background: var(--mds-interactive-brand-neutral-disabled);
+      cursor: not-allowed;
+    }
+  }
+
+  &__mark {
+    position: absolute;
+    inset-block-start: 14px;
+    inset-inline-start: 14px;
+    display: none;
+    inline-size: 16px;
+    block-size: 16px;
+    color: var(--mds-base-white);
+    pointer-events: none;
+    line-height: 0;
+  }
+
+  &__input:checked:not(:indeterminate) ~ &__mark--check,
+  &__input:indeterminate ~ &__mark--mixed {
+    display: block;
+  }
+
+  &__input:disabled ~ &__mark {
+    color: var(--mds-content-brand-neutral-disabled);
+  }
+
+  &--error &__input:not(:disabled) {
+    border-color: var(--mds-border-utility-danger-mid);
+  }
+
+  &__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--mds-space-3xs);
+    min-inline-size: 0;
+    padding-block: var(--mds-space-2xs);
+    overflow-wrap: anywhere;
+  }
+
+  &__option:has(input:disabled) {
+    cursor: not-allowed;
+  }
+
+  &__options--children {
+    padding-inline-start: var(--mds-space-md);
+  }
+
+  &__visually-hidden {
+    @include mixins.visually-hidden;
+  }
+}
+
+@media (forced-colors: active), print {
+  .mds-checkbox .mds-checkbox__input {
+    &,
+    &:enabled,
+    &:disabled {
+      appearance: auto;
+      background: none;
+    }
+  }
+
+  .mds-checkbox .mds-checkbox__control .mds-checkbox__input ~ .mds-checkbox__mark {
+    display: none;
+  }
+
+}

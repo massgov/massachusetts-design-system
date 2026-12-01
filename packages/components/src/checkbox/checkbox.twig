@@ -1,0 +1,149 @@
+{#
+  One Checkbox component renders a single option or a group.
+  Give each instance a unique id; same-name group values submit independently.
+  Initialize after rendering for indeterminate state, parent selection, and group validation.
+  detailsContent accepts trusted rich HTML, as in the Details toggle component.
+#}
+{% set checkboxId = id|default(checkboxDefaults.id) %}
+{% set checkboxName = name|default(checkboxDefaults.name) %}
+{% set checkboxConfiguration = configuration in checkboxOptions.configuration ? configuration : checkboxDefaults.configuration %}
+{% set checkboxLabel = label is defined ? label : checkboxDefaults.label %}
+{% set checkboxHelp = helpText|default('') %}
+{% set checkboxRequired = required is defined ? required : checkboxDefaults.required %}
+{% set checkboxRequiredMessage = requiredMessage|default(checkboxDefaults.requiredMessage) %}
+{% set checkboxDisabled = disabled is defined ? disabled : checkboxDefaults.disabled %}
+{% set checkboxError = error|default('') %}
+{% set checkboxParentLabel = checkboxConfiguration == 'Group' ? parentLabel|default('') : '' %}
+{% set checkboxItems = options is defined and options is iterable ? options : checkboxDefaults.options %}
+{% if checkboxConfiguration == 'Single' %}
+  {% set checkboxItems = checkboxItems|slice(0, 1) %}
+{% endif %}
+{% set checkboxDescriptions = [] %}
+{% if checkboxRequired %}
+  {% set checkboxDescriptions = checkboxDescriptions|merge([checkboxId ~ '-required']) %}
+{% endif %}
+{% if checkboxHelp %}
+  {% set checkboxDescriptions = checkboxDescriptions|merge([checkboxId ~ '-help']) %}
+{% endif %}
+{% if checkboxError %}
+  {% set checkboxDescriptions = checkboxDescriptions|merge([checkboxId ~ '-error']) %}
+{% endif %}
+
+<fieldset
+  class="mds-checkbox{{ checkboxError ? ' mds-checkbox--error' : '' }}"
+  id="{{ checkboxId|e }}"
+  data-mds-checkbox
+  data-required="{{ checkboxRequired ? 'true' : 'false' }}"
+  data-required-message="{{ checkboxRequiredMessage|e }}"
+  {% if checkboxDisabled %}
+    disabled
+  {% endif %}
+  {% if checkboxDescriptions|length %}
+    aria-describedby="{{ checkboxDescriptions|join(' ')|e }}"
+  {% endif %}
+>
+  {% if checkboxLabel %}
+    <legend class="mds-checkbox__legend">
+      {{ checkboxLabel | e }}
+      {% if checkboxRequired -%}
+        <span class="mds-checkbox__required" aria-hidden="true">*</span>
+      {%- endif %}
+    </legend>
+  {% endif %}
+  {% if checkboxRequired %}
+    <span class="mds-checkbox__visually-hidden" id="{{ checkboxId|e }}-required">
+      {{- checkboxRequiredMessage | e -}}
+    </span>
+  {% endif %}
+  {% if checkboxHelp %}
+    <div class="mds-checkbox__help" id="{{ checkboxId|e }}-help">{{ checkboxHelp | e }}</div>
+  {% endif %}
+  {% if detailsLabel and detailsContent %}
+    <div class="mds-checkbox__details">
+      {% include 'details-toggle.twig' with { text: detailsLabel, content: detailsContent } %}
+    </div>
+  {% endif %}
+  {% if checkboxError %}
+    <div class="mds-checkbox__error" id="{{ checkboxId|e }}-error">
+      <span class="mds-checkbox__error-icon" aria-hidden="true">
+        {% include 'icon.twig' with { name: 'warning-circle', size: 'XS', weight: 'Regular' } %}
+      </span>
+      <span>{{ checkboxError | e }}</span>
+    </div>
+  {% endif %}
+  {% if checkboxParentLabel %}
+    <label class="mds-checkbox__option" for="{{ checkboxId|e }}-parent">
+      <span class="mds-checkbox__control">
+        <input
+          class="mds-checkbox__input"
+          id="{{ checkboxId|e }}-parent"
+          type="checkbox"
+          data-checkbox-parent
+          aria-controls="{{ checkboxId|e }}-options"
+        >
+        <span class="mds-checkbox__mark mds-checkbox__mark--check" aria-hidden="true">
+          {%- include 'icon.twig' with { name: 'check', size: 'XS', weight: 'Regular' } -%}
+        </span>
+        <span class="mds-checkbox__mark mds-checkbox__mark--mixed" aria-hidden="true">
+          {%- include 'icon.twig' with { name: 'minus', size: 'XS', weight: 'Regular' } -%}
+        </span>
+      </span>
+      <span class="mds-checkbox__text">{{ checkboxParentLabel | e }}</span>
+    </label>
+  {% endif %}
+  <div
+    id="{{ checkboxId|e }}-options"
+    class="mds-checkbox__options{{ checkboxParentLabel ? ' mds-checkbox__options--children' : '' }}"
+  >
+    {% for option in checkboxItems %}
+      {% set optionId = checkboxId ~ '-option-' ~ loop.index %}
+      {% set optionDescriptions = checkboxDescriptions %}
+      {% if option.description %}
+        {% set optionDescriptions = optionDescriptions|merge([optionId ~ '-description']) %}
+      {% endif %}
+      <label class="mds-checkbox__option" for="{{ optionId|e }}">
+        <span class="mds-checkbox__control">
+          <input
+            class="mds-checkbox__input"
+            id="{{ optionId|e }}"
+            name="{{ checkboxName|e }}"
+            type="checkbox"
+            value="{{ option.value|default('option-' ~ loop.index)|e }}"
+            data-checkbox-option
+            data-indeterminate="{{ option.indeterminate|default(false) ? 'true' : 'false' }}"
+            aria-labelledby="{{ optionId|e }}-label"
+            {% if option.checked|default(false) %}
+              checked
+            {% endif %}
+            {% if option.disabled|default(false) %}
+              disabled
+            {% endif %}
+            {% if checkboxConfiguration == 'Single' and checkboxRequired %}
+              required
+            {% endif %}
+            {% if checkboxError %}
+              aria-invalid="true"
+            {% endif %}
+            {% if optionDescriptions|length %}
+              aria-describedby="{{ optionDescriptions|join(' ')|e }}"
+            {% endif %}
+          >
+          <span class="mds-checkbox__mark mds-checkbox__mark--check" aria-hidden="true">
+            {%- include 'icon.twig' with { name: 'check', size: 'XS', weight: 'Regular' } -%}
+          </span>
+          <span class="mds-checkbox__mark mds-checkbox__mark--mixed" aria-hidden="true">
+            {%- include 'icon.twig' with { name: 'minus', size: 'XS', weight: 'Regular' } -%}
+          </span>
+        </span>
+        <span class="mds-checkbox__text">
+          <span id="{{ optionId|e }}-label">{{ option.label|default('Checkbox label')|e }}</span>
+          {% if option.description %}
+            <span class="mds-checkbox__description" id="{{ optionId|e }}-description">
+              {{- option.description | e -}}
+            </span>
+          {% endif %}
+        </span>
+      </label>
+    {% endfor %}
+  </div>
+</fieldset>

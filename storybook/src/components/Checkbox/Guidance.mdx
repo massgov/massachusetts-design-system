@@ -1,0 +1,84 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as CheckboxStories from './checkbox.stories.js';
+
+<Meta of={CheckboxStories} />
+
+# Checkboxes guidance
+
+---
+
+## Content
+
+### Best practices
+
+#### Do
+
+- Use short, descriptive labels that make each choice clear
+- Give each checkbox a unique label within its group
+- Use a shared group label that describes what the options have in common
+- Use help text when people need additional information to understand their choices
+- Clearly indicate when a checkbox group requires at least one selection
+
+#### Don’t
+
+- Use labels that require people to read surrounding content to understand the choice
+- Repeat the group label in every checkbox option
+- Use help text that simply repeats the checkbox label
+
+---
+
+## Design
+
+### Usage
+
+#### When to use
+
+- Use a single checkbox when people need to make an independent yes-or-no choice
+- Use a checkbox group when people can select multiple options from a related set
+- Use a required checkbox group when people must select at least one option before continuing
+- Use an indeterminate parent checkbox when some, but not all, of its child options are selected
+
+When people select a parent checkbox, all child options become selected. When they deselect the parent, all child options become unselected.
+
+#### When not to use
+
+- Don't use checkboxes when people must select exactly one option from a set; use [radio buttons](#) instead
+- Don't use a checkbox when changing a setting should take effect immediately; consider a switch instead
+
+---
+
+## Accessibility
+
+### Mouse control
+
+- People can select or deselect a checkbox by clicking the checkbox or its associated label
+- Selecting a parent checkbox selects all child checkboxes; deselecting it clears all child selections
+- The checkbox displays its current selection state
+
+### Touch control
+
+- People can select or deselect a checkbox by tapping the checkbox or its associated label
+- Provide a touch target of at least 44 × 44 pixels for each checkbox and its label
+- Keep touch targets separate so people can select an option without accidentally selecting another
+
+### Keyboard control
+
+- People can move between enabled checkboxes using Tab
+- People can select or deselect a focused checkbox using Space
+- The focused checkbox displays a visible focus indicator
+
+### Assistive technology
+
+- Each checkbox has a label that identifies its option
+- Assistive technology announces whether a checkbox is selected, unselected, or indeterminate
+- When checkboxes are grouped, assistive technology communicates the shared group label and each individual checkbox label
+- Required checkbox groups communicate that at least one option must be selected
+- Changes to a checkbox's selection state are communicated to assistive technology
+
+---
+
+## Related components
+
+[Radio button](#) - use when people must select exactly one option from a set.
+
+[Details toggle](?path=/docs/components-details-toggle--overview) — use for adding additional helper text content that does not need to be persistently visible.

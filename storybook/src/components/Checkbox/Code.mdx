@@ -1,0 +1,27 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import { checkboxDefaults } from '../../../../packages/components/src/checkbox/checkbox.data.js';
+import checkboxCss from '@massds/mds-components/checkbox.css?raw';
+import checkboxJs from '../../../../packages/components/src/checkbox/checkbox.js?raw';
+import { renderCheckbox } from '../../utils/component-renderers.js';
+import { StoryCodeTabs } from '../../utils/CodeTabs/index.jsx';
+import * as CheckboxStories from './checkbox.stories.js';
+
+export const getCheckboxCodeTabs = (args) => [
+  { label: 'HTML', language: 'html', code: renderCheckbox({ ...checkboxDefaults, ...args }) },
+  { label: 'CSS', language: 'css', code: checkboxCss },
+  { label: 'JavaScript', language: 'javascript', code: `${checkboxJs}\n\nconst cleanup = initCheckbox(document);\n// Call cleanup() before removing the component.` }
+];
+
+<Meta of={CheckboxStories} />
+
+# Checkbox
+
+<Canvas of={CheckboxStories.Playground} sourceState="none" />
+
+## API
+
+<Controls of={CheckboxStories.Playground} />
+
+## Code
+
+<StoryCodeTabs of={CheckboxStories.Playground} getTabs={getCheckboxCodeTabs} />

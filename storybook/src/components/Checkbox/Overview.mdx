@@ -1,0 +1,56 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { CheckboxExample } from './CheckboxExample.jsx';
+import { describedCheckboxOptions } from './checkbox.examples.js';
+import * as CheckboxStories from './checkbox.stories.js';
+
+<Meta of={CheckboxStories} />
+
+# Checkboxes overview
+
+Checkboxes let people select or deselect options independently. Use a single checkbox for a yes-or-no choice, or a checkbox group when people can select multiple options from a list.
+
+Unlike [radio buttons](#), checkboxes allow people to select more than one option.
+
+---
+
+## Examples
+
+### Single checkbox
+
+A single checkbox lets people select or deselect one option. It has its own label and can be used for choices such as agreeing to a statement or enabling a preference.
+
+<CheckboxExample configuration="Single" label="Single checkbox label" />
+
+### Checkbox group
+
+A checkbox group presents multiple related options under a shared label. People can select one, several, all, or none of the options unless a selection is required.
+
+<CheckboxExample />
+
+### Checkboxes with all available configurations
+
+Checkboxes can include a required indicator, help text, a [details toggle](?path=/docs/components-details-toggle--overview), and descriptions for individual items for selection when additional information helps people make a choice.
+
+<CheckboxExample
+  required
+  helpText="Help text goes here"
+  detailsLabel="Descriptive text label"
+  detailsContent="Additional information to help you choose your options."
+  options={describedCheckboxOptions}
+/>
+
+---
+
+## States
+
+### Error
+
+Use the error state to communicate when a selection is required or needs to be corrected.
+
+<CheckboxExample required error="Error message" />
+
+### Disabled
+
+Use the disabled state when checkboxes are visible but unavailable for interaction.
+
+<CheckboxExample disabled />
