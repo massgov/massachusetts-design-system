@@ -1,0 +1,33 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as ContentDividerStories from './content-divider.stories.js';
+
+<Meta of={ContentDividerStories} />
+
+# Content divider guidance
+
+---
+
+## Design
+
+### Usage
+
+#### When to use
+
+- Use a content divider to separate sections of content or controls when it helps people tell them apart
+- Use a horizontal divider between elements arranged vertically
+- Use a vertical divider between elements arranged side by side
+
+#### When not to use
+
+- Don't add a divider when spacing alone makes the separation between groups clear
+- Don't use a divider as the only way to communicate the relationship or hierarchy between elements
+
+---
+
+## Accessibility
+
+### Assistive technology
+
+- Add `aria-hidden="true"` to any horizontal rule divider element so that it is hidden from assistive technology
+
+---

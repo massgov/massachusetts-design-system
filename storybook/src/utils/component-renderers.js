@@ -189,6 +189,7 @@ export const renderIcon = createComponentRenderer('icon', { iconSvgMap });
 export const renderActionLink = createComponentRenderer('action-link', { iconSvgMap });
 export const renderButton = createComponentRenderer('button', { iconSvgMap });
 export const renderBadge = createComponentRenderer('badge');
+export const renderContentDivider = createComponentRenderer('content-divider');
 export const renderDetailsToggle = createComponentRenderer('details-toggle', { iconSvgMap });
 export const renderInlineLink = createComponentRenderer('inline-link', { iconSvgMap });
 export const renderIconButton = createComponentRenderer('icon-button', { iconSvgMap });
