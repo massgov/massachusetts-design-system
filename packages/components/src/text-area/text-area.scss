@@ -1,0 +1,93 @@
+@use "pkg:@massds/mds-styles/scss" as mixins;
+@use "../details-toggle/details-toggle";
+@use "../icon/icon";
+
+.mds-text-area {
+  @include mixins.box-sizing-reset;
+
+  width: 100%;
+  color: var(--mds-content-brand-neutral-default);
+
+  &__label {
+    @include mixins.text("label");
+
+    display: block;
+  }
+
+  &__required {
+    margin-inline-start: var(--mds-space-3xs);
+    color: var(--mds-content-utility-danger-mid);
+  }
+
+  &__visually-hidden {
+    @include mixins.visually-hidden;
+  }
+
+  &__help {
+    @include mixins.text("caption");
+
+    margin-block-start: var(--mds-space-3xs);
+    color: var(--mds-content-brand-neutral-muted);
+  }
+
+  &__details {
+    margin-block-start: var(--mds-space-2xs);
+  }
+
+  &__input {
+    @include mixins.text("caption-lg");
+    @include mixins.focus;
+
+    display: block;
+    width: var(--mds-text-area-width, 448px);
+    min-width: 0;
+    max-width: 100%;
+    min-height: 96px;
+    margin: var(--mds-space-2xs) 0 0;
+    padding: var(--mds-space-xs);
+    border: 1px solid var(--mds-border-brand-neutral-high);
+    border-radius: var(--mds-radius-md);
+    background-color: var(--mds-base-inverse);
+    color: var(--mds-content-brand-neutral-default);
+
+    &::placeholder {
+      color: var(--mds-content-brand-neutral-muted);
+      opacity: 1;
+    }
+
+    &[aria-invalid="true"] {
+      border-color: var(--mds-border-utility-danger-mid);
+    }
+
+    &:disabled {
+      border-color: var(--mds-border-brand-neutral-low);
+      background-color: var(--mds-interactive-brand-neutral-disabled);
+      color: var(--mds-content-brand-neutral-muted);
+      cursor: not-allowed;
+      opacity: 1;
+    }
+  }
+
+  &__error {
+    @include mixins.text("caption");
+
+    display: flex;
+    align-items: flex-start;
+    gap: var(--mds-space-3xs);
+    margin-block-start: var(--mds-space-3xs);
+    color: var(--mds-content-utility-danger-mid);
+  }
+
+  &__error-icon {
+    display: block;
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    margin-block-start: 1px;
+    line-height: 0;
+
+    .mds-icon {
+      display: block;
+    }
+  }
+}

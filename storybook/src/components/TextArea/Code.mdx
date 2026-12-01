@@ -1,0 +1,25 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import textAreaCss from '@massds/mds-components/text-area.css?raw';
+import { textAreaDefaults } from '../../../../packages/components/src/text-area/text-area.data.js';
+import { renderTextArea } from '../../utils/component-renderers.js';
+import { StoryCodeTabs } from '../../utils/CodeTabs/index.jsx';
+import * as TextAreaStories from './text-area.stories.js';
+
+export const getTextAreaCodeTabs = (args) => [
+  { label: 'HTML', language: 'html', code: renderTextArea({ ...textAreaDefaults, ...args }) },
+  { label: 'CSS', language: 'css', code: textAreaCss }
+];
+
+<Meta of={TextAreaStories} />
+
+# Text area
+
+<Canvas of={TextAreaStories.Playground} sourceState="none" />
+
+## API
+
+<Controls of={TextAreaStories.Playground} />
+
+## Code
+
+<StoryCodeTabs of={TextAreaStories.Playground} getTabs={getTextAreaCodeTabs} />

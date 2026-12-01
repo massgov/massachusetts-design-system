@@ -88,6 +88,18 @@ export function formatHtml(contents) {
 
     const indent = '  '.repeat(Math.max(depth, 0));
 
+    // Textarea contents are form data: preserve whitespace, including the
+    // initial newline consumed by the HTML parser, and keep empty values empty.
+    if (!isClosingTag(trimmedToken) && getTagName(trimmedToken).toLowerCase() === 'textarea') {
+      let end = index + 1;
+      while (end < tokens.length && !/^<\/textarea\s*>$/i.test(tokens[end].trim())) end += 1;
+      if (end < tokens.length) {
+        lines.push(`${formatTag(trimmedToken, indent)}${tokens.slice(index + 1, end).join('')}${tokens[end].trim()}`);
+        index = end;
+        continue;
+      }
+    }
+
     if (!trimmedToken.startsWith('<')) {
       lines.push(`${indent}${trimmedToken}`);
       continue;

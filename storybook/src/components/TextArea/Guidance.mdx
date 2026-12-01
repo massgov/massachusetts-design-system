@@ -1,0 +1,92 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as TextAreaStories from './text-area.stories.js';
+
+<Meta of={TextAreaStories} />
+
+# Text area guidance
+
+---
+
+## Content
+
+### Do
+
+- Use a clear label that describes the information someone should enter
+- Use help text when people need instructions or context to complete the field
+- Keep important instructions in the label or help text so they remain available after someone starts typing
+- Use placeholder text only for optional supporting information
+- Use clear error messages that explain what needs to be corrected
+
+### Don’t
+
+- Don't use placeholder text as a replacement for the label
+- Don't put instructions people need to complete the field only in placeholder text
+- Don't set a character limit unless the response needs one
+
+---
+
+## Design
+
+### Usage
+
+#### When to use
+
+Use Text area input when people need to enter or edit longer responses that may span multiple lines, such as:
+
+- Comments or feedback
+- Reviews
+- Messages
+- Personal statements
+- Notes or observations
+
+#### When not to use
+
+- For short responses that are expected to fit on a single line
+- When people need to choose from predefined options rather than write a response
+- For rich text or other formatted content when the task requires formatting controls
+
+---
+
+## Accessibility
+
+### Mouse control
+
+- Click within the text area to place the cursor
+- Click and drag to select text
+- Double-click to select a word
+- Triple-click to select a line of text
+- Scroll when the content extends beyond the visible area
+- Click and drag the resize control to change the size of the text area
+
+### Touch control
+
+- Tap the text area to place the cursor and open the virtual keyboard
+- Tap and hold to select text
+- Swipe to scroll through content that extends beyond the visible area
+- Resize the text area using the resize control
+
+### Keyboard control
+
+- Move focus to the text area using Tab
+- Select text using Shift and the arrow keys
+- Select all text using Ctrl+A
+- Move through text using the arrow keys
+- Move between words using Ctrl and the left or right arrow key
+- Move to the beginning or end of a line using Home or End
+- Move to the beginning or end of the text using Ctrl+Home or Ctrl+End
+- Press Enter to create a new line
+
+### Assistive technology
+
+- Reads the field label aloud
+- Control accepts multiple lines of text
+- Notifies whether the field is required or optional
+- Notifies whether the field is read-only or disabled
+- Reads aloud error messages when they appear
+- Announces whether the content can be scrolled
+
+---
+
+## Related components
+
+[Details toggle](?path=/docs/components-details-toggle--overview) — use for adding additional helper text content that does not need to be persistently visible.

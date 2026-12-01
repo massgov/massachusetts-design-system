@@ -1,0 +1,69 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { TextAreaExample } from './TextAreaExample.jsx';
+import * as TextAreaStories from './text-area.stories.js';
+
+<Meta of={TextAreaStories} />
+
+# Text area overview
+
+Text area input lets people enter and edit longer, multi-line text in a form. Use it when a response may need more space than a single-line input provides.
+
+Text area input can be resized to give people more room to review or edit their response.
+
+<TextAreaExample />
+
+---
+
+## Examples
+
+### Required
+
+The asterisk indicates a field is required.
+
+<TextAreaExample label="Describe what you need help with" required />
+
+### Optional
+
+Optional fields do not display the asterisk.
+
+<TextAreaExample label="Describe what you need help with" />
+
+### With helper text
+
+Use helper text to provide supporting information.
+
+<TextAreaExample label="Describe what you need help with" helpText="Do not include sensitive personal information" />
+
+### With placeholder text
+
+Placeholder text is used to help give an example of content that could be used within the text area.
+
+<TextAreaExample label="Describe what you need help with" helpText="Do not include sensitive personal information" placeholder="Optional placeholder text" />
+
+### With details toggle
+
+Use this when more information about the input field or why information is being collected is necessary. Use this instead of an information icon with a tooltip as this is an accessible option for all users.
+
+<TextAreaExample
+  open
+  label="Describe what you need help with"
+  helpText="Do not include sensitive personal information"
+  detailsLabel="What information should I include?"
+  detailsContent="Tell us when and where the issue happened, who or what it affected, and what you've already done to fix it."
+/>
+
+---
+
+## States
+
+### Error
+
+Use the error state when needed for form validation states.
+
+<TextAreaExample width={418} label="Describe what you need help with" required helpText="Do not include sensitive personal information" error="Enter a description of what you need help with." />
+
+### Disabled
+
+Use the disabled state when the field is visible but unavailable for interaction.
+
+<TextAreaExample width={418} label="Describe what you need help with" required disabled />

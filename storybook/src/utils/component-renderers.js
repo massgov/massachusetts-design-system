@@ -199,3 +199,4 @@ export const renderSiteHeader = createComponentRenderer('site-header');
 export const renderStateBanner = createComponentRenderer('state-banner', { iconSvgMap });
 export const renderStateSeal = createComponentRenderer('state-seal');
 export const renderUtilityNav = createComponentRenderer('utility-nav', { iconSvgMap });
+export const renderTextArea = createComponentRenderer('text-area', { iconSvgMap });

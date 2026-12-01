@@ -1,0 +1,66 @@
+{# Native textarea behavior requires no JavaScript. detailsContent accepts trusted HTML. #}
+{% set textAreaId = id|default(textAreaDefaults.id) %}
+{% set textAreaName = name|default(textAreaDefaults.name) %}
+{% set textAreaLabel = label|default(textAreaDefaults.label) %}
+{% set textAreaValue = value is defined ? value : textAreaDefaults.value %}
+{% set textAreaPlaceholder = placeholder is defined ? placeholder : textAreaDefaults.placeholder %}
+{% set textAreaHelp = helpText|default('') %}
+{% set textAreaError = error|default('') %}
+{% set textAreaRequired = required is defined ? required : textAreaDefaults.required %}
+{% set textAreaDisabled = disabled is defined ? disabled : textAreaDefaults.disabled %}
+{% set textAreaRows = rows matches '/^[1-9][0-9]*$/' ? rows : textAreaDefaults.rows %}
+{% set textAreaDescriptions = [] %}
+{% if textAreaHelp %}
+  {% set textAreaDescriptions = textAreaDescriptions|merge([textAreaId ~ '-help']) %}
+{% endif %}
+{% if textAreaError %}
+  {% set textAreaDescriptions = textAreaDescriptions|merge([textAreaId ~ '-error']) %}
+{% endif %}
+
+<div class="mds-text-area{{ textAreaError ? ' mds-text-area--error' : '' }}">
+  <label class="mds-text-area__label" for="{{ textAreaId|e }}">
+    {{ textAreaLabel | e }}
+    {% if textAreaRequired %}
+      <span class="mds-text-area__required" aria-hidden="true">*</span>
+      <span class="mds-text-area__visually-hidden"> (required)</span>
+    {% endif %}
+  </label>
+  {% if textAreaHelp %}
+    <div class="mds-text-area__help" id="{{ textAreaId|e }}-help">{{ textAreaHelp | e }}</div>
+  {% endif %}
+  {% if detailsLabel and detailsContent %}
+    <div class="mds-text-area__details">
+      {% include 'details-toggle.twig' with { text: detailsLabel, content: detailsContent } %}
+    </div>
+  {% endif %}
+  <textarea
+    class="mds-text-area__input"
+    id="{{ textAreaId|e }}"
+    name="{{ textAreaName|e }}"
+    rows="{{ textAreaRows|e }}"
+    {% if textAreaPlaceholder %}
+      placeholder="{{ textAreaPlaceholder|e }}"
+    {% endif %}
+    {% if textAreaRequired %}
+      required
+    {% endif %}
+    {% if textAreaDisabled %}
+      disabled
+    {% endif %}
+    {% if textAreaError %}
+      aria-invalid="true"
+    {% endif %}
+    {% if textAreaDescriptions|length %}
+      aria-describedby="{{ textAreaDescriptions|join(' ')|e }}"
+    {% endif %}
+  >
+{{ textAreaValue|e }}</textarea>
+  {% if textAreaError %}
+    <div class="mds-text-area__error" id="{{ textAreaId|e }}-error" aria-live="polite">
+      <span class="mds-text-area__error-icon" aria-hidden="true">
+        {% include 'icon.twig' with { name: 'warning-circle', size: 'XS', weight: 'Regular' } %}
+      </span>
+      <span>{{ textAreaError | e }}</span>
+    </div>
+  {% endif %}
+</div>
