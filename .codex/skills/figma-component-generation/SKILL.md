@@ -42,9 +42,16 @@ Create `packages/components/src/<component>/` with matching kebab-case filenames
 | `<component>.scss` | Self-contained component styles |
 | `README.md`, when useful | Component API and implementation notes |
 
-For the detailed Twig/data split, read [twig-component-conversion](../twig-component-conversion/SKILL.md), including when authoring a new component. Use `getSchemaDefaults()` and `getSchemaOptions()` from `src/shared/schema.js`; export `<camelComponentName>Defaults` from the data module. Validate enum-like inputs in Twig and fall back to the schema defaults.
+Keep the schema, data, and template responsibilities distinct:
 
-Use literal static includes, such as `{% include 'icon.twig' with { name: iconName } %}`, so the shared build can discover nested templates and data. Custom `.render.js` files and component-local build hooks are reserved for requirements the standard Twig and data path cannot express.
+- Use the schema as the source of truth for accepted fields, defaults, and enum options.
+- In `.data.js`, re-export the schema and derive `<camelComponentName>Defaults` with `getSchemaDefaults()` from `../shared/schema.js`. Derive options with `getSchemaOptions()` when needed. Export additional option arrays, maps, or computed values only when rendering needs them.
+- In Twig, read missing values from the exported defaults, validate enum-like inputs against the exported option arrays, and fall back to the schema defaults. Keep markup decisions, modifier classes, conditional content, and includes in the template.
+- The shared build reads the data module as render context. Non-function exports become available to Twig; `default` and names ending in `Schema` are excluded. Schema re-exports remain available to JavaScript consumers.
+
+Use literal static includes, such as `{% include 'icon.twig' with { name: iconName } %}`, so the shared build can discover nested templates and data. Included components' exported defaults and options are exposed automatically; renderer-only data such as the icon SVG map is passed through the rendering setup. Dynamic include targets are not auto-discovered. Custom `.render.js` files and component-local build hooks are reserved for requirements the standard Twig and data path cannot express.
+
+For a compact, working schema/data/Twig example, read [component authoring](references/component-authoring.md) when creating those files or checking the render-context contract.
 
 ## Style and integrate
 
