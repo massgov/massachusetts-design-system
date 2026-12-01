@@ -1,0 +1,68 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import { radioButtonsDefaults } from '../../../../packages/components/src/radio-buttons/radio-buttons.data.js';
+import radioButtonsCss from '@massds/mds-components/radio-buttons.css?raw';
+import radioButtonsJs from '../../../../packages/components/src/radio-buttons/radio-buttons.js?raw';
+import { renderRadioButtons } from '../../utils/component-renderers.js';
+import { StoryCodeTabs } from '../../utils/CodeTabs/index.jsx';
+import * as RadioButtonsStories from './radio-buttons.stories.js';
+
+export const getRadioButtonsCodeTabs = (args) => [
+  { label: 'HTML', language: 'html', code: renderRadioButtons({ ...radioButtonsDefaults, ...args }) },
+  { label: 'CSS', language: 'css', code: radioButtonsCss },
+  { label: 'JavaScript', language: 'javascript', code: radioButtonsJs }
+];
+
+<Meta of={RadioButtonsStories} />
+
+# Radio buttons
+
+<Canvas of={RadioButtonsStories.Playground} sourceState="none" />
+
+## API
+
+<Controls of={RadioButtonsStories.Playground} />
+
+Set `label` to the decision represented by the group. Give each component a unique `id`, and give each independent group its own `name`. Radios within a group share that name, so the browser allows one selection. Each option needs a unique, non-empty `value` and a descriptive `label`.
+
+Use `selectedValue` to preset a selection. Leave it empty for no selection. `required` adds the group indicator and native required validation; `disabled` disables the whole group. Set `options[].disabled` to disable one option. Supply `error` from your form validation to show an error message and mark the controls invalid.
+
+Use `helpText` for group-level instructions and `options[].description` for option-specific information. Set both `detailsLabel` and `detailsContent` to include the existing Details toggle. All labels and descriptions are escaped as text; `detailsContent` accepts trusted rich HTML.
+
+### Related text input
+
+Add `textInput` to an option that needs additional information:
+
+```js
+{
+  value: 'other',
+  label: 'Other',
+  textInput: {
+    label: 'Please specify',
+    name: 'other-details',
+    helpText: 'Tell us more about your choice.',
+    required: true
+  }
+}
+```
+
+`textInput` also accepts `placeholder` and an initial `value`. The related input appears directly below the selected option. While hidden, it is disabled so it cannot be focused, submitted, or block validation. Its entered value is retained if someone changes their selection and returns to Other.
+
+## Setup
+
+```js
+import '@massds/mds-components/radio-buttons.css';
+import { initRadioButtons } from '@massds/mds-components/radio-buttons.js';
+
+const cleanup = initRadioButtons(document);
+// Call cleanup() before removing the component.
+```
+
+Render `radio-buttons.twig` with the schema-backed data. Native inputs provide label activation, single selection, arrow-key navigation, Space selection, and required validation. The initializer is only needed for related text inputs; it also synchronizes them after form reset and page restoration. If you change a radio's `checked` property in application code, dispatch a bubbling `change` event afterward.
+
+Keep the four radio SVG files alongside the compiled stylesheet when copying the component assets. The package's `radio-buttons.css` includes the shared Icon and Details toggle styles.
+
+The Default presentation is implemented. Tile radio buttons are outside this release. Specialist accessibility review and any breakpoint-specific requirements remain items for final acceptance.
+
+## Code
+
+<StoryCodeTabs of={RadioButtonsStories.Playground} getTabs={getRadioButtonsCodeTabs} />

@@ -1,0 +1,161 @@
+{#
+  Radio buttons use native inputs with one shared name per group.
+  Give each instance a unique id and each independent group a unique name.
+  options[].textInput optionally reveals a related input when its radio is selected.
+  detailsContent accepts trusted rich HTML, matching the Details toggle API.
+#}
+{% set groupId = id|default(radioButtonsDefaults.id) %}
+{% set groupName = name|default(radioButtonsDefaults.name) %}
+{% set groupLabel = label|default(radioButtonsDefaults.label) %}
+{% set groupRequired = required is defined ? required : radioButtonsDefaults.required %}
+{% set groupDisabled = disabled is defined ? disabled : radioButtonsDefaults.disabled %}
+{% set groupHelp = helpText|default('') %}
+{% set groupError = error|default('') %}
+{% set groupDetailsLabel = detailsLabel|default('') %}
+{% set groupDetailsContent = detailsContent|default('') %}
+{% set groupSelected = selectedValue is defined ? selectedValue : radioButtonsDefaults.selectedValue %}
+{% set groupOptions = options is defined and options is iterable ? options : radioButtonsDefaults.options %}
+{% set groupDescriptions = [] %}
+{% if groupHelp %}
+  {% set groupDescriptions = groupDescriptions|merge([groupId ~ '-help']) %}
+{% endif %}
+{% if groupError %}
+  {% set groupDescriptions = groupDescriptions|merge([groupId ~ '-error']) %}
+{% endif %}
+
+<fieldset
+  id="{{ groupId|e }}"
+  class="mds-radio-buttons{{ groupError ? ' mds-radio-buttons--error' : '' }}"
+  data-mds-radio-buttons
+  {% if groupDisabled %}
+    disabled
+  {% endif %}
+  {% if groupDescriptions|length %}
+    aria-describedby="{{ groupDescriptions|join(' ')|e }}"
+  {% endif %}
+>
+  <legend class="mds-radio-buttons__legend">
+    {{ groupLabel | e }}
+    {% if groupRequired %}
+      <span class="mds-radio-buttons__required" aria-hidden="true">*</span>
+      <span class="mds-radio-buttons__visually-hidden"> (required)</span>
+    {% endif %}
+  </legend>
+  {% if groupHelp %}
+    <div class="mds-radio-buttons__help" id="{{ groupId|e }}-help">{{ groupHelp | e }}</div>
+  {% endif %}
+  {% if groupDetailsLabel and groupDetailsContent %}
+    <div class="mds-radio-buttons__details">
+      {% include 'details-toggle.twig' with { text: groupDetailsLabel, content: groupDetailsContent } %}
+    </div>
+  {% endif %}
+  {% if groupError %}
+    <div class="mds-radio-buttons__error" id="{{ groupId|e }}-error">
+      <span class="mds-radio-buttons__error-icon" aria-hidden="true">
+        {% include 'icon.twig' with { name: 'warning-circle', size: 'XS', weight: 'Regular' } %}
+      </span>
+      <span>{{ groupError | e }}</span>
+    </div>
+  {% endif %}
+  <div class="mds-radio-buttons__options">
+    {% for option in groupOptions %}
+      {% set optionId = groupId ~ '-option-' ~ loop.index %}
+      {% set optionValue = option.value is defined ? option.value : 'option-' ~ loop.index %}
+      {% set optionSelected = groupSelected is not same as(null) and groupSelected == optionValue %}
+      {% set optionDisabled = groupDisabled or option.disabled|default(false) %}
+      {% set optionDescriptions = groupDescriptions %}
+      {% if option.description %}
+        {% set optionDescriptions = optionDescriptions|merge([optionId ~ '-description']) %}
+      {% endif %}
+      <div class="mds-radio-buttons__option">
+        <label
+          class="mds-radio-buttons__label{{ optionDisabled ? ' mds-radio-buttons__label--disabled' : '' }}"
+          for="{{ optionId|e }}"
+        >
+          <input
+            class="mds-radio-buttons__input"
+            type="radio"
+            id="{{ optionId|e }}"
+            name="{{ groupName|e }}"
+            value="{{ optionValue|e }}"
+            aria-labelledby="{{ optionId|e }}-label"
+            {% if optionSelected %}
+              checked
+            {% endif %}
+            {% if optionDisabled %}
+              disabled
+            {% endif %}
+            {% if groupRequired %}
+              required
+            {% endif %}
+            {% if groupError %}
+              aria-invalid="true"
+            {% endif %}
+            {% if optionDescriptions|length %}
+              aria-describedby="{{ optionDescriptions|join(' ')|e }}"
+            {% endif %}
+            {% if option.textInput %}
+              aria-controls="{{ optionId|e }}-other"
+            {% endif %}
+          >
+          <span class="mds-radio-buttons__text">
+            <span id="{{ optionId|e }}-label">
+              {{- option.label|default('Radio button label')|e -}}
+            </span>
+            {% if option.description %}
+              <span class="mds-radio-buttons__description" id="{{ optionId|e }}-description">
+                {{- option.description | e -}}
+              </span>
+            {% endif %}
+          </span>
+        </label>
+        {% if option.textInput %}
+          <fieldset
+            class="mds-radio-buttons__other"
+            id="{{ optionId|e }}-other"
+            data-radio-buttons-other
+            data-radio-for="{{ optionId|e }}"
+            {% if not optionSelected %}
+              hidden
+            {% endif %}
+            {% if not optionSelected or optionDisabled %}
+              disabled
+            {% endif %}
+          >
+            <legend class="mds-radio-buttons__visually-hidden">
+              {{ option.label|default('Other')|e }} details
+            </legend>
+            <label class="mds-radio-buttons__other-label" for="{{ optionId|e }}-text">
+              {{- option.textInput.label|default('Please specify')|e -}}
+              {%- if option.textInput.required -%}
+                <span class="mds-radio-buttons__required" aria-hidden="true"> *</span
+                ><span class="mds-radio-buttons__visually-hidden"> (required)</span>
+              {%- endif -%}
+            </label>
+            {% if option.textInput.helpText %}
+              <div class="mds-radio-buttons__help" id="{{ optionId|e }}-text-help">
+                {{ option.textInput.helpText | e }}
+              </div>
+            {% endif %}
+            <input
+              class="mds-radio-buttons__text-input"
+              type="text"
+              id="{{ optionId|e }}-text"
+              name="{{ option.textInput.name|default(groupName ~ '-' ~ optionValue)|e }}"
+              value="{{ option.textInput.value|default('')|e }}"
+              {% if option.textInput.required %}
+                required
+              {% endif %}
+              {% if option.textInput.placeholder %}
+                placeholder="{{ option.textInput.placeholder|e }}"
+              {% endif %}
+              {% if option.textInput.helpText %}
+                aria-describedby="{{ optionId|e }}-text-help"
+              {% endif %}
+            >
+          </fieldset>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</fieldset>

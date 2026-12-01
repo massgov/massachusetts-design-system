@@ -1,0 +1,85 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as RadioButtonsStories from './radio-buttons.stories.js';
+
+<Meta of={RadioButtonsStories} />
+
+# Radio button guidance
+
+---
+
+## Content
+
+### Best practices
+
+#### Do
+
+- Write a group label that identifies the decision people need to make
+- Write distinct option labels that help people compare the available choices
+- Use group help text to explain information that applies to all options
+- Add an option description when people need more information to understand a specific choice
+- Use a Details toggle for additional group-level information that people can choose to expand
+
+#### Don’t
+
+- Repeat information from the group label or help text in individual option labels
+- Add descriptions to every option when the labels provide enough information on their own
+- Put information in an option description that people need to understand the entire group
+
+---
+
+## Design
+
+### Usage
+
+#### When to use
+
+- Use radio buttons when people must select only one option from a set of mutually exclusive choices
+- Use radio buttons when seeing the available options together helps people compare them before choosing
+
+Preselect an option only when there is a clear reason to make it the initial selection, such as preserving a choice someone previously made. Leave the group unselected when people need to make a new decision without a suggested default.
+
+Include a "None" or "Not applicable" option when people need a way to indicate that none of the other choices apply.
+
+When an "Other" option requires additional information, show the related text input when someone selects it. Place the input directly below that option.
+
+#### When not to use
+
+- Don't use radio buttons when people can select multiple options; use [checkboxes](#) instead
+- Don't use radio buttons for a single independent choice; use a [checkbox](#) instead
+- Don't use radio buttons for a single setting that people turn on or off; use a switch instead
+- Don't use radio buttons when the available choices require substantial explanation that cannot be communicated through labels or descriptions
+
+---
+
+## Accessibility
+
+### Mouse control
+
+- People can select an option by clicking the radio button or its label
+- Use the pointer cursor to indicate that the radio button and label are interactive
+
+### Touch control
+
+- Provide a touch target of at least 44 by 44 pixels for each option
+- Keep adjacent touch targets from overlapping
+
+### Keyboard control
+
+- People can move between radio buttons in a group with the arrow keys; focus moves with the selected option
+- People can press Space to select the radio button that has focus
+
+### Assistive technology
+
+- People can identify that related radio buttons belong to the same group
+- Each radio button has an accessible name that identifies its option
+- People can determine which option in the group is selected
+- Changes between selected and unselected states are announced
+- The group label identifies the choice represented by the group
+
+---
+
+## Related components
+
+[Checkboxes](#) - use when people can select multiple options or make a single independent choice.
+
+[Details toggle](?path=/docs/components-details-toggle--overview) — use for adding additional helper text content that does not need to be persistently visible.

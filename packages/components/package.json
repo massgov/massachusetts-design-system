@@ -13,6 +13,7 @@
     "./*.css": "./dist/*/*.css",
     "./*.html": "./dist/*/*.html",
     "./*.twig": "./dist/*/*.twig",
+    "./radio-buttons.js": "./dist/radio-buttons/radio-buttons.js",
     "./dist/*": "./dist/*",
     "./package.json": "./package.json"
   },

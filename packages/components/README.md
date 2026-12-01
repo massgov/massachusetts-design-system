@@ -332,3 +332,31 @@ two days; configure it when the next release is ready, or recreate it if it expi
 
 An already published version cannot be published again. After the initial local
 publish, bump the version before triggering the first CI release.
+
+## Radio buttons
+
+Render `radio-buttons.twig` using the defaults from
+`src/radio-buttons/radio-buttons.data.js`. Set a unique `id` and `name` for each
+independent group, a `label`, and `options` with unique non-empty values and labels.
+Native inputs support single selection, keyboard interaction, disabled choices,
+and required validation. `selectedValue` presets one option; `helpText`, option
+`description`, `detailsLabel`/`detailsContent`, and `error` provide supporting content.
+
+An option's `textInput` object can provide a related text field that appears only
+when that option is selected. Initialize the component after rendering to keep
+these fields synchronized with selection, form reset, and page restoration:
+
+```js
+import '@massds/mds-components/radio-buttons.css';
+import { initRadioButtons } from '@massds/mds-components/radio-buttons.js';
+
+const cleanup = initRadioButtons(document);
+// Call cleanup() before removing the component.
+```
+
+The standalone CSS includes Icon and Details toggle styles. Preserve its four
+sibling radio SVGs when copying the built component. The package-wide `index.css`
+also includes Radio buttons and resolves its assets from `./radio-buttons/`.
+
+Browser and accessibility specialist review should cover
+keyboard focus, touch targets, and screen-reader announcements before acceptance.
