@@ -1,0 +1,45 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import { switchDefaults } from '../../../../packages/components/src/switch/switch.data.js';
+import switchCss from '@massds/mds-components/switch.css?raw';
+import switchJs from '../../../../packages/components/src/switch/switch.js?raw';
+import { renderSwitch } from '../../utils/component-renderers.js';
+import { StoryCodeTabs } from '../../utils/CodeTabs/index.jsx';
+import * as SwitchStories from './switch.stories.js';
+
+export const getSwitchCodeTabs = (args) => [
+  {
+    label: 'HTML',
+    language: 'html',
+    code: renderSwitch({ ...switchDefaults, ...args })
+  },
+  {
+    label: 'CSS',
+    language: 'css',
+    code: switchCss
+  },
+  {
+    label: 'JavaScript',
+    language: 'javascript',
+    code: `${switchJs}\n\ninitSwitches();\n`
+  }
+];
+
+<Meta of={SwitchStories} />
+
+# Switch
+
+<Canvas of={SwitchStories.Playground} sourceState="none" />
+
+## API
+
+<Controls of={SwitchStories.Playground} />
+
+The `checked` property supplies the initial state. In this playground, activating the switch also updates the control and HTML snippet to match its current state.
+
+Use `htmlAttributes` in the render data to add native, ARIA, or data attributes to the button. The component owns its button type, switch role, checked state, and disabled state.
+
+## Code
+
+Load the JavaScript as a module, such as inside a `<script type="module">`, and call `initSwitches()` once for the document or a containing element. It returns a cleanup function. The script toggles `aria-checked` and dispatches a bubbling `change` event; your application should listen for that event to apply or persist the setting immediately.
+
+<StoryCodeTabs of={SwitchStories.Playground} getTabs={getSwitchCodeTabs} />

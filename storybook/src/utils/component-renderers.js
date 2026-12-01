@@ -199,4 +199,5 @@ export const renderFooter = createComponentRenderer('footer', { iconSvgMap });
 export const renderSiteHeader = createComponentRenderer('site-header');
 export const renderStateBanner = createComponentRenderer('state-banner', { iconSvgMap });
 export const renderStateSeal = createComponentRenderer('state-seal');
+export const renderSwitch = createComponentRenderer('switch');
 export const renderUtilityNav = createComponentRenderer('utility-nav', { iconSvgMap });

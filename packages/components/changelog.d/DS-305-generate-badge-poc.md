@@ -1,3 +1,4 @@
 ## Added
 
 - Added the Badge component with Neutral, Informative, Success, Warning, and Danger types, plus Storybook overview, content and accessibility guidance, controls, and HTML/CSS examples.
+- Added the Switch component with On and Off states, accessible keyboard interaction, and Storybook overview, guidance, controls, and HTML/CSS/JavaScript examples.

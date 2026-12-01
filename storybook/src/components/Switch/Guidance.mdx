@@ -1,0 +1,68 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as SwitchStories from './switch.stories.js';
+
+<Meta of={SwitchStories} />
+
+# Switch guidance
+
+---
+
+## Content
+
+### Best practices
+
+#### Do
+
+- Use a short, descriptive label that identifies the setting the switch controls
+- Write labels that make sense whether the switch is on or off
+- Keep the label visible so people can identify the setting before changing it
+
+#### Don't
+
+- Use labels that describe only one state, such as "Turn on notifications"
+- Rely on color alone to communicate whether the setting is on or off
+
+---
+
+## Design
+
+### Usage
+
+#### When to use
+
+- Use a switch for settings that have two states: on and off
+- Use a switch when changing a setting takes effect immediately, without requiring a separate action
+- Use a switch when people need to see the current state of a setting and change it directly
+
+#### When not to use
+
+- Don't use a switch when people must review or submit their changes before they take effect
+- Don't use a switch to trigger a one-time action, such as submitting a form or opening a page. Use a [Button](?path=/docs/components-button--overview) instead.
+- Don't use a switch when people must select one option from several mutually exclusive choices. Use a radio button instead.
+- Don't use a switch when people need to select multiple items from a list. Use checkboxes instead.
+- Don't use a switch when a setting requires additional confirmation before changing
+
+---
+
+## Accessibility
+
+### Mouse control
+
+- People can click the switch to change between On and Off
+- The switch visibly changes to show its current state
+
+### Touch control
+
+- People can tap the switch to change between On and Off
+
+### Keyboard control
+
+- People can use Tab to move focus to the switch
+- A visible focus indicator shows when the switch has keyboard focus
+- People can press Space or Enter to change the switch between on and off
+
+### Assistive technology
+
+- Screen readers identify the control as a switch and communicate its label and current state
+- The current state is announced as on or off when people interact with the switch
+- Changes to the switch's state are communicated to screen reader users
