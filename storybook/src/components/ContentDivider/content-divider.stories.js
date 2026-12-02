@@ -11,11 +11,16 @@ export default {
   render: (args) => {
     const preview = document.createElement('div');
     preview.className = 'sb-unstyled';
-    preview.style.inlineSize = 'min(288px, 100%)';
+    if (args.orientation === 'Vertical') {
+      preview.style.blockSize = '60px';
+    }
     preview.innerHTML = renderContentDivider(args);
     return preview;
   },
   args: contentDividerDefaults,
+  parameters: {
+    layout: 'padded'
+  },
   argTypes: {
     orientation: {
       control: 'inline-radio',
