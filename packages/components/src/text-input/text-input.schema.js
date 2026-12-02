@@ -1,7 +1,7 @@
 import { inputWrapperSchema } from '../input-wrapper/input-wrapper.schema.js';
 
 // These fields belong to the wrapper's internal composition API.
-const { controlMarkup, labelPosition, ...sharedInputSchema } = inputWrapperSchema;
+const { controlMarkup, ...sharedInputSchema } = inputWrapperSchema;
 
 export const textInputSchema = {
   ...sharedInputSchema,

@@ -6,12 +6,10 @@
   - Associate help text with id ~ '-help' using aria-describedby on the control.
   - When error and not disabled, also reference id ~ '-error' and set aria-invalid.
   - detailsContent accepts trusted rich HTML.
-  - Use labelPosition 'after' for an individual checkbox or radio.
   - Groups of choices require a separate fieldset/legend around their inputs.
 #}
 {% set inputWrapperId = id is defined ? id : inputWrapperDefaults.id %}
 {% set inputWrapperLabel = label is defined ? label : inputWrapperDefaults.label %}
-{% set inputWrapperLabelPosition = labelPosition is defined and labelPosition in inputWrapperLabelPositions ? labelPosition : inputWrapperDefaults.labelPosition %}
 {% set inputWrapperRequired = required is defined ? required : inputWrapperDefaults.required %}
 {% set inputWrapperHelpText = helpText is defined ? helpText : inputWrapperDefaults.helpText %}
 {% set inputWrapperDetailsText = detailsText is defined ? detailsText : inputWrapperDefaults.detailsText %}
@@ -20,7 +18,7 @@
 {% set inputWrapperError = (error is defined ? error : inputWrapperDefaults.error) and not inputWrapperDisabled %}
 {% set inputWrapperErrorMessage = errorMessage is defined ? errorMessage : inputWrapperDefaults.errorMessage %}
 {% set inputWrapperHtmlAttributes = htmlAttributes|default({}) %}
-{% set inputWrapperClass = 'mds-input-wrapper mds-input-wrapper--' ~ inputWrapperLabelPosition ~ (inputWrapperError ? ' mds-input-wrapper--error' : '') ~ (inputWrapperDisabled ? ' mds-input-wrapper--disabled' : '') ~ (inputWrapperHtmlAttributes.class|default('') ? ' ' ~ inputWrapperHtmlAttributes.class : '') %}
+{% set inputWrapperClass = 'mds-input-wrapper mds-input-wrapper--' ~ (inputWrapperError ? ' mds-input-wrapper--error' : '') ~ (inputWrapperDisabled ? ' mds-input-wrapper--disabled' : '') ~ (inputWrapperHtmlAttributes.class|default('') ? ' ' ~ inputWrapperHtmlAttributes.class : '') %}
 
 {% set inputWrapperControlMarkup %}
 {% block control %}
@@ -42,14 +40,7 @@
 <div
   class="{{ inputWrapperClass|e }}"
 >
-  {% if inputWrapperLabelPosition == 'after' %}
-    <div class="mds-input-wrapper__choice">
-      {{ inputWrapperControlMarkup | raw }}
-      {{ inputWrapperLabelMarkup | raw }}
-    </div>
-  {% else %}
-    {{ inputWrapperLabelMarkup | raw }}
-  {% endif %}
+  {{ inputWrapperLabelMarkup | raw }}
 
   {% if inputWrapperHelpText %}
     <div class="mds-input-wrapper__help" id="{{ inputWrapperId|e }}-help">
@@ -61,10 +52,7 @@
     {% include 'details-toggle.twig' with { text: inputWrapperDetailsText, content: inputWrapperDetailsContent } %}
   {% endif %}
 
-  {% if inputWrapperLabelPosition == 'above' %}
-    {{ inputWrapperControlMarkup | raw }}
-  {% endif %}
-
+  {{ inputWrapperControlMarkup | raw }}
   {% if inputWrapperError %}
     <p class="mds-input-wrapper__error" id="{{ inputWrapperId|e }}-error">
       {% include 'icon.twig' with { name: 'info', size: 'XS', weight: 'Regular' } %}

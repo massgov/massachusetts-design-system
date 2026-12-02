@@ -18,7 +18,7 @@
 {% set textInputErrorMessage = errorMessage is defined ? errorMessage : textInputDefaults.errorMessage %}
 {% set textInputErrorId = textInputId ~ '-error' %}
 {% set textInputClassName = textInputHtmlAttributes.class|default('') %}
-{% set textInputClass = 'mds-text-input__input' ~ (textInputClassName ? ' ' ~ textInputClassName : '')~ (textInputError and not textInputDisabled ? ' mds-text-input__input--error' : '')~ (textInputDisabled ? ' mds-text-input__input--disabled' : '') %}
+{% set textInputClass = 'mds-text-input' ~ (textInputClassName ? ' ' ~ textInputClassName : '')~ (textInputError and not textInputDisabled ? ' mds-text-input--error' : '')~ (textInputDisabled ? ' mds-text-input--disabled' : '') %}
 {% set textInputHelpId = textInputId ~ '-help' %}
 {% if textInputHelpText %}
   {% set textInputDescribedBy = (textInputDescribedBy ~ ' ' ~ textInputHelpId)|trim %}
@@ -32,15 +32,13 @@
   embed 'input-wrapper.twig' with {
     id: textInputId,
     label: textInputLabel,
-    labelPosition: 'above',
     required: textInputRequired,
     helpText: textInputHelpText,
     detailsText: textInputDetailsText,
     detailsContent: textInputDetailsContent,
     error: textInputError,
     errorMessage: textInputErrorMessage,
-    disabled: textInputDisabled,
-    htmlAttributes: { class: 'mds-text-input' }
+    disabled: textInputDisabled
   }
 %}
 {% block control %}

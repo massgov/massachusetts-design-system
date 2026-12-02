@@ -1,6 +1,5 @@
 export const inputWrapperSchema = {
   label: { type: 'string', default: 'Input label' },
-  labelPosition: { type: 'enum', options: ['above', 'after'], default: 'above' },
   required: { type: 'boolean', default: false },
   helpText: { type: 'string', default: '' },
   detailsText: { type: 'string', default: '' },

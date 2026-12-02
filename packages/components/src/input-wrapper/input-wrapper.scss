@@ -13,11 +13,9 @@
   gap: var(--mds-space-2xs);
   color: var(--mds-content-brand-neutral-default);
 
-  &__label-row,
-  &__choice {
+  &__label-row {
     display: flex;
     align-items: center;
-    gap: var(--mds-space-3xs);
   }
 
   &__label {
