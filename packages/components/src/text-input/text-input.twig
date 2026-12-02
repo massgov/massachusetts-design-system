@@ -43,29 +43,29 @@
     htmlAttributes: { class: 'mds-text-input' }
   }
 %}
-  {% block control %}
-    <input
-      class="{{ textInputClass|e }}"
-      id="{{ textInputId|e }}"
-      type="{{ textInputType|e }}"
-      {% if textInputPlaceholder %}
-        placeholder="{{ textInputPlaceholder|e }}"
-      {% endif %}
-      {% if textInputRequired %}
-        required
-      {% endif %}
-      {%
-        include 'shared/html-attributes.twig' with {
-          attributes: textInputHtmlAttributes,
-          exclude: textInputAttributeExclusions
-        }
-      %}
-      {% if textInputDisabled %}
-        disabled
-      {% endif %}
-      {% if textInputError %}
-        aria-invalid="true"
-      {% endif %}
-    >
-  {% endblock %}
+{% block control %}
+  <input
+    class="{{ textInputClass|e }}"
+    id="{{ textInputId|e }}"
+    type="{{ textInputType|e }}"
+    {% if textInputPlaceholder %}
+      placeholder="{{ textInputPlaceholder|e }}"
+    {% endif %}
+    {% if textInputRequired %}
+      required
+    {% endif %}
+    {%
+      include 'shared/html-attributes.twig' with {
+        attributes: textInputHtmlAttributes,
+        exclude: textInputAttributeExclusions
+      }
+    %}
+    {% if textInputDisabled %}
+      disabled
+    {% endif %}
+    {% if textInputError %}
+      aria-invalid="true"
+    {% endif %}
+  >
+{% endblock %}
 {% endembed %}
