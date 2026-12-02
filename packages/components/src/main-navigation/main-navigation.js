@@ -15,14 +15,30 @@ export function initMainNavigation(root = document) {
     const { signal } = abort;
     const media = win.matchMedia('(max-width: 768px)');
     const hover = win.matchMedia('(hover: hover)');
+    const reducedMotion = win.matchMedia('(prefers-reduced-motion: reduce)');
+    const openingAnimations = new Map();
     const buttons = [...nav.querySelectorAll('.mds-main-navigation__parent[aria-controls]')];
     const initialStates = buttons.map(button => button.getAttribute('aria-expanded') === 'true');
     let keyboard = false;
     const stacked = () => nav.classList.contains('mds-main-navigation--stacked') || media.matches;
 
-    function setExpanded(button, expanded) {
+    function setExpanded(button, expanded, animate = true) {
+      const submenu = button.nextElementSibling;
+      const wasHidden = submenu.hidden;
+      openingAnimations.get(submenu)?.cancel();
+      openingAnimations.delete(submenu);
       button.setAttribute('aria-expanded', String(expanded));
-      button.nextElementSibling.hidden = !expanded;
+      submenu.hidden = !expanded;
+
+      if (animate && expanded && wasHidden && stacked() && !reducedMotion.matches && submenu.animate) {
+        const styles = win.getComputedStyle(submenu);
+        const animation = submenu.animate([
+          { height: '0px', paddingBlock: '0px', opacity: 0, overflow: 'hidden' },
+          { height: `${submenu.getBoundingClientRect().height}px`, paddingBlock: styles.paddingBlock, opacity: 1, overflow: 'hidden' }
+        ], { duration: 200, easing: 'ease-in' });
+        openingAnimations.set(submenu, animation);
+        animation.onfinish = () => openingAnimations.delete(submenu);
+      }
     }
 
     function closeOthers(except) {
@@ -98,7 +114,7 @@ export function initMainNavigation(root = document) {
 
     cleanups.push(() => {
       abort.abort();
-      buttons.forEach((button, index) => setExpanded(button, initialStates[index]));
+      buttons.forEach((button, index) => setExpanded(button, initialStates[index], false));
       initialized.delete(nav);
     });
   }
