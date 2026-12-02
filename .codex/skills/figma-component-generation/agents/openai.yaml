@@ -1,0 +1,3 @@
+interface:
+  display_name: "Figma Component Generation"
+  short_description: "Build MDS components and Storybook docs from Figma"

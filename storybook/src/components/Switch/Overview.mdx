@@ -1,0 +1,47 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { useEffect, useRef } from 'react';
+import '@massds/mds-components/switch.css';
+import { switchDefaults } from '../../../../packages/components/src/switch/switch.data.js';
+import { initSwitches } from '../../../../packages/components/src/switch/switch.js';
+import { renderSwitch } from '../../utils/component-renderers.js';
+import * as SwitchStories from './switch.stories.js';
+
+export const SwitchExample = (args) => {
+  const ref = useRef(null);
+  useEffect(() => initSwitches(ref.current), []);
+  return (
+    <span
+      className="sb-unstyled mds-docs-example-item"
+      ref={ref}
+      dangerouslySetInnerHTML={{ __html: renderSwitch({ ...switchDefaults, ...args }) }}
+    />
+  );
+};
+
+<Meta of={SwitchStories} />
+
+# Switch overview
+
+A switch lets people turn a setting on or off. It shows the setting's current state and allows people to change it immediately, without submitting a form or confirming the change.
+
+<SwitchExample />
+
+---
+
+## States
+
+### On
+
+<div className="mds-docs-example-row mds-padding-block-md">
+  <SwitchExample checked={true} />
+</div>
+
+The setting is active. The switch has a green track, with the thumb positioned on the right.
+
+### Off
+
+<div className="mds-docs-example-row mds-padding-block-md">
+  <SwitchExample checked={false} />
+</div>
+
+The setting is inactive. The switch has a gray track, with the thumb positioned on the left.

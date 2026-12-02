@@ -30,6 +30,8 @@ Use this skill to translate a Figma documentation frame into a Storybook MDX pag
 
 4. Use utilities first, then shared docs helpers for example layout.
    - Prefer styles package utilities in MDX for spacing, background, radius, shadow, color, and text styling.
+   - Keep page spacing consistent with other overview and guidance pages. Inspect the space around rendered examples as well as the gaps between examples.
+   - When an examples `<div>` sits between a heading and a description and their surrounding margins leave insufficient space above and below the examples, add `mds-padding-block-md` to that wrapper. Keep `mds-gap-*` for spacing between the examples. Apply the padding only where needed; do not add it to every example row or compensate with a page-wide spacing reset.
    - Use shared docs layout classes from `storybook/.storybook/docs-markdown.css` for reusable patterns that utilities do not express, such as rendered example rows, stacks, inline example wrappers, or surfaces.
    - If a new custom layout style is needed and can apply to multiple component overview pages, add it to `docs-markdown.css` with a generic `mds-docs-*` name and scope it under `#storybook-docs`.
    - Create component-specific overview CSS only for behavior or layout that is genuinely unique to that component and cannot be generalized.
@@ -110,3 +112,18 @@ Use shared docs helpers only when utilities are not enough:
 ```
 
 Apply utilities in MDX for the rest, for example `mds-gap-md`, `mds-padding-inline-xs`, `mds-padding-block-xs`, and `mds-background-section-utility-static-black`.
+
+For the heading → examples → description case with insufficient surrounding space, use the existing block-padding utility on the examples wrapper:
+
+```mdx
+### Type
+
+<div className="mds-docs-example-row mds-gap-md mds-padding-block-md">
+  <BadgeExample text="Neutral" type="Neutral" />
+  <BadgeExample text="Informative" type="Informative" />
+</div>
+
+Badges use color and text to distinguish different types of information.
+```
+
+Render these examples through the page's local component helper. This wrapper supplies space above and below the examples while preserving shared Markdown heading, paragraph, and list styles.

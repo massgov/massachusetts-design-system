@@ -1,0 +1,126 @@
+@use "pkg:@massds/mds-styles/scss" as mixins;
+
+.mds-switch {
+  --mds-switch-track-width: 44px;
+  --mds-switch-track-height: 24px;
+  --mds-switch-thumb-size: 20px;
+  --mds-switch-thumb-inset: 2px;
+  --mds-switch-track-background: var(--mds-interactive-brand-neutral-mid);
+  --mds-switch-thumb-background: var(--mds-base-white);
+  --mds-switch-thumb-shadow: 0 1px 2px #00000040;
+
+  @include mixins.text("caption-lg");
+
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-sm);
+  min-height: 44px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  appearance: none;
+  background: transparent;
+  color: var(--mds-content-brand-neutral-default);
+  cursor: pointer;
+  text-align: start;
+  vertical-align: middle;
+
+  &[aria-checked="true"] {
+    --mds-switch-track-background: var(--mds-interactive-brand-secondary-mid);
+  }
+
+  &__label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+
+    &--hidden {
+      @include mixins.visually-hidden;
+    }
+  }
+
+  &__track {
+    position: relative;
+    display: block;
+    flex: none;
+    width: var(--mds-switch-track-width);
+    height: var(--mds-switch-track-height);
+    border-radius: var(--mds-radius-max);
+    background-color: var(--mds-switch-track-background);
+
+    &::after {
+      position: absolute;
+      inset-block-start: var(--mds-switch-thumb-inset);
+      inset-inline-start: var(--mds-switch-thumb-inset);
+      width: var(--mds-switch-thumb-size);
+      height: var(--mds-switch-thumb-size);
+      border-radius: var(--mds-radius-max);
+      background-color: var(--mds-switch-thumb-background);
+      box-shadow: var(--mds-switch-thumb-shadow);
+      content: "";
+      transition: inset-inline-start var(--mds-motion-duration-fastest) var(--mds-motion-ease-curve-standard);
+    }
+  }
+
+  &[aria-checked="true"] &__track::after {
+    inset-inline-start: calc(100% - var(--mds-switch-thumb-size) - var(--mds-switch-thumb-inset));
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &:focus-visible &__track {
+    outline: 2px solid var(--mds-focus-on-light);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    --mds-switch-track-background: var(--mds-interactive-brand-neutral-disabled);
+
+    color: var(--mds-content-brand-neutral-disabled);
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__track::after {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    &__track {
+      forced-color-adjust: none;
+      outline: 1px solid ButtonText;
+      background-color: Canvas;
+
+      &::after {
+        background-color: ButtonText;
+        box-shadow: none;
+      }
+    }
+
+    &[aria-checked="true"] &__track {
+      background-color: Highlight;
+
+      &::after {
+        background-color: HighlightText;
+      }
+    }
+
+    &:focus-visible &__track {
+      outline: 2px solid Highlight;
+    }
+
+    &:disabled &__track {
+      outline-color: GrayText;
+      background-color: Canvas;
+
+      &::after {
+        background-color: GrayText;
+      }
+    }
+  }
+}

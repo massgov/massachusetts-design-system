@@ -1,0 +1,44 @@
+@use "pkg:@massds/mds-styles/scss" as mixins;
+
+.mds-content-divider {
+  --mds-content-divider-color: var(--mds-border-brand-neutral-low);
+  --mds-content-divider-thickness: 1px;
+  --mds-content-divider-length: 100%;
+
+  @include mixins.box-sizing-reset;
+
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--mds-content-divider-length);
+  max-inline-size: 100%;
+  block-size: var(--mds-space-sm);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+
+  &::before {
+    display: block;
+    flex: none;
+    inline-size: 100%;
+    block-size: 0;
+    border-block-start: var(--mds-content-divider-thickness) solid var(--mds-content-divider-color);
+    content: "";
+  }
+
+  &--orientation-vertical {
+    --mds-content-divider-length: 196px;
+
+    inline-size: var(--mds-space-sm);
+    block-size: var(--mds-content-divider-length);
+
+    &::before {
+      inline-size: 0;
+      block-size: 100%;
+      border-block-start: 0;
+      border-inline-start: var(--mds-content-divider-thickness) solid var(--mds-content-divider-color);
+    }
+  }
+}
