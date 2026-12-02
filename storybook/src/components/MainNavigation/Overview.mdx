@@ -1,0 +1,39 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { MainNavigationExample } from './MainNavigationExample.jsx';
+import * as MainNavigationStories from './main-navigation.stories.js';
+
+<Meta of={MainNavigationStories} />
+
+<div className="mds-main-navigation-overview">
+
+# Main menu overview
+
+Use the main menu to help people navigate the primary sections of a website or application. Main menu items either link directly to a destination or open a submenu of related destinations.
+
+<MainNavigationExample />
+
+<aside className="mds-main-menu-context" aria-labelledby="main-menu-context-heading">
+
+<h2 id="main-menu-context-heading">See the main menu in context</h2>
+
+Explore the [Navigation layouts template](#) to see how Main menu works with Site header, Utility navigation, and options such as the hamburger menu and a cross-link to Mass.gov.
+
+</aside>
+
+---
+
+## Variants
+
+### Horizontal
+
+Displays main menu items in a horizontal row. Sub menu items appear in a [dropdown menu](?path=/docs/components-menu--overview) below the row when their main menu item is opened.
+
+<MainNavigationExample />
+
+### Stacked
+
+Displays main menu items vertically. When opened, a main menu item shows its sub menu items beneath it in the same column.
+
+<MainNavigationExample variant="Stacked" />
+
+</div>

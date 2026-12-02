@@ -1,0 +1,91 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as MainNavigationStories from './main-navigation.stories.js';
+import './main-navigation.guidance.css';
+
+<Meta of={MainNavigationStories} />
+
+<div className="mds-main-navigation-guidance">
+
+# Main menu guidance
+
+---
+
+## Content
+
+### Best practices
+
+#### Do
+
+- Use short, descriptive labels that help people understand a destination or group of destinations
+- Keep main menu items focused on the site's primary destinations and groups
+- Give sub menu items distinct labels so people can tell destinations apart
+
+#### Don’t
+
+- Use vague or similar labels that make destinations difficult to distinguish
+
+---
+
+## Design
+
+### Usage
+
+#### When to use
+
+- Use Horizontal when main menu items need to appear in a row
+- Use Stacked when main menu items need to appear vertically, including in narrower layouts
+- Use a main menu item with sub menu items to group related destinations; selecting it opens the submenu instead of navigating to a separate landing page
+- Use a main menu item without sub menu items when selecting it should navigate directly to a destination
+
+#### When not to use
+
+- Don't use the main menu for personalization controls outside the site's primary navigation; use [Utility navigation](?path=/docs/components-utility-navigation--overview) instead
+- Don't use the main menu to move between sections within a single page
+
+### Responsive behavior
+
+- Horizontal and Stacked can be used independently or together as part of a responsive layout
+- When the layout changes from Horizontal to Stacked, sub menu items change from a dropdown to an expanded list beneath their main menu item
+- In Stacked, the main menu item containing the current sub menu item starts expanded so people can see their location in the navigation
+
+---
+
+## Accessibility
+
+### Mouse control
+
+- Clicking a main menu item with sub menu items opens its submenu
+- Clicking a main menu item without sub menu items, or a sub menu item, navigates to the selected destination
+- Clicking elsewhere on the page closes the open submenu and removes focus from the main menu item that opened it
+
+### Touch control
+
+- Tapping a main menu item opens its submenu or navigates directly, depending on whether it has sub menu items
+- Tapping a sub menu item navigates to its destination
+- Tapping elsewhere on the page closes the open submenu and removes focus from the main menu item that opened it
+
+### Keyboard control
+
+- Tab and Shift+Tab move focus through the navigation items
+- Enter or Space on a focused main menu item with sub menu items opens its submenu and moves focus to the first sub menu item
+- Enter or Space on a focused main menu item without sub menu items, or a focused sub menu item, navigates to its destination
+- Escape closes an open submenu and removes focus from the main menu
+
+### Assistive technology
+
+- People using assistive technology can distinguish main menu items that navigate directly to a destination from those that open a submenu
+- People using assistive technology can identify the current destination and understand how sub menu items relate to their main menu item
+
+---
+
+## Related components
+
+<div>
+
+[Dropdown menu](?path=/docs/components-menu--guidance) — see its guidance for decisions specific to the submenu opened by a main menu item
+
+[Utility navigation](?path=/docs/components-utility-navigation--overview) — use for global utilities and personalization controls outside the site's primary navigation
+
+</div>
+
+</div>

@@ -1,0 +1,55 @@
+.mds-main-navigation-overview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-md);
+  padding-block-end: var(--mds-space-3xl);
+}
+
+#storybook-docs .mds-main-navigation-overview :is(h1, h2, h3, p, hr) {
+  margin-block: 0;
+}
+
+#storybook-docs .mds-main-navigation-overview h1 {
+  padding-block: var(--mds-space-xs);
+}
+
+#storybook-docs .mds-main-navigation-overview hr {
+  width: 100%;
+  margin-block: var(--mds-space-2xs);
+}
+
+.mds-main-menu-context {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-sm);
+  padding-inline-start: var(--mds-space-md);
+  margin-inline-start: var(--mds-space-2xs);
+  border-inline-start: 1px solid var(--mds-border-brand-neutral-low);
+}
+
+#storybook-docs .mds-main-menu-context h2 {
+  font-size: var(--mds-text-heading-font-size-sm);
+  line-height: var(--mds-text-heading-line-height-sm);
+}
+
+#storybook-docs .mds-main-menu-context p {
+  font-size: var(--mds-text-body-font-size);
+  line-height: var(--mds-text-body-line-height);
+}
+
+.mds-main-navigation-example {
+  position: relative;
+  width: 100%;
+}
+
+.mds-main-navigation-example--stacked {
+  width: 320px;
+  max-width: 100%;
+  box-shadow: var(--mds-shadow-container);
+}
+
+/* Keep dropdowns visible above the following documentation content. */
+.mds-main-navigation-example:focus-within,
+.mds-main-navigation-example:hover {
+  z-index: 1;
+}
