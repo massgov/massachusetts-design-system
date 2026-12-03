@@ -26,7 +26,7 @@
 {% if textInputError %}
   {% set textInputDescribedBy = (textInputDescribedBy ~ ' ' ~ textInputErrorId)|trim %}
 {% endif %}
-{% set textInputAttributeExclusions = ['aria-describedby', 'aria-invalid', 'class', 'disabled', 'id', 'placeholder', 'required', 'type'] %}
+{% set textInputAttributeExclusions = ['class', 'disabled', 'id', 'placeholder', 'required', 'type'] %}
 
 {%
   embed 'input-wrapper.twig' with {
