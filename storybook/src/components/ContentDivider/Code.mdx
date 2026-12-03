@@ -28,7 +28,9 @@ export const getContentDividerCodeTabs = (args) => [
 
 <Controls of={ContentDividerStories.Playground} />
 
-The horizontal divider fills the available width. The vertical divider defaults to 196px tall. Set `--mds-content-divider-length` on the element to specify its width or height for the chosen orientation; vertical percentage lengths require a parent with a definite height.
+The horizontal divider spans 100% of its parent container's content width. The vertical divider fills its parent container's available content height. Set dimensions on the parent to control the divider's length.
+
+For a parent with a content-driven height, place a vertical divider directly in a flex row or grid row so it stretches with the surrounding content. A plain block wrapper needs an explicit height to provide available vertical space.
 
 Use `htmlAttributes` in render data to add custom classes, IDs, data attributes, or an inline style. The component always renders `aria-hidden="true"` and excludes focus and separator-role attributes because it is decorative.
 
