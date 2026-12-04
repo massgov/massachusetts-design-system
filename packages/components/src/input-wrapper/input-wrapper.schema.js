@@ -1,4 +1,5 @@
 export const inputWrapperSchema = {
+  id: { type: 'string', default: '' },
   label: { type: 'string', default: 'Input label' },
   required: { type: 'boolean', default: false },
   helpText: { type: 'string', default: '' },

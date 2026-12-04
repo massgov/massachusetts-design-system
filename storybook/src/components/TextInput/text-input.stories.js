@@ -14,6 +14,14 @@ function renderPlayground(args) {
 }
 
 const textInputControls = {
+  id: {
+    control: 'text',
+    description: 'Unique input ID. An ID is generated when this is empty.'
+  },
+  htmlAttributes: {
+    control: 'object',
+    description: 'Additional input attributes such as name, autocomplete, and data-* attributes. Set schema fields as top-level options. Additional aria-describedby IDs are appended to the generated IDs. Use error to set aria-invalid.'
+  },
   label: {
     control: 'text',
     table: { category: controlCategories.content }

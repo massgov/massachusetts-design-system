@@ -5,6 +5,12 @@ export { textInputSchema } from './text-input.schema.js';
 
 export const textInputDefaults = getSchemaDefaults(textInputSchema);
 export const textInputTypes = getSchemaOptions(textInputSchema).type;
+export const textInputAttributeExclusions = [
+  ...Object.keys(textInputSchema).map((name) => name.toLowerCase()),
+  'class',
+  'aria-describedby',
+  'aria-invalid'
+];
 
 export const textInputExampleData = {
   ...textInputDefaults,
