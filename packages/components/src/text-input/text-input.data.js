@@ -9,8 +9,7 @@ export const textInputAttributeExclusions = [
   ...Object.keys(textInputSchema).map((name) => name.toLowerCase()),
   'class',
   'aria-describedby',
-  'aria-invalid',
-  'aria-required'
+  'aria-invalid'
 ];
 
 export const textInputExampleData = {

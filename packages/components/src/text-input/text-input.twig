@@ -61,7 +61,6 @@
     {% endif %}
     {% if textInputRequired %}
       required
-      aria-required="true"
     {% endif %}
     {% if textInputDescriptions %}
       aria-describedby="{{ textInputDescriptions|join(' ')|e }}"
