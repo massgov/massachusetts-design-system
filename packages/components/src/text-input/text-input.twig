@@ -2,71 +2,60 @@
   Text input data:
   - id must be unique on the page so the label and supporting content can be associated with the input.
   - detailsContent supports trusted rich text.
-  - htmlAttributes are applied to the input element.
+  - htmlAttributes extends the input with attributes outside the schema.
+  - Use error to set aria-invalid. Additional aria-describedby IDs are appended.
 #}
-{% set textInputId = id|default(textInputDefaults.id) %}
+{% set textInputHtmlAttributes = htmlAttributes|default({}) %}
+{% set textInputId = id|default('mds-text-input_' ~ random(2147483647) ~ '-' ~ random(2147483647)) %}
 {% set textInputLabel = label is defined ? label : textInputDefaults.label %}
 {% set textInputHelpText = helpText is defined ? helpText : textInputDefaults.helpText %}
 {% set textInputRequired = required|default(textInputDefaults.required) %}
-{% set textInputType = type is defined ? type : textInputDefaults.type %}
+{% set textInputType = type is defined and type in textInputTypes ? type : textInputDefaults.type %}
 {% set textInputDetailsText = detailsText is defined ? detailsText : textInputDefaults.detailsText %}
 {% set textInputDetailsContent = detailsContent is defined ? detailsContent : textInputDefaults.detailsContent %}
-{% set textInputValue = value is defined ? value : textInputDefaults.value %}
 {% set textInputPlaceholder = placeholder is defined ? placeholder : textInputDefaults.placeholder %}
 {% set textInputDisabled = disabled|default(textInputDefaults.disabled) %}
-{% set textInputError = error|default(textInputDefaults.error) %}
+{% set textInputError = error|default(textInputDefaults.error) and not textInputDisabled %}
 {% set textInputErrorMessage = errorMessage is defined ? errorMessage : textInputDefaults.errorMessage %}
-{% set textInputErrorId = textInputId ~ '-error' %}
-{% set textInputHtmlAttributes = htmlAttributes|default({}) %}
-{% set textInputClassName = textInputHtmlAttributes.class|default('') %}
-{% set textInputClass = 'mds-text-input__input' ~ (textInputClassName ? ' ' ~ textInputClassName : '')~ (textInputError ? ' mds-text-input__input--error' : '')~ (textInputDisabled ? ' mds-text-input__input--disabled' : '') %}
-{% set textInputHelpId = textInputId ~ '-help' %}
-{% set textInputDescribedBy = textInputHtmlAttributes['aria-describedby']|default('') %}
-{% if textInputHelpText %}
-  {% set textInputDescribedBy = (textInputDescribedBy ~ ' ' ~ textInputHelpId)|trim %}
-{% endif %}
-{% set textInputAttributeExclusions = ['aria-describedby', 'aria-required', 'class', 'disabled', 'id', 'placeholder', 'required', 'type', 'value'] %}
-
-<div
-  class="mds-text-input"
->
-  <div class="mds-text-input__label-group">
-    <div class="mds-text-input__label-row">
-      <label class="mds-text-input__label" for="{{ textInputId|e }}">
-        {{- textInputLabel | e -}}
-      </label>
-      {% if textInputRequired %}
-        <span class="mds-text-input__required" aria-hidden="true">*</span>
-      {% endif %}
-    </div>
-
-    {% if textInputHelpText %}
-      <div class="mds-text-input__help" id="{{ textInputHelpId|e }}">
-        {{ textInputHelpText | e }}
-      </div>
-    {% endif %}
-  </div>
-
-  {% if textInputDetailsText and textInputDetailsContent %}
-    {%
-      include 'details-toggle.twig' with {
-        text: textInputDetailsText,
-        content: textInputDetailsContent
-
-      }
-    %}
+{% set textInputClassName = '' %}
+{% set textInputAdditionalDescriptions = '' %}
+{% for name, value in textInputHtmlAttributes %}
+  {% if name|lower == 'class' %}
+    {% set textInputClassName = value|default('') %}
+  {% elseif name|lower == 'aria-describedby' %}
+    {% set textInputAdditionalDescriptions = value|default('') %}
   {% endif %}
+{% endfor %}
+{% set textInputClass = 'mds-text-input' ~ (textInputClassName ? ' ' ~ textInputClassName : '') ~ (textInputError ? ' mds-text-input--error' : '') ~ (textInputDisabled ? ' mds-text-input--disabled' : '') %}
+{% set textInputDescriptions = [] %}
+{% if textInputHelpText %}
+  {% set textInputDescriptions = textInputDescriptions|merge([textInputId ~ '-help']) %}
+{% endif %}
+{% if textInputError %}
+  {% set textInputDescriptions = textInputDescriptions|merge([textInputId ~ '-error']) %}
+{% endif %}
+{% if textInputAdditionalDescriptions|trim %}
+  {% set textInputDescriptions = textInputDescriptions|merge([textInputAdditionalDescriptions|trim]) %}
+{% endif %}
 
+{%
+  embed 'input-wrapper.twig' with {
+    id: textInputId,
+    label: textInputLabel,
+    required: textInputRequired,
+    helpText: textInputHelpText,
+    detailsText: textInputDetailsText,
+    detailsContent: textInputDetailsContent,
+    error: textInputError,
+    errorMessage: textInputErrorMessage,
+    disabled: textInputDisabled
+  }
+%}
+{% block control %}
   <input
     class="{{ textInputClass|e }}"
     id="{{ textInputId|e }}"
     type="{{ textInputType|e }}"
-    {% if textInputName %}
-      name="{{ textInputName|e }}"
-    {% endif %}
-    {% if textInputValue is not null %}
-      value="{{ textInputValue|e }}"
-    {% endif %}
     {% if textInputPlaceholder %}
       placeholder="{{ textInputPlaceholder|e }}"
     {% endif %}
@@ -74,8 +63,8 @@
       required
       aria-required="true"
     {% endif %}
-    {% if textInputDescribedBy or textInputError %}
-      aria-describedby="{{ (textInputDescribedBy ~ (textInputError ? ' ' ~ textInputErrorId : ''))|trim|e }}"
+    {% if textInputDescriptions %}
+      aria-describedby="{{ textInputDescriptions|join(' ')|e }}"
     {% endif %}
     {%
       include 'shared/html-attributes.twig' with {
@@ -90,18 +79,5 @@
       aria-invalid="true"
     {% endif %}
   >
-  {% if textInputError %}
-    <p class="mds-text-input__input--error-message" id="{{ textInputErrorId|e }}">
-      {%
-        include 'icon.twig' with {
-          name: 'info',
-          size: 'XS',
-          weight: 'Regular'
-        }
-      %}
-      <span class="mds-text-input__input--error-message-text">
-        {{ textInputErrorMessage | e }}
-      </span>
-    </p>
-  {% endif %}
-</div>
+{% endblock %}
+{% endembed %}

@@ -5,7 +5,7 @@ import { textInputDefaults } from '../../../../packages/components/src/text-inpu
 import { renderTextInput } from '../../utils/component-renderers.js';
 import * as TextInputStories from './text-input.stories.js';
 
-export const TextInputExample = ({ id = textInputDefaults.id, style = {}, ...args }) => {
+export const TextInputExample = ({ id = 'text-input', style = {}, ...args }) => {
   const exampleId = useId();
   return (
   <div
@@ -61,7 +61,7 @@ Use helper text to add clarity or example information where a label may not be a
 
 Use to provide direction to the user about an input field. For example, a city field may use an example city name within the input field as placeholder text.
 
-<TextInputExample id="text-input-placeholder" label="City" />
+<TextInputExample id="text-input-placeholder" placeholder="Ex. Boston" label="City" />
 
 ### With details toggle
 

@@ -10,7 +10,7 @@ function renderPlayground(args) {
 
   preview.style.inlineSize = '260px';
   preview.style.maxInlineSize = '100%';
-  preview.innerHTML = renderTextInput({ ...args, id: `${args.id}-${++previewId}` });
+  preview.innerHTML = renderTextInput({ ...args, id: `${args.id || 'text-input'}-${++previewId}` });
 
   return preview;
 }
@@ -18,8 +18,11 @@ function renderPlayground(args) {
 const textInputControls = {
   id: {
     control: 'text',
-    description: 'Use a unique input ID on each page to associate its label and supporting text.',
-    table: { category: controlCategories.html }
+    description: 'Unique input ID. An ID is generated when this is empty.'
+  },
+  htmlAttributes: {
+    control: 'object',
+    description: 'Additional input attributes such as name, autocomplete, and data-* attributes. Set schema fields as top-level options. Additional aria-describedby IDs are appended to the generated IDs. Use error to set aria-invalid.'
   },
   label: {
     control: 'text',
@@ -43,6 +46,7 @@ const textInputControls = {
     table: { category: controlCategories.design }
   },
   errorMessage: {
+    if: { arg: 'error', eq: true },
     control: 'text',
     table: { category: controlCategories.design }
   },
@@ -59,6 +63,7 @@ const textInputControls = {
     table: { category: controlCategories.content }
   },
   detailsContent: {
+    if: { arg: 'detailsText', truthy: true },
     control: 'text',
     description: 'Supports rich text.',
     table: { category: controlCategories.content }
