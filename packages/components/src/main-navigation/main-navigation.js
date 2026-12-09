@@ -16,7 +16,7 @@ export function initMainNavigation(root = document) {
     const media = win.matchMedia('(max-width: 768px)');
     const hover = win.matchMedia('(hover: hover)');
     const reducedMotion = win.matchMedia('(prefers-reduced-motion: reduce)');
-    const openingAnimations = new Map();
+    const submenuAnimations = new Map();
     const buttons = [...nav.querySelectorAll('.mds-main-navigation__parent[aria-controls]')];
     const initialStates = buttons.map(button => button.getAttribute('aria-expanded') === 'true');
     let keyboard = false;
@@ -24,21 +24,36 @@ export function initMainNavigation(root = document) {
 
     function setExpanded(button, expanded, animate = true) {
       const submenu = button.nextElementSibling;
-      const wasHidden = submenu.hidden;
-      openingAnimations.get(submenu)?.cancel();
-      openingAnimations.delete(submenu);
-      button.setAttribute('aria-expanded', String(expanded));
-      submenu.hidden = !expanded;
+      if (animate && button.getAttribute('aria-expanded') === String(expanded)) return;
 
-      if (animate && expanded && wasHidden && stacked() && !reducedMotion.matches && submenu.animate) {
-        const styles = win.getComputedStyle(submenu);
-        const animation = submenu.animate([
-          { height: '0px', paddingBlock: '0px', opacity: 0, overflow: 'hidden' },
-          { height: `${submenu.getBoundingClientRect().height}px`, paddingBlock: styles.paddingBlock, opacity: 1, overflow: 'hidden' }
-        ], { duration: 200, easing: 'ease-in' });
-        openingAnimations.set(submenu, animation);
-        animation.onfinish = () => openingAnimations.delete(submenu);
+      const styles = win.getComputedStyle(submenu);
+      const start = submenu.hidden
+        ? { height: '0px', paddingBlock: '0px', opacity: 0, overflow: 'hidden' }
+        : { height: `${submenu.getBoundingClientRect().height}px`, paddingBlock: styles.paddingBlock, opacity: styles.opacity, overflow: 'hidden' };
+      const previousAnimation = submenuAnimations.get(submenu);
+      if (previousAnimation) {
+        previousAnimation.onfinish = null;
+        previousAnimation.cancel();
+        submenuAnimations.delete(submenu);
       }
+      button.setAttribute('aria-expanded', String(expanded));
+      submenu.inert = !expanded;
+
+      if (!animate || !stacked() || reducedMotion.matches || !submenu.animate) {
+        submenu.hidden = !expanded;
+        return;
+      }
+
+      submenu.hidden = false;
+      const end = expanded
+        ? { height: `${submenu.getBoundingClientRect().height}px`, paddingBlock: win.getComputedStyle(submenu).paddingBlock, opacity: 1, overflow: 'hidden' }
+        : { height: '0px', paddingBlock: '0px', opacity: 0, overflow: 'hidden' };
+      const animation = submenu.animate([start, end], { duration: 200, easing: 'ease-in' });
+      submenuAnimations.set(submenu, animation);
+      animation.onfinish = () => {
+        submenu.hidden = !expanded;
+        submenuAnimations.delete(submenu);
+      };
     }
 
     function closeOthers(except) {
@@ -119,4 +134,12 @@ export function initMainNavigation(root = document) {
     });
   }
   return () => cleanups.forEach(cleanup => cleanup());
+}
+
+if (typeof document !== 'undefined') {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => initMainNavigation(), { once: true });
+  } else {
+    initMainNavigation();
+  }
 }

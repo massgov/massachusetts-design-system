@@ -9,7 +9,7 @@ import * as MainNavigationStories from './main-navigation.stories.js';
 export const getMainNavigationCodeTabs = (args) => [
   { label: 'HTML', language: 'html', code: renderMainNavigation({ ...mainNavigationDefaults, ...args }) },
   { label: 'CSS', language: 'css', code: mainNavigationCss },
-  { label: 'JavaScript', language: 'javascript', code: mainNavigationJs }
+  { label: 'JavaScript', language: 'javascript', code: mainNavigationJs.replace('export function initMainNavigation', 'function initMainNavigation') }
 ];
 
 <Meta of={MainNavigationStories} />
@@ -28,15 +28,16 @@ The optional `stackedText` label is used in the vertical layout. Give each navig
 
 ## Setup
 
-Render `main-navigation.twig` with the schema-backed component data, then initialize its interactions after inserting the HTML:
+Copy the HTML, CSS, and JavaScript tabs into a page or CodePen. The JavaScript initializes Main menu automatically when the page is ready.
+
+For projects using modules, import the styles and script:
 
 ```js
 import '@massds/mds-components/main-navigation.css';
-import { initMainNavigation } from '@massds/mds-components/main-navigation.js';
-
-const cleanup = initMainNavigation(document);
-// Call cleanup() before removing the navigation.
+import '@massds/mds-components/main-navigation.js';
 ```
+
+For navigation added after page load, call the exported `initMainNavigation(root)` after inserting its markup. It returns a cleanup function to call before removing that navigation. Repeated initialization does not attach duplicate listeners.
 
 The initializer supports parent buttons, one open section at a time, desktop hover, Arrow Down to open and focus the first child, and Escape to close and return focus to the parent. Tab follows the visible links and buttons in document order. The component requires JavaScript for these interactions.
 

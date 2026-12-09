@@ -105,6 +105,13 @@
     padding: var(--mds-space-3xs);
     color: var(--mds-content-brand-secondary-mid);
     flex: none;
+    transition: transform 200ms ease-in;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__caret {
+      transition: none;
+    }
   }
 
   &__parent[aria-expanded="true"] &__caret {
