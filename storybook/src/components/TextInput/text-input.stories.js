@@ -3,17 +3,24 @@ import { textInputExampleData } from '../../../../packages/components/src/text-i
 import { renderTextInput } from '../../utils/component-renderers.js';
 import { controlCategories } from '../../utils/controlCategories.js';
 
+let previewId = 0;
+
 function renderPlayground(args) {
   const preview = document.createElement('div');
 
   preview.style.inlineSize = '260px';
   preview.style.maxInlineSize = '100%';
-  preview.innerHTML = renderTextInput(args);
+  preview.innerHTML = renderTextInput({ ...args, id: `${args.id}-${++previewId}` });
 
   return preview;
 }
 
 const textInputControls = {
+  id: {
+    control: 'text',
+    description: 'Use a unique input ID on each page to associate its label and supporting text.',
+    table: { category: controlCategories.html }
+  },
   label: {
     control: 'text',
     table: { category: controlCategories.content }

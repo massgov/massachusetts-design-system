@@ -1,4 +1,5 @@
 export const textInputSchema = {
+  id: { type: 'string', default: 'text-input' },
   label: { type: 'string', default: 'Text input label' },
   required: { type: 'boolean', default: false },
   helpText: { type: 'string', default: '' },

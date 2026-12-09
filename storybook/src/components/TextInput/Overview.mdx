@@ -1,21 +1,26 @@
 import { Meta } from '@storybook/addon-docs/blocks';
+import { useId } from 'react';
 import '@massds/mds-components/text-input.css';
 import { textInputDefaults } from '../../../../packages/components/src/text-input/text-input.data.js';
 import { renderTextInput } from '../../utils/component-renderers.js';
 import * as TextInputStories from './text-input.stories.js';
 
-export const TextInputExample = ({ style = {}, ...args }) => (
+export const TextInputExample = ({ id = textInputDefaults.id, style = {}, ...args }) => {
+  const exampleId = useId();
+  return (
   <div
     className="sb-unstyled"
     style={{ inlineSize: '260px', maxInlineSize: '100%', ...style }}
     dangerouslySetInnerHTML={{
       __html: renderTextInput({
         ...textInputDefaults,
-        ...args
+        ...args,
+        id: `${id}-${exampleId}`
       })
     }}
   />
-);
+  );
+};
 
 <Meta of={TextInputStories} />
 
