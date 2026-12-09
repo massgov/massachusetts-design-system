@@ -21,7 +21,8 @@ export function isSharedTemplateId(templateId = '') {
 }
 
 export function getStaticIncludeTemplateIds(templateSource = '') {
-  const includePattern = /{%-?\s*include\s+(['"])([^'"]+)\1/g;
+  const includePattern =
+  /{%-?\s*(?:include|embed)\s+(['"])([^'"]+)\1/g;
   const templateIds = new Set();
   const sourceWithoutComments = templateSource.replace(/{#[\s\S]*?#}/g, '');
   let match;
