@@ -3,14 +3,12 @@ import { textInputExampleData } from '../../../../packages/components/src/text-i
 import { renderTextInput } from '../../utils/component-renderers.js';
 import { controlCategories } from '../../utils/controlCategories.js';
 
-let previewId = 0;
-
 function renderPlayground(args) {
   const preview = document.createElement('div');
 
   preview.style.inlineSize = '260px';
   preview.style.maxInlineSize = '100%';
-  preview.innerHTML = renderTextInput({ ...args, id: `${args.id || 'text-input'}-${++previewId}` });
+  preview.innerHTML = renderTextInput(args);
 
   return preview;
 }
