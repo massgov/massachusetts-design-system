@@ -17,6 +17,7 @@ export function initMainNavigation(root = document) {
     const hover = win.matchMedia('(hover: hover)');
     const reducedMotion = win.matchMedia('(prefers-reduced-motion: reduce)');
     const submenuAnimations = new Map();
+    const hoverOpened = new WeakSet();
     const buttons = [...nav.querySelectorAll('.mds-main-navigation__parent[aria-controls]')];
     const initialStates = buttons.map(button => button.getAttribute('aria-expanded') === 'true');
     let keyboard = false;
@@ -24,6 +25,7 @@ export function initMainNavigation(root = document) {
 
     function setExpanded(button, expanded, animate = true) {
       const submenu = button.nextElementSibling;
+      if (!expanded) hoverOpened.delete(button);
       if (animate && button.getAttribute('aria-expanded') === String(expanded)) return;
 
       const styles = win.getComputedStyle(submenu);
@@ -60,9 +62,12 @@ export function initMainNavigation(root = document) {
       for (const button of buttons) if (button !== except) setExpanded(button, false);
     }
 
-    function open(button) {
+    function open(button, fromHover = false) {
+      const wasExpanded = button.getAttribute('aria-expanded') === 'true';
       closeOthers(button);
       setExpanded(button, true);
+      if (!fromHover) hoverOpened.delete(button);
+      else if (!wasExpanded) hoverOpened.add(button);
       const submenu = button.nextElementSibling;
       submenu.style.removeProperty('inset-inline-start');
       submenu.style.removeProperty('inset-inline-end');
@@ -75,7 +80,8 @@ export function initMainNavigation(root = document) {
     nav.addEventListener('click', event => {
       const button = event.target.closest('.mds-main-navigation__parent[aria-controls]');
       if (button) {
-        if (button.getAttribute('aria-expanded') === 'true') setExpanded(button, false);
+        const confirmHover = !stacked() && hoverOpened.has(button) && (!event.pointerType || event.pointerType === 'mouse');
+        if (button.getAttribute('aria-expanded') === 'true' && !confirmHover) setExpanded(button, false);
         else open(button);
       } else if (!stacked() && event.target.closest('a')) {
         const parent = event.target.closest('.mds-main-navigation__item')?.querySelector('button');
@@ -119,7 +125,7 @@ export function initMainNavigation(root = document) {
       item.addEventListener('pointerenter', event => {
         if (stacked() || !hover.matches || event.pointerType !== 'mouse') return;
         if (keyboard && nav.contains(doc.activeElement) && !item.contains(doc.activeElement)) return;
-        if (button) open(button);
+        if (button) open(button, true);
         else closeOthers();
       }, { signal });
       item.addEventListener('pointerleave', () => {

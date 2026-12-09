@@ -81,7 +81,18 @@
               aria-current="page"
             {% endif %}
           >
-            <span class="mds-main-navigation__text">{{ item.text|default('')|e }}</span>
+            <span class="mds-main-navigation__text">
+              <span
+                {% if item.stackedText %}
+                  class="mds-main-navigation__wide-label"
+                {% endif %}
+              >
+                {{- item.text|default('')|e -}}
+              </span>
+              {% if item.stackedText %}
+                <span class="mds-main-navigation__stacked-label">{{ item.stackedText | e }}</span>
+              {% endif %}
+            </span>
           </a>
         {% endif %}
       </li>
