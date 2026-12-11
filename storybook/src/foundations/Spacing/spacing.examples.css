@@ -27,16 +27,17 @@
 }
 
 #storybook-docs .mds-docs-spacing-content {
+  background: var(--mds-color-brand-gray-300);
   text-align: center;
 }
 
 #storybook-docs .mds-docs-spacing-padding {
-  background: var(--mds-border-utility-warning-low);
+  background: var(--mds-color-brand-gray-750);
 }
 
 #storybook-docs .mds-docs-spacing-margin {
   display: grid;
-  background: var(--mds-color-brand-independence-cranberry-900);
+  background: var(--mds-color-brand-gray-1200);
 }
 
 #storybook-docs .mds-docs-spacing-key {

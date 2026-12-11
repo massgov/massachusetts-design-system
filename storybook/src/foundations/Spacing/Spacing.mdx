@@ -29,7 +29,7 @@ export const PaddingExample = ({ label, utility }) => (
       <code>{`.${utility}`}</code>
     </figcaption>
     <div className={`mds-docs-spacing-padding ${utility}`}>
-      <div className="mds-docs-spacing-content mds-padding-block-2xs mds-text-body mds-background-section-utility-informative-lowest">Content</div>
+      <div className="mds-docs-spacing-content mds-padding-block-2xs mds-text-body">Content</div>
     </div>
   </figure>
 );
@@ -109,7 +109,7 @@ In horizontal writing modes, inline utilities apply horizontal spacing and block
 
 ### Inline spacing
 
-Inline start is the left edge in left-to-right text and the right edge in right-to-left text. Inline end is the opposite edge. The yellow area shows where the utility adds padding.
+Inline start is the left edge in left-to-right text and the right edge in right-to-left text. Inline end is the opposite edge. The darker gray strip shows where the utility adds padding.
 
 <div className="mds-docs-spacing-examples mds-gap-md">
   <PaddingExample label="Inline start" utility="mds-padding-inline-start-xs" />
@@ -138,13 +138,13 @@ Combine padding and margin utilities when an element needs both internal and ext
   </figcaption>
   <div className="mds-docs-spacing-margin">
     <div className="mds-docs-spacing-padding mds-padding-block-xs mds-padding-inline-xs mds-margin-block-xs mds-margin-inline-xs">
-      <div className="mds-docs-spacing-content mds-padding-block-2xs mds-text-body mds-background-section-utility-informative-lowest">Content</div>
+      <div className="mds-docs-spacing-content mds-padding-block-2xs mds-text-body">Content</div>
     </div>
   </div>
   <div className="mds-docs-example-row mds-gap-md mds-margin-block-start-md mds-text-caption">
     <span className="mds-docs-spacing-key mds-gap-2xs"><span className="mds-docs-spacing-margin" aria-hidden="true" />Margin</span>
     <span className="mds-docs-spacing-key mds-gap-2xs"><span className="mds-docs-spacing-padding" aria-hidden="true" />Padding</span>
-    <span className="mds-docs-spacing-key mds-gap-2xs"><span className="mds-background-section-utility-informative-lowest" aria-hidden="true" />Content</span>
+    <span className="mds-docs-spacing-key mds-gap-2xs"><span className="mds-docs-spacing-content" aria-hidden="true" />Content</span>
   </div>
 </figure>
 
