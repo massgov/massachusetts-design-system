@@ -1,0 +1,157 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import space3xs from './assets/space-3xs.svg';
+import space2xs from './assets/space-2xs.svg';
+import spaceXs from './assets/space-xs.svg';
+import spaceSm from './assets/space-sm.svg';
+import spaceMd from './assets/space-md.svg';
+import spaceLg from './assets/space-lg.svg';
+import spaceXl from './assets/space-xl.svg';
+import space2xl from './assets/space-2xl.svg';
+import space3xl from './assets/space-3xl.svg';
+import './spacing.examples.css';
+
+export const spacingScale = [
+  { size: '3xs', rem: 0.25, bar: space3xs, uses: 'Small gaps between icons and text, tiny tags' },
+  { size: '2xs', rem: 0.5, bar: space2xs, uses: 'Padding inside buttons, tight gaps in simple lists' },
+  { size: 'xs', rem: 0.75, bar: spaceXs, uses: 'Space between list rows and around form fields' },
+  { size: 'sm', rem: 1, bar: spaceSm, uses: 'Padding inside standard cards, page edges on phones' },
+  { size: 'md', rem: 1.5, bar: spaceMd, uses: 'Gaps between cards, space below section headings' },
+  { size: 'lg', rem: 2, bar: spaceLg, uses: 'Page edges on tablets, space between large sections' },
+  { size: 'xl', rem: 2.5, bar: spaceXl, uses: 'Gaps between large content blocks' },
+  { size: '2xl', rem: 3, bar: space2xl, uses: 'Page edges on desktops, space between page regions' },
+  { size: '3xl', rem: 4, bar: space3xl, uses: 'Space above and below main banners' }
+];
+
+export const PaddingExample = ({ label, utility }) => (
+  <figure className="sb-unstyled mds-docs-spacing-example mds-padding-inline-md mds-padding-block-md mds-radius-md mds-border-brand-neutral-low mds-background-section-brand-neutral-lowest">
+    <figcaption className="mds-docs-example-stack mds-gap-3xs mds-margin-block-end-md">
+      <strong>{label}</strong>
+      <code>{`.${utility}`}</code>
+    </figcaption>
+    <div className={`mds-docs-spacing-padding ${utility}`}>
+      <div className="mds-docs-spacing-content mds-padding-block-2xs mds-text-body">Content</div>
+    </div>
+  </figure>
+);
+
+<Meta title="Foundations/Spacing" />
+
+# Spacing overview
+
+Spacing utilities help create consistent space within and between elements. Use the shared spacing scale to set padding and margins, establish visual hierarchy, group related content, and make interfaces easier to scan.
+
+---
+
+## Spacing scale
+
+The spacing scale provides nine values in `rem`. These values scale with the root font size, so spacing adapts when people change their default text size. The pixel equivalents below assume a 16px root font size.
+
+> To learn how to load the token stylesheet and use spacing tokens in your CSS, see [Using Tokens](?path=/docs/overview-getting-started-using-tokens--docs).
+
+<div className="mds-docs-spacing-scale mds-gap-md mds-margin-block-md mds-text-caption-bold" aria-hidden="true">
+  {spacingScale.map(({ size, bar }) => (
+    <div className="mds-docs-spacing-scale-item mds-gap-3xs" key={size}>
+      <img src={bar} alt="" />
+      <span>{size.toUpperCase()}</span>
+    </div>
+  ))}
+</div>
+
+<div className="mds-docs-reference-table-scroll" role="region" aria-label="Spacing tokens" tabIndex={0}>
+  <table className="mds-docs-reference-table">
+    <thead>
+      <tr><th scope="col">Token name</th><th scope="col">Size</th><th scope="col">Common uses</th></tr>
+    </thead>
+    <tbody>
+      {spacingScale.map(({ size, rem, uses }) => (
+        <tr key={size}>
+          <td><code>{`--mds-space-${size}`}</code></td>
+          <td>{`${rem}rem (${rem * 16}px)`}</td>
+          <td>{uses}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+## Spacing utilities
+
+Padding creates space inside an element, between its content and its edges. Margin creates space outside an element, separating it from surrounding content.
+
+> The utilities are available in `@massds/mds-styles` and use tokens from `@massds/mds-tokens`. For instructions on loading both stylesheets, see [Using Styles](?path=/docs/overview-getting-started-using-styles--docs#use-utility-classes).
+
+---
+
+## Available classes
+
+In horizontal writing modes, inline utilities apply horizontal spacing and block utilities apply vertical spacing. Use `start` or `end` to apply spacing to one side. Replace `<scale>` with a size from the spacing scale, such as `xs`.
+
+<div className="mds-docs-reference-table-scroll mds-docs-spacing-class-table" role="region" aria-label="Spacing utility classes" tabIndex={0}>
+
+| Spacing type | Utility class |
+| --- | --- |
+| Horizontal padding | `.mds-padding-inline-<scale>` |
+| Horizontal padding start | `.mds-padding-inline-start-<scale>` |
+| Horizontal padding end | `.mds-padding-inline-end-<scale>` |
+| Vertical padding | `.mds-padding-block-<scale>` |
+| Vertical padding start | `.mds-padding-block-start-<scale>` |
+| Vertical padding end | `.mds-padding-block-end-<scale>` |
+| Horizontal margin | `.mds-margin-inline-<scale>` |
+| Horizontal margin start | `.mds-margin-inline-start-<scale>` |
+| Horizontal margin end | `.mds-margin-inline-end-<scale>` |
+| Vertical margin | `.mds-margin-block-<scale>` |
+| Vertical margin start | `.mds-margin-block-start-<scale>` |
+| Vertical margin end | `.mds-margin-block-end-<scale>` |
+
+</div>
+
+---
+
+## Spacing examples
+
+### Inline spacing
+
+Inline start is the left edge in left-to-right text and the right edge in right-to-left text. Inline end is the opposite edge. The darker gray strip shows where the utility adds padding.
+
+<div className="mds-docs-spacing-examples mds-gap-md">
+  <PaddingExample label="Inline start" utility="mds-padding-inline-start-xs" />
+  <PaddingExample label="Inline end" utility="mds-padding-inline-end-xs" />
+</div>
+
+### Block spacing
+
+In horizontal writing modes, block start is the top edge and block end is the bottom edge.
+
+<div className="mds-docs-spacing-examples mds-gap-md">
+  <PaddingExample label="Block start" utility="mds-padding-block-start-xs" />
+  <PaddingExample label="Block end" utility="mds-padding-block-end-xs" />
+</div>
+
+### Combining spacing utilities
+
+Combine padding and margin utilities when an element needs both internal and external spacing. This example adds `xs` padding and margin on all four sides.
+
+<figure className="sb-unstyled mds-docs-spacing-example mds-padding-inline-md mds-padding-block-md mds-radius-md mds-border-brand-neutral-low mds-background-section-brand-neutral-lowest">
+  <figcaption className="mds-docs-example-row mds-gap-2xs mds-margin-block-end-md">
+    <code>.mds-padding-block-xs</code>
+    <code>.mds-padding-inline-xs</code>
+    <code>.mds-margin-block-xs</code>
+    <code>.mds-margin-inline-xs</code>
+  </figcaption>
+  <div className="mds-docs-spacing-margin">
+    <div className="mds-docs-spacing-padding mds-padding-block-xs mds-padding-inline-xs mds-margin-block-xs mds-margin-inline-xs">
+      <div className="mds-docs-spacing-content mds-padding-block-2xs mds-text-body">Content</div>
+    </div>
+  </div>
+  <div className="mds-docs-example-row mds-gap-md mds-margin-block-start-md mds-text-caption">
+    <span className="mds-docs-spacing-key mds-gap-2xs"><span className="mds-docs-spacing-margin" aria-hidden="true" />Margin</span>
+    <span className="mds-docs-spacing-key mds-gap-2xs"><span className="mds-docs-spacing-padding" aria-hidden="true" />Padding</span>
+    <span className="mds-docs-spacing-key mds-gap-2xs"><span className="mds-docs-spacing-content" aria-hidden="true" />Content</span>
+  </div>
+</figure>
+
+---
+
+## Related
+
+[Grid](?path=/docs/foundations-grid--docs) — use Grid guidance for responsive page layouts, column structures, page margins, and gutters.
