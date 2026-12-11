@@ -1,3 +1,15 @@
+#storybook-docs .mds-docs-radius-scale {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+}
+
+#storybook-docs .mds-docs-radius-example {
+  display: grid;
+  justify-items: center;
+  margin: 0;
+  text-align: center;
+}
+
 #storybook-docs .mds-docs-radius-swatch {
   box-sizing: border-box;
   inline-size: 100px;

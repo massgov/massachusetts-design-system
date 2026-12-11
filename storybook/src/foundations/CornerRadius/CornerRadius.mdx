@@ -1,14 +1,7 @@
 import { Meta } from '@storybook/addon-docs/blocks';
 import { CodeTabs } from '../../utils/CodeTabs/index.jsx';
-import { radiusCodeTabs } from './radius-examples.js';
+import { radiusCodeTabs, radiusScale } from './radius-examples.js';
 import './radius.examples.css';
-
-export const RadiusExample = ({ size }) => (
-  <div
-    aria-hidden="true"
-    className={`sb-unstyled mds-docs-radius-swatch mds-radius-${size} mds-margin-block-sm mds-border-brand-primary-mid mds-background-section-brand-primary-lowest`}
-  />
-);
 
 <Meta title="Foundations/Corner Radius" />
 
@@ -20,51 +13,42 @@ Corner radius determines how rounded an element's corners appear. Use the predef
 
 ## Available classes
 
-### Extra small
+<div className="sb-unstyled mds-docs-radius-scale mds-gap-md mds-margin-block-md">
+  {radiusScale.map(({ size }) => (
+    <figure className="mds-docs-radius-example mds-gap-xs" key={size}>
+      <div
+        aria-hidden="true"
+        className={`mds-docs-radius-swatch mds-radius-${size} mds-border-brand-primary-mid mds-background-section-brand-primary-lowest`}
+      />
+      <figcaption><code>{`.mds-radius-${size}`}</code></figcaption>
+    </figure>
+  ))}
+</div>
 
-Use `.mds-radius-xs` for minimal rounding. The `--mds-radius-xs` token is `0.125rem` (2px at a 16px root font size).
+The pixel equivalents for `rem` values assume a 16px root font size. The maximum radius gives typical controls a circular or pill-shaped appearance, depending on their dimensions.
 
-<RadiusExample size="xs" />
-
-**Usage examples**
-
-- Checkboxes
-
-### Small
-
-Use `.mds-radius-sm` for subtle rounding. The `--mds-radius-sm` token is `0.25rem` (4px at a 16px root font size).
-
-<RadiusExample size="sm" />
-
-**Usage examples**
-
-- Badges
-- Chips
-- Tooltips
-
-### Medium
-
-Use `.mds-radius-md` for more noticeable rounding. The `--mds-radius-md` token is `0.5rem` (8px at a 16px root font size).
-
-<RadiusExample size="md" />
-
-**Usage examples**
-
-- Buttons
-- Text inputs
-- Inline messages
-- Toasts
-
-### Maximum
-
-Use `.mds-radius-max` for fully rounded corners. The `--mds-radius-max` token is `999px`, which gives typical control sizes a circular or pill-shaped appearance depending on their dimensions.
-
-<RadiusExample size="max" />
-
-**Usage examples**
-
-- Radio buttons
-- Switches
+<div className="mds-docs-reference-table-scroll" role="region" aria-label="Corner radius tokens and classes" tabIndex={0}>
+  <table className="mds-docs-reference-table">
+    <thead>
+      <tr>
+        <th scope="col">Token name</th>
+        <th scope="col">Utility class</th>
+        <th scope="col">Size</th>
+        <th scope="col">Common uses</th>
+      </tr>
+    </thead>
+    <tbody>
+      {radiusScale.map(({ size, value, uses }) => (
+        <tr key={size}>
+          <td><code>{`--mds-radius-${size}`}</code></td>
+          <td><code>{`.mds-radius-${size}`}</code></td>
+          <td>{value}</td>
+          <td>{uses}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
 
 ---
 
