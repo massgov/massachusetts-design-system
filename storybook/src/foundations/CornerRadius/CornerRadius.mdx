@@ -1,0 +1,86 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { CodeTabs } from '../../utils/CodeTabs/index.jsx';
+import { radiusCodeTabs } from './radius-examples.js';
+import './radius.examples.css';
+
+export const RadiusExample = ({ size }) => (
+  <div
+    aria-hidden="true"
+    className={`sb-unstyled mds-docs-radius-swatch mds-radius-${size} mds-margin-block-sm mds-border-brand-primary-mid mds-background-section-brand-primary-lowest`}
+  />
+);
+
+<Meta title="Foundations/Corner Radius" />
+
+# Corner radius
+
+Corner radius determines how rounded an element's corners appear. Use the predefined radius utility classes to maintain consistent corner treatments across components and layouts.
+
+---
+
+## Available classes
+
+### Extra small
+
+Use `.mds-radius-xs` for minimal rounding. The `--mds-radius-xs` token is `0.125rem` (2px at a 16px root font size).
+
+<RadiusExample size="xs" />
+
+**Usage examples**
+
+- Checkboxes
+
+### Small
+
+Use `.mds-radius-sm` for subtle rounding. The `--mds-radius-sm` token is `0.25rem` (4px at a 16px root font size).
+
+<RadiusExample size="sm" />
+
+**Usage examples**
+
+- Badges
+- Chips
+- Tooltips
+
+### Medium
+
+Use `.mds-radius-md` for more noticeable rounding. The `--mds-radius-md` token is `0.5rem` (8px at a 16px root font size).
+
+<RadiusExample size="md" />
+
+**Usage examples**
+
+- Buttons
+- Text inputs
+- Inline messages
+- Toasts
+
+### Maximum
+
+Use `.mds-radius-max` for fully rounded corners. The `--mds-radius-max` token is `999px`, which gives typical control sizes a circular or pill-shaped appearance depending on their dimensions.
+
+<RadiusExample size="max" />
+
+**Usage examples**
+
+- Radio buttons
+- Switches
+
+---
+
+## Usage
+
+- Choose a radius that matches the intended shape and visual treatment of the element.
+- Use the same radius class for elements that share a visual treatment.
+- Use the provided utility classes or semantic tokens to keep corner radii consistent.
+
+---
+
+## Code resources
+
+Load the semantic token CSS from `@massds/mds-tokens` with either approach. See [Using Styles](?path=/docs/overview-getting-started-using-styles--docs) for setup.
+
+- **Utility classes (HTML)** shows how to apply a radius class with the compiled stylesheet from `@massds/mds-styles`.
+- **Custom classes (CSS)** and **Custom classes (HTML)** work together. Use both tabs to apply radius tokens in your own stylesheet.
+
+<CodeTabs tabs={radiusCodeTabs} />

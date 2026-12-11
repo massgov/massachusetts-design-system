@@ -1,0 +1,7 @@
+#storybook-docs .mds-docs-radius-swatch {
+  box-sizing: border-box;
+  inline-size: 100px;
+  block-size: 100px;
+  border-width: 1px;
+  border-style: solid;
+}
