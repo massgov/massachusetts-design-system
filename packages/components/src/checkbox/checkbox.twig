@@ -12,7 +12,8 @@
 {% set checkboxRequired = required is defined ? required : checkboxDefaults.required %}
 {% set checkboxRequiredMessage = requiredMessage|default(checkboxDefaults.requiredMessage) %}
 {% set checkboxDisabled = disabled is defined ? disabled : checkboxDefaults.disabled %}
-{% set checkboxError = error|default('') %}
+{% set checkboxError = checkboxDisabled ? '' : error|default('') %}
+{% set checkboxDetailsLabel = detailsLabel|default('') %}
 {% set checkboxParentLabel = checkboxConfiguration == 'Group' ? parentLabel|default('') : '' %}
 {% set checkboxItems = options is defined and options is iterable ? options : checkboxDefaults.options %}
 {% if checkboxConfiguration == 'Single' %}
@@ -29,47 +30,51 @@
   {% set checkboxDescriptions = checkboxDescriptions|merge([checkboxId ~ '-error']) %}
 {% endif %}
 
-<fieldset
-  class="mds-checkbox{{ checkboxError ? ' mds-checkbox--error' : '' }}"
-  id="{{ checkboxId|e }}"
-  data-mds-checkbox
-  data-required="{{ checkboxRequired ? 'true' : 'false' }}"
-  data-required-message="{{ checkboxRequiredMessage|e }}"
-  {% if checkboxDisabled %}
-    disabled
-  {% endif %}
-  {% if checkboxDescriptions|length %}
-    aria-describedby="{{ checkboxDescriptions|join(' ')|e }}"
-  {% endif %}
->
+{%
+  embed 'input-wrapper.twig' with {
+    id: checkboxId,
+    label: checkboxLabel,
+    required: checkboxRequired,
+    helpText: checkboxHelp,
+    detailsText: checkboxDetailsLabel,
+    detailsContent: detailsContent|default(''),
+    error: checkboxError ? true : false,
+    errorMessage: checkboxError,
+    disabled: checkboxDisabled
+  }
+%}
+{% block wrapper %}
+  <fieldset
+    class="{{ inputWrapperClass|e }} mds-checkbox{{ checkboxError ? ' mds-checkbox--error' : '' }}"
+    id="{{ checkboxId|e }}"
+    data-mds-checkbox
+    data-required="{{ checkboxRequired ? 'true' : 'false' }}"
+    data-required-message="{{ checkboxRequiredMessage|e }}"
+    {% if checkboxDisabled %}
+      disabled
+    {% endif %}
+    {% if checkboxDescriptions|length %}
+      aria-describedby="{{ checkboxDescriptions|join(' ')|e }}"
+    {% endif %}
+  >
+    {{ inputWrapperContentMarkup | raw }}
+  </fieldset>
+{% endblock %}
+{% block wrapper_label %}
   {% if checkboxLabel %}
-    <legend class="mds-checkbox__legend">
+    <legend class="mds-input-wrapper__label mds-checkbox__legend">
       {{ checkboxLabel | e }}
       {% if checkboxRequired -%}
-        <span class="mds-checkbox__required" aria-hidden="true">*</span>
+        <span class="mds-input-wrapper__required" aria-hidden="true">*</span>
       {%- endif %}
     </legend>
   {% endif %}
+{% endblock %}
+{% block control %}
   {% if checkboxRequired %}
     <span class="mds-checkbox__visually-hidden" id="{{ checkboxId|e }}-required">
       {{- checkboxRequiredMessage | e -}}
     </span>
-  {% endif %}
-  {% if checkboxHelp %}
-    <div class="mds-checkbox__help" id="{{ checkboxId|e }}-help">{{ checkboxHelp | e }}</div>
-  {% endif %}
-  {% if detailsLabel and detailsContent %}
-    <div class="mds-checkbox__details">
-      {% include 'details-toggle.twig' with { text: detailsLabel, content: detailsContent } %}
-    </div>
-  {% endif %}
-  {% if checkboxError %}
-    <div class="mds-checkbox__error" id="{{ checkboxId|e }}-error">
-      <span class="mds-checkbox__error-icon" aria-hidden="true">
-        {% include 'icon.twig' with { name: 'warning-circle', size: 'XS', weight: 'Regular' } %}
-      </span>
-      <span>{{ checkboxError | e }}</span>
-    </div>
   {% endif %}
   {% if checkboxParentLabel %}
     <label class="mds-checkbox__option" for="{{ checkboxId|e }}-parent">
@@ -146,4 +151,5 @@
       </label>
     {% endfor %}
   </div>
-</fieldset>
+{% endblock %}
+{% endembed %}

@@ -1,6 +1,5 @@
 @use "pkg:@massds/mds-styles/scss" as mixins;
-@use "../details-toggle/details-toggle";
-@use "../icon/icon";
+@use "../input-wrapper/input-wrapper";
 
 .mds-checkbox {
   @include mixins.box-sizing-reset;
@@ -15,53 +14,26 @@
   color: var(--mds-content-brand-neutral-default);
 
   &__legend {
-    @include mixins.text("label");
-
     max-inline-size: 100%;
     margin: 0 0 var(--mds-space-2xs);
     padding: 0;
     overflow-wrap: anywhere;
   }
 
-  &__required {
-    font-size: var(--mds-text-label-font-size-lg);
-    color: var(--mds-content-utility-danger-mid);
-  }
-
-  &__help,
-  &__description,
-  &__error {
+  &__description {
     @include mixins.text("caption");
 
     color: var(--mds-content-brand-neutral-muted);
     overflow-wrap: anywhere;
   }
 
-  &__help {
-    margin-block: calc(var(--mds-space-3xs) * -1) var(--mds-space-2xs);
-  }
-
-  &__details {
-    margin-block-end: var(--mds-space-2xs);
-  }
-
-  &__error {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--mds-space-3xs);
-    margin-block-end: var(--mds-space-2xs);
-    color: var(--mds-content-utility-danger-mid);
-  }
-
-  &__error-icon {
-    display: block;
-    flex: none;
-    padding-block: 1px;
-    line-height: 0;
+  &__options {
+    width: 100%;
   }
 
   &__option {
     display: flex;
+    width: 100%;
     align-items: flex-start;
     min-block-size: 44px;
     min-inline-size: 44px;
