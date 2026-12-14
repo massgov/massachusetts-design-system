@@ -25,7 +25,7 @@ export default {
   args: radioButtonsDefaults,
   parameters: { layout: 'padded' },
   argTypes: {
-    label: { control: 'text', description: 'Group label rendered as a fieldset legend.', table: { category: controlCategories.content } },
+    label: { control: 'text', description: 'Shared Input wrapper label rendered as a fieldset legend.', table: { category: controlCategories.content } },
     helpText: { control: 'text', table: { category: controlCategories.content } },
     detailsLabel: { control: 'text', description: 'Shown when both Details toggle fields have content.', table: { category: controlCategories.content } },
     detailsContent: { control: 'text', description: 'Trusted rich HTML for the existing Details toggle.', table: { category: controlCategories.content } },
@@ -37,7 +37,7 @@ export default {
     selectedValue: { control: 'text', description: 'Value of the initially selected option; leave empty for no selection.', table: { category: controlCategories.content } },
     required: { control: 'boolean', table: { category: controlCategories.html } },
     disabled: { control: 'boolean', description: 'Disable all options in the group.', table: { category: controlCategories.html } },
-    error: { control: 'text', description: 'Consumer-supplied group error message; marks the radio controls invalid.', table: { category: controlCategories.content } },
+    error: { control: 'text', description: 'Message displayed below the controls by the shared Input wrapper; marks the radios invalid. Suppressed when the group is disabled.', table: { category: controlCategories.content } },
     id: { control: 'text', table: { category: controlCategories.html } },
     name: { control: 'text', description: 'Submission name shared by all options in the group. Use a unique name for each independent group.', table: { category: controlCategories.html } }
   }

@@ -10,7 +10,7 @@
 {% set groupRequired = required is defined ? required : radioButtonsDefaults.required %}
 {% set groupDisabled = disabled is defined ? disabled : radioButtonsDefaults.disabled %}
 {% set groupHelp = helpText|default('') %}
-{% set groupError = error|default('') %}
+{% set groupError = groupDisabled ? '' : error|default('') %}
 {% set groupDetailsLabel = detailsLabel|default('') %}
 {% set groupDetailsContent = detailsContent|default('') %}
 {% set groupSelected = selectedValue is defined ? selectedValue : radioButtonsDefaults.selectedValue %}
@@ -23,40 +23,44 @@
   {% set groupDescriptions = groupDescriptions|merge([groupId ~ '-error']) %}
 {% endif %}
 
-<fieldset
-  id="{{ groupId|e }}"
-  class="mds-radio-buttons{{ groupError ? ' mds-radio-buttons--error' : '' }}"
-  data-mds-radio-buttons
-  {% if groupDisabled %}
-    disabled
-  {% endif %}
-  {% if groupDescriptions|length %}
-    aria-describedby="{{ groupDescriptions|join(' ')|e }}"
-  {% endif %}
->
-  <legend class="mds-radio-buttons__legend">
+{%
+  embed 'input-wrapper.twig' with {
+    id: groupId,
+    label: groupLabel,
+    required: groupRequired,
+    helpText: groupHelp,
+    detailsText: groupDetailsLabel,
+    detailsContent: groupDetailsContent,
+    error: groupError ? true : false,
+    errorMessage: groupError,
+    disabled: groupDisabled
+  }
+%}
+{% block wrapper %}
+  <fieldset
+    id="{{ groupId|e }}"
+    class="{{ inputWrapperClass|e }} mds-radio-buttons{{ groupError ? ' mds-radio-buttons--error' : '' }}"
+    data-mds-radio-buttons
+    {% if groupDisabled %}
+      disabled
+    {% endif %}
+    {% if groupDescriptions|length %}
+      aria-describedby="{{ groupDescriptions|join(' ')|e }}"
+    {% endif %}
+  >
+    {{ inputWrapperContentMarkup | raw }}
+  </fieldset>
+{% endblock %}
+{% block wrapper_label %}
+  <legend class="mds-input-wrapper__label mds-radio-buttons__legend">
     {{ groupLabel | e }}
     {% if groupRequired %}
-      <span class="mds-radio-buttons__required" aria-hidden="true">*</span>
+      <span class="mds-input-wrapper__required" aria-hidden="true">*</span>
       <span class="mds-radio-buttons__visually-hidden"> (required)</span>
     {% endif %}
   </legend>
-  {% if groupHelp %}
-    <div class="mds-radio-buttons__help" id="{{ groupId|e }}-help">{{ groupHelp | e }}</div>
-  {% endif %}
-  {% if groupDetailsLabel and groupDetailsContent %}
-    <div class="mds-radio-buttons__details">
-      {% include 'details-toggle.twig' with { text: groupDetailsLabel, content: groupDetailsContent } %}
-    </div>
-  {% endif %}
-  {% if groupError %}
-    <div class="mds-radio-buttons__error" id="{{ groupId|e }}-error">
-      <span class="mds-radio-buttons__error-icon" aria-hidden="true">
-        {% include 'icon.twig' with { name: 'warning-circle', size: 'XS', weight: 'Regular' } %}
-      </span>
-      <span>{{ groupError | e }}</span>
-    </div>
-  {% endif %}
+{% endblock %}
+{% block control %}
   <div class="mds-radio-buttons__options">
     {% for option in groupOptions %}
       {% set optionId = groupId ~ '-option-' ~ loop.index %}
@@ -125,37 +129,27 @@
             <legend class="mds-radio-buttons__visually-hidden">
               {{ option.label|default('Other')|e }} details
             </legend>
-            <label class="mds-radio-buttons__other-label" for="{{ optionId|e }}-text">
-              {{- option.textInput.label|default('Please specify')|e -}}
-              {%- if option.textInput.required -%}
-                <span class="mds-radio-buttons__required" aria-hidden="true"> *</span
-                ><span class="mds-radio-buttons__visually-hidden"> (required)</span>
-              {%- endif -%}
-            </label>
-            {% if option.textInput.helpText %}
-              <div class="mds-radio-buttons__help" id="{{ optionId|e }}-text-help">
-                {{ option.textInput.helpText | e }}
-              </div>
-            {% endif %}
-            <input
-              class="mds-radio-buttons__text-input"
-              type="text"
-              id="{{ optionId|e }}-text"
-              name="{{ option.textInput.name|default(groupName ~ '-' ~ optionValue)|e }}"
-              value="{{ option.textInput.value|default('')|e }}"
-              {% if option.textInput.required %}
-                required
-              {% endif %}
-              {% if option.textInput.placeholder %}
-                placeholder="{{ option.textInput.placeholder|e }}"
-              {% endif %}
-              {% if option.textInput.helpText %}
-                aria-describedby="{{ optionId|e }}-text-help"
-              {% endif %}
-            >
+            {%
+              include 'text-input.twig' with {
+                id: optionId ~ '-text',
+                label: option.textInput.label|default('Please specify'),
+                helpText: option.textInput.helpText|default(''),
+                required: option.textInput.required|default(false),
+                  disabled: optionDisabled,
+                placeholder: option.textInput.placeholder|default(''),
+                error: false,
+                detailsText: '',
+                detailsContent: '',
+                htmlAttributes: {
+                  name: option.textInput.name|default(groupName ~ '-' ~ optionValue),
+                  value: option.textInput.value|default('')
+                }
+              }
+            %}
           </fieldset>
         {% endif %}
       </div>
     {% endfor %}
   </div>
-</fieldset>
+{% endblock %}
+{% endembed %}

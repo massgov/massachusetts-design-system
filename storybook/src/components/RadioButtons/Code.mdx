@@ -22,6 +22,8 @@ export const getRadioButtonsCodeTabs = (args) => [
 
 <Controls of={RadioButtonsStories.Playground} />
 
+Radio buttons uses the shared Input wrapper for the group legend, required indicator, help text, Details toggle, and error message. The related Other field uses Text Input with the same wrapper. The HTML and CSS tabs include the wrapper markup and styles.
+
 Set `label` to the decision represented by the group. Give each component a unique `id`, and give each independent group its own `name`. Radios within a group share that name, so the browser allows one selection. Each option needs a unique, non-empty `value` and a descriptive `label`.
 
 Use `selectedValue` to preset a selection. Leave it empty for no selection. `required` adds the group indicator and native required validation; `disabled` disables the whole group. Set `options[].disabled` to disable one option. Supply `error` from your form validation to show an error message and mark the controls invalid.
@@ -59,7 +61,7 @@ const cleanup = initRadioButtons(document);
 
 Render `radio-buttons.twig` with the schema-backed data. Native inputs provide label activation, single selection, arrow-key navigation, Space selection, and required validation. The initializer is only needed for related text inputs; it also synchronizes them after form reset and page restoration. If you change a radio's `checked` property in application code, dispatch a bubbling `change` event afterward.
 
-Keep the four radio SVG files alongside the compiled stylesheet when copying the component assets. The package's `radio-buttons.css` includes the shared Icon and Details toggle styles.
+Keep the four radio SVG files alongside the compiled stylesheet when copying the component assets. The package's `radio-buttons.css` includes the shared Input wrapper, Text Input, Icon, and Details toggle styles.
 
 The Default presentation is implemented. Tile radio buttons are outside this release. Specialist accessibility review and any breakpoint-specific requirements remain items for final acceptance.
 
