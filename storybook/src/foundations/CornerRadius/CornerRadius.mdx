@@ -1,6 +1,5 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { CodeTabs } from '../../utils/CodeTabs/index.jsx';
-import { radiusCodeTabs, radiusScale } from './radius-examples.js';
+import { radiusScale } from './radius-examples.js';
 import './radius.examples.css';
 
 <Meta title="Foundations/Corner Radius" />
@@ -8,6 +7,14 @@ import './radius.examples.css';
 # Corner radius
 
 Corner radius determines how rounded an element's corners appear. Use the predefined radius utility classes to maintain consistent corner treatments across components and layouts.
+
+
+- Choose a radius that matches the intended shape and visual treatment of the element.
+- Use the same radius class for elements that share a visual treatment.
+- Use the provided utility classes or semantic tokens to keep corner radii consistent.
+
+>- Corner radius tokens require `@massds/mds-tokens`. For setup, see [Using Tokens](?path=/docs/overview-getting-started-using-tokens--docs).
+>- Corner radius utility classes come from `@massds/mds-styles` and use the radius tokens. For setup, see [Using Styles](?path=/docs/overview-getting-started-using-styles--docs).
 
 ---
 
@@ -50,21 +57,3 @@ The pixel equivalents for `rem` values assume a 16px root font size. The maximum
   </table>
 </div>
 
----
-
-## Usage
-
-- Choose a radius that matches the intended shape and visual treatment of the element.
-- Use the same radius class for elements that share a visual treatment.
-- Use the provided utility classes or semantic tokens to keep corner radii consistent.
-
----
-
-## Code resources
-
-Load the semantic token CSS from `@massds/mds-tokens` with either approach. See [Using Styles](?path=/docs/overview-getting-started-using-styles--docs) for setup.
-
-- **Utility classes (HTML)** shows how to apply a radius class with the compiled stylesheet from `@massds/mds-styles`.
-- **Custom classes (CSS)** and **Custom classes (HTML)** work together. Use both tabs to apply radius tokens in your own stylesheet.
-
-<CodeTabs tabs={radiusCodeTabs} />
