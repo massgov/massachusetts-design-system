@@ -1,36 +1,6 @@
 import { Meta } from '@storybook/addon-docs/blocks';
 import { CodeTabs } from '../utils/CodeTabs/index.jsx';
 
-export const breakpointCodeTabs = [
-  {
-    label: 'Sass mixins (SCSS)',
-    language: 'scss',
-    code: `@use "pkg:@massds/mds-styles/scss/mixins" as mixins;
-
-.page-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--mds-space-sm);
-
-  @include mixins.max-width(sm) {
-    flex-direction: column;
-  }
-
-  @include mixins.max-width(xs) {
-    gap: var(--mds-space-xs);
-  }
-}`
-  },
-  {
-    label: 'Sass mixins (HTML)',
-    language: 'html',
-    code: `<div class="page-actions">
-  <button type="button">Save</button>
-  <button type="button">Cancel</button>
-</div>`
-  }
-];
-
 <Meta title="Foundations/Breakpoints" />
 
 # Breakpoints
