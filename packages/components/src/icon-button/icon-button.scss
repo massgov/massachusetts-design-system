@@ -160,9 +160,7 @@
     flex: none;
     inline-size: 24px;
     block-size: 24px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    display: inline-block;
 
     & > svg {
       display: block;
