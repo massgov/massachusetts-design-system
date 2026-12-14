@@ -192,6 +192,7 @@ export const renderDetailsToggle = createComponentRenderer('details-toggle', { i
 export const renderInlineLink = createComponentRenderer('inline-link', { iconSvgMap });
 export const renderIconButton = createComponentRenderer('icon-button', { iconSvgMap });
 export const renderInlineMessage = createComponentRenderer('inline-message', { iconSvgMap });
+export const renderTextInput = createComponentRenderer('text-input', { iconSvgMap });
 export const renderMenu = createComponentRenderer('menu', { iconSvgMap });
 export const renderRadioButtons = createComponentRenderer('radio-buttons', { iconSvgMap });
 export const renderSemanticHeading = createComponentRenderer('semantic-heading');
