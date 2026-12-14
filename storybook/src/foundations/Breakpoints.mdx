@@ -1,0 +1,124 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { CodeTabs } from '../utils/CodeTabs/index.jsx';
+
+export const breakpointCodeTabs = [
+  {
+    label: 'Sass mixins (SCSS)',
+    language: 'scss',
+    code: `@use "pkg:@massds/mds-styles/scss/mixins" as mixins;
+
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-space-sm);
+
+  @include mixins.max-width(sm) {
+    flex-direction: column;
+  }
+
+  @include mixins.max-width(xs) {
+    gap: var(--mds-space-xs);
+  }
+}`
+  },
+  {
+    label: 'Sass mixins (HTML)',
+    language: 'html',
+    code: `<div class="page-actions">
+  <button type="button">Save</button>
+  <button type="button">Cancel</button>
+</div>`
+  }
+];
+
+<Meta title="Foundations/Breakpoints" />
+
+# Breakpoints
+
+The Massachusetts Design System defines five viewport breakpoints for responsive layouts and type styles.
+
+## Breakpoint values
+
+| Breakpoint | Maximum viewport width |
+| --- | --- |
+| `xl` | 1280px |
+| `lg` | 1024px |
+| `md` | 768px |
+| `sm` | 480px |
+| `xs` | 320px |
+
+---
+
+## Using breakpoint mixins
+
+Use the `max-width($breakpoint)` Sass mixin from `@massds/mds-styles` (see [Using Styles](?path=/docs/overview-getting-started-using-styles--docs)) to apply custom styles at the breakpoint’s maximum width and below. The ranges use whole CSS pixels and show where each mixin is the narrowest match.
+
+| Sass mixin | Viewport range |
+| --- | --- |
+| `@include mixins.max-width(xl)` | 1025px-1280px |
+| `@include mixins.max-width(lg)` | 769px-1024px |
+| `@include mixins.max-width(md)` | 481px-768px |
+| `@include mixins.max-width(sm)` | 321px-480px |
+| `@include mixins.max-width(xs)` | 0px-320px |
+
+Place smaller breakpoint overrides after larger ones when they set the same property.
+
+---
+
+## Grid and horizontal spacing
+
+`.mds-grid` reads the column and gutter tokens. `.mds-section-container` uses the section padding token on each side and caps the container width at 1280px. The table shows the effective values in each viewport range.
+
+<div className="mds-docs-reference-table-scroll" role="region" aria-label="Grid and spacing by viewport width" tabIndex={0}>
+  <table className="mds-docs-reference-table">
+    <thead>
+      <tr><th scope="col">Breakpoint</th><th scope="col">Viewport width</th><th scope="col">Grid columns</th><th scope="col">Column gutter</th><th scope="col">Section padding per side</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Base</th><td>1281px and above</td><td>12</td><td>1.5rem</td><td>3rem</td></tr>
+      <tr><th scope="row"><code>xl</code></th><td>1025px-1280px</td><td>12</td><td>1.5rem</td><td>3rem</td></tr>
+      <tr><th scope="row"><code>lg</code></th><td>769px-1024px</td><td>12</td><td>1.5rem</td><td>3rem</td></tr>
+      <tr><th scope="row"><code>md</code></th><td>481px-768px</td><td>6</td><td>1.5rem</td><td>2rem</td></tr>
+      <tr><th scope="row"><code>sm</code></th><td>321px-480px</td><td>6</td><td>1rem</td><td>1.5rem</td></tr>
+      <tr><th scope="row"><code>xs</code></th><td>0px-320px</td><td>6</td><td>1rem</td><td>1rem</td></tr>
+    </tbody>
+  </table>
+</div>
+
+Predefined column layouts also change how many items fit per row.
+
+- `.mds-grid-4-column` goes from four items per row to two at `lg`, then one at `sm`.
+- `.mds-grid-3-column` goes from three items per row to one at `md`.
+- `.mds-grid-2-column` goes from two items per row to one at `sm`.
+
+For live examples and custom column spans, see [Grid](?path=/docs/foundations-grid--docs).
+For applying breakpoint prefixes to grid span classes, see [Responsive grid utilities](?path=/docs/foundations-grid--docs#responsive-grid-utilities).
+
+---
+
+## Typography
+
+The type styles below use responsive font-size tokens. Their font families, weights, and line-height ratios stay consistent across viewport widths. Regular body text, smaller headings, labels, eyebrows, and captions keep their token sizes.
+
+<div className="mds-docs-reference-table-scroll" role="region" aria-label="Responsive font sizes by viewport width" tabIndex={0}>
+  <table className="mds-docs-reference-table">
+    <thead>
+      <tr><th scope="col">Type utility class</th><th scope="col">769px and above</th><th scope="col">481px-768px</th><th scope="col">0px-480px</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row"><code>.mds-text-heading-2xl</code></th><td>2.75rem</td><td>2.75rem</td><td>2.25rem</td></tr>
+      <tr><th scope="row"><code>.mds-text-heading-xl</code></th><td>2.5rem</td><td>2.25rem</td><td>2rem</td></tr>
+      <tr><th scope="row"><code>.mds-text-heading-lg</code></th><td>2.25rem</td><td>2rem</td><td>1.75rem</td></tr>
+      <tr><th scope="row"><code>.mds-text-body-lg</code>, <code>.mds-text-body-lg-bold</code></th><td>1.125rem</td><td>1.125rem</td><td>1rem</td></tr>
+    </tbody>
+  </table>
+</div>
+
+For the complete scale, see [Type Styles](?path=/docs/foundations-type-styles--docs).
+
+---
+
+## Component examples
+
+- The Footer uses predefined grid layouts for its columns. At `lg`, it reduces the gap between rows and the top padding. It reduces the top padding again at `sm`. See [Footer](?path=/docs/components-footer--overview).
+- The State Banner aligns the seal to the top at `md`. At `sm`, it hides the seal and uses caption styles for the banner and expanded content text. See [State Banner](?path=/docs/components-state-banner--overview).
