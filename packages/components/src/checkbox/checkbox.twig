@@ -70,6 +70,13 @@
     </legend>
   {% endif %}
 {% endblock %}
+{% block wrapper_error_icon %}
+  {% include 'icon.twig' with { name: 'warning-circle', size: 'XS', weight: 'Regular' } %}
+{% endblock %}
+{% block wrapper_controls %}
+  {{ inputWrapperErrorMarkup | raw }}
+  {{ inputWrapperControlMarkup | raw }}
+{% endblock %}
 {% block control %}
   {% if checkboxRequired %}
     <span class="mds-checkbox__visually-hidden" id="{{ checkboxId|e }}-required">
@@ -87,10 +94,10 @@
           aria-controls="{{ checkboxId|e }}-options"
         >
         <span class="mds-checkbox__mark mds-checkbox__mark--check" aria-hidden="true">
-          {%- include 'icon.twig' with { name: 'check', size: 'XS', weight: 'Regular' } -%}
+          {%- include 'icon.twig' with { name: 'check', size: 'XS', weight: 'Bold' } -%}
         </span>
         <span class="mds-checkbox__mark mds-checkbox__mark--mixed" aria-hidden="true">
-          {%- include 'icon.twig' with { name: 'minus', size: 'XS', weight: 'Regular' } -%}
+          {%- include 'icon.twig' with { name: 'minus', size: 'XS', weight: 'Bold' } -%}
         </span>
       </span>
       <span class="mds-checkbox__text">{{ checkboxParentLabel | e }}</span>
@@ -134,10 +141,10 @@
             {% endif %}
           >
           <span class="mds-checkbox__mark mds-checkbox__mark--check" aria-hidden="true">
-            {%- include 'icon.twig' with { name: 'check', size: 'XS', weight: 'Regular' } -%}
+            {%- include 'icon.twig' with { name: 'check', size: 'XS', weight: 'Bold' } -%}
           </span>
           <span class="mds-checkbox__mark mds-checkbox__mark--mixed" aria-hidden="true">
-            {%- include 'icon.twig' with { name: 'minus', size: 'XS', weight: 'Regular' } -%}
+            {%- include 'icon.twig' with { name: 'minus', size: 'XS', weight: 'Bold' } -%}
           </span>
         </span>
         <span class="mds-checkbox__text">

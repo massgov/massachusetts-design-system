@@ -38,6 +38,17 @@
 {% endblock %}
 {% endset %}
 
+{% set inputWrapperErrorMarkup %}
+{% if inputWrapperError %}
+  <p class="mds-input-wrapper__error" id="{{ inputWrapperId|e }}-error">
+    {% block wrapper_error_icon %}
+      {% include 'icon.twig' with { name: 'info', size: 'XS', weight: 'Regular' } %}
+    {% endblock %}
+    <span>{{ inputWrapperErrorMessage | e }}</span>
+  </p>
+{% endif %}
+{% endset %}
+
 {% set inputWrapperContentMarkup %}
 {{ inputWrapperLabelMarkup | raw }}
 
@@ -51,13 +62,10 @@
   {% include 'details-toggle.twig' with { text: inputWrapperDetailsText, content: inputWrapperDetailsContent } %}
 {% endif %}
 
-{{ inputWrapperControlMarkup | raw }}
-{% if inputWrapperError %}
-  <p class="mds-input-wrapper__error" id="{{ inputWrapperId|e }}-error">
-    {% include 'icon.twig' with { name: 'info', size: 'XS', weight: 'Regular' } %}
-    <span>{{ inputWrapperErrorMessage | e }}</span>
-  </p>
-{% endif %}
+{% block wrapper_controls %}
+  {{ inputWrapperControlMarkup | raw }}
+  {{ inputWrapperErrorMarkup | raw }}
+{% endblock %}
 {% endset %}
 
 {% block wrapper %}

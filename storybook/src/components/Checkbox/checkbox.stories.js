@@ -31,7 +31,7 @@ export default {
     required: { control: 'boolean', description: 'Requires at least one enabled, selected option. Initialize the component for group validation.', table: { category: controlCategories.html } },
     requiredMessage: { control: 'text', description: 'Accessible instruction and native validation message for a required group.', table: { category: controlCategories.content } },
     disabled: { control: 'boolean', table: { category: controlCategories.html } },
-    error: { control: 'text', description: 'Message displayed below the controls by the shared Input wrapper. Suppressed when the component is disabled.', table: { category: controlCategories.content } },
+    error: { control: 'text', description: 'Message displayed above the checkboxes. Suppressed when the component is disabled.', table: { category: controlCategories.content } },
     id: { control: 'text', table: { category: controlCategories.html } },
     name: { control: 'text', description: 'Submission name shared by the options. Read selected values with FormData.getAll(name).', table: { category: controlCategories.html } }
   }
