@@ -1,28 +1,28 @@
 import { useEffect } from 'storybook/preview-api';
-import '@massds/mds-components/main-navigation.css';
-import { mainNavigationDefaults, mainNavigationOptions } from '../../../../packages/components/src/main-navigation/main-navigation.data.js';
-import { initMainNavigation } from '../../../../packages/components/src/main-navigation/main-navigation.js';
-import { renderMainNavigation } from '../../utils/component-renderers.js';
+import '@massds/mds-components/main-menu.css';
+import { mainMenuDefaults, mainMenuOptions } from '../../../../packages/components/src/main-menu/main-menu.data.js';
+import { initMainMenu } from '../../../../packages/components/src/main-menu/main-menu.js';
+import { renderMainMenu } from '../../utils/component-renderers.js';
 import { controlCategories } from '../../utils/controlCategories.js';
 
 let instance = 0;
 
 function renderPlayground(args) {
   const preview = document.createElement('div');
-  preview.innerHTML = renderMainNavigation({ ...args, id: `${args.id || 'main-navigation'}-story-${++instance}` });
-  useEffect(() => initMainNavigation(preview), [preview]);
+  preview.innerHTML = renderMainMenu({ ...args, id: `${args.id || 'main-menu'}-story-${++instance}` });
+  useEffect(() => initMainMenu(preview), [preview]);
   return preview;
 }
 
 export default {
   title: 'Components/Main Menu',
   render: renderPlayground,
-  args: mainNavigationDefaults,
+  args: mainMenuDefaults,
   parameters: { layout: 'fullscreen' },
   argTypes: {
     variant: {
       control: 'select',
-      options: mainNavigationOptions.variant,
+      options: mainMenuOptions.variant,
       description: 'Responsive is horizontal above 768px and stacked at 768px and below. Stacked stays vertical.',
       table: { category: controlCategories.design }
     },

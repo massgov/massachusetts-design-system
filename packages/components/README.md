@@ -113,8 +113,8 @@ When adding a new component, keep its distributable files in `dist/<component>/`
 
 ## Main menu
 
-Render `main-navigation.twig` using the defaults and options from
-`src/main-navigation/main-navigation.data.js`. The `Responsive` variant is
+Render `main-menu.twig` using the defaults and options from
+`src/main-menu/main-menu.data.js`. The `Responsive` variant is
 horizontal above 768px and stacked at 768px and below. The `Stacked` variant is
 vertical at every width, with a maximum width of 480px.
 
@@ -124,10 +124,10 @@ Use a unique `id` for each navigation instance. Initialize after inserting the
 rendered markup:
 
 ```js
-import '@massds/mds-components/main-navigation.css';
-import { initMainNavigation } from '@massds/mds-components/main-navigation.js';
+import '@massds/mds-components/main-menu.css';
+import { initMainMenu } from '@massds/mds-components/main-menu.js';
 
-const cleanup = initMainNavigation(document);
+const cleanup = initMainMenu(document);
 // Call cleanup() before removing the navigation.
 ```
 

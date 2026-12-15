@@ -3,20 +3,20 @@
   Stacked stays vertical at every width. Parents disclose children; leaves are links.
   Use unique IDs when rendering multiple navigation instances on the same page.
 #}
-{% set mainNavigationId = id|default(mainNavigationDefaults.id) %}
-{% set mainNavigationLabel = ariaLabel|default(mainNavigationDefaults.ariaLabel) %}
-{% set mainNavigationVariant = variant in mainNavigationOptions.variant ? variant : mainNavigationDefaults.variant %}
-{% set mainNavigationItems = items is defined and items is iterable ? items : mainNavigationDefaults.items %}
-{% set mainNavigationHasExpanded = false %}
+{% set mainMenuId = id|default(mainMenuDefaults.id) %}
+{% set mainMenuLabel = ariaLabel|default(mainMenuDefaults.ariaLabel) %}
+{% set mainMenuVariant = variant in mainMenuOptions.variant ? variant : mainMenuDefaults.variant %}
+{% set mainMenuItems = items is defined and items is iterable ? items : mainMenuDefaults.items %}
+{% set mainMenuHasExpanded = false %}
 
 <nav
-  id="{{ mainNavigationId|e }}"
-  class="mds-main-navigation mds-main-navigation--{{ mainNavigationVariant|lower|e }}"
-  aria-label="{{ mainNavigationLabel|e }}"
-  data-mds-main-navigation
+  id="{{ mainMenuId|e }}"
+  class="mds-main-menu mds-main-menu--{{ mainMenuVariant|lower|e }}"
+  aria-label="{{ mainMenuLabel|e }}"
+  data-mds-main-menu
 >
-  <ul class="mds-main-navigation__list">
-    {% for item in mainNavigationItems %}
+  <ul class="mds-main-menu__list">
+    {% for item in mainMenuItems %}
       {% set itemChildren = item.children is defined and item.children is iterable ? item.children : [] %}
       {% set itemCurrent = item.current is same as(true) %}
       {% for child in itemChildren %}
@@ -24,38 +24,38 @@
           {% set itemCurrent = true %}
         {% endif %}
       {% endfor %}
-      {% set itemExpanded = itemChildren|length and not mainNavigationHasExpanded and (item.expanded is same as(true) or itemCurrent) %}
+      {% set itemExpanded = itemChildren|length and not mainMenuHasExpanded and (item.expanded is same as(true) or itemCurrent) %}
       {% if itemExpanded %}
-        {% set mainNavigationHasExpanded = true %}
+        {% set mainMenuHasExpanded = true %}
       {% endif %}
-      {% set submenuId = mainNavigationId ~ '-submenu-' ~ loop.index %}
-      <li class="mds-main-navigation__item{{ itemCurrent ? ' mds-main-navigation__item--current' : '' }}">
+      {% set submenuId = mainMenuId ~ '-submenu-' ~ loop.index %}
+      <li class="mds-main-menu__item{{ itemCurrent ? ' mds-main-menu__item--current' : '' }}">
         {% if itemChildren|length %}
           <button
-            class="mds-main-navigation__parent"
+            class="mds-main-menu__parent"
             type="button"
             aria-expanded="{{ itemExpanded ? 'true' : 'false' }}"
             aria-controls="{{ submenuId|e }}"
           >
-            <span class="mds-main-navigation__text">
+            <span class="mds-main-menu__text">
               <span
                 {% if item.stackedText %}
-                  class="mds-main-navigation__wide-label"
+                  class="mds-main-menu__wide-label"
                 {% endif %}
               >
                 {{- item.text|default('')|e -}}
               </span>
               {% if item.stackedText %}
-                <span class="mds-main-navigation__stacked-label">{{ item.stackedText | e }}</span>
+                <span class="mds-main-menu__stacked-label">{{ item.stackedText | e }}</span>
               {% endif %}
             </span>
-            <span class="mds-main-navigation__caret" aria-hidden="true">
+            <span class="mds-main-menu__caret" aria-hidden="true">
               {% include 'icon.twig' with { name: 'caret-down', size: 'MD', weight: 'Regular' } %}
             </span>
           </button>
           <ul
             id="{{ submenuId|e }}"
-            class="mds-main-navigation__submenu"
+            class="mds-main-menu__submenu"
             {% if not itemExpanded %}
               hidden
             {% endif %}
@@ -75,22 +75,22 @@
           </ul>
         {% else %}
           <a
-            class="mds-main-navigation__parent"
+            class="mds-main-menu__parent"
             href="{{ item.href|default('#')|e }}"
             {% if item.current is same as(true) %}
               aria-current="page"
             {% endif %}
           >
-            <span class="mds-main-navigation__text">
+            <span class="mds-main-menu__text">
               <span
                 {% if item.stackedText %}
-                  class="mds-main-navigation__wide-label"
+                  class="mds-main-menu__wide-label"
                 {% endif %}
               >
                 {{- item.text|default('')|e -}}
               </span>
               {% if item.stackedText %}
-                <span class="mds-main-navigation__stacked-label">{{ item.stackedText | e }}</span>
+                <span class="mds-main-menu__stacked-label">{{ item.stackedText | e }}</span>
               {% endif %}
             </span>
           </a>

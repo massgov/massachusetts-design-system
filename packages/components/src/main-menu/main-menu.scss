@@ -7,36 +7,36 @@
   padding-inline: 0;
   border-block: 0;
 
-  .mds-main-navigation__list {
+  .mds-main-menu__list {
     flex-direction: column;
   }
 
-  .mds-main-navigation__parent {
+  .mds-main-menu__parent {
     width: 100%;
     min-height: 56px;
     gap: var(--mds-space-sm);
     border-bottom: 1px solid var(--mds-border-brand-neutral-low);
   }
 
-  .mds-main-navigation__parent[aria-expanded="true"] {
+  .mds-main-menu__parent[aria-expanded="true"] {
     border-bottom: 0;
   }
 
-  .mds-main-navigation__text {
+  .mds-main-menu__text {
     flex: 1;
     min-width: 0;
     white-space: normal;
   }
 
-  .mds-main-navigation__wide-label {
+  .mds-main-menu__wide-label {
     display: none;
   }
 
-  .mds-main-navigation__stacked-label {
+  .mds-main-menu__stacked-label {
     display: inline;
   }
 
-  ul.mds-main-navigation__submenu {
+  ul.mds-main-menu__submenu {
     position: static;
     width: 100%;
     max-height: none;
@@ -46,7 +46,7 @@
   }
 }
 
-.mds-main-navigation {
+.mds-main-menu {
   @include mixins.box-sizing-reset;
 
   background: var(--mds-base-inverse);
@@ -124,7 +124,7 @@
   }
 
   &__parent[aria-expanded="true"],
-  a.mds-main-navigation__parent:hover,
+  a.mds-main-menu__parent:hover,
   &__item--current > &__parent {
     box-shadow: inset 0 -4px var(--mds-border-brand-primary-mid);
   }
@@ -135,7 +135,7 @@
     outline-offset: -2px;
   }
 
-  ul.mds-main-navigation__submenu {
+  ul.mds-main-menu__submenu {
     @include mixins.text("caption-lg");
 
     display: flex;
@@ -177,7 +177,7 @@
     padding-inline: var(--mds-breakpoint-horizontal-space-margin);
     border-block: 1px solid var(--mds-border-brand-neutral-low);
 
-    .mds-main-navigation__submenu {
+    .mds-main-menu__submenu {
       position: absolute;
       inset-block-start: 100%;
       inset-inline-start: 0;
@@ -189,7 +189,7 @@
       box-shadow: var(--mds-shadow-modal);
     }
 
-    .mds-main-navigation__item:last-child .mds-main-navigation__submenu {
+    .mds-main-menu__item:last-child .mds-main-menu__submenu {
       inset-inline: auto 0;
     }
   }
@@ -200,13 +200,13 @@
 }
 
 @media (max-width: 768px) {
-  .mds-main-navigation--responsive {
+  .mds-main-menu--responsive {
     @include stacked-layout;
   }
 }
 
 @media print {
-  .mds-main-navigation {
+  .mds-main-menu {
     display: none;
   }
 }

@@ -1,9 +1,9 @@
 const initialized = new WeakSet();
 
 /** Wire up disclosures after inserting the Twig markup; call the returned function before removal. */
-export function initMainNavigation(root = document) {
-  const navs = [...root.querySelectorAll('[data-mds-main-navigation]')];
-  if (root.matches?.('[data-mds-main-navigation]')) navs.unshift(root);
+export function initMainMenu(root = document) {
+  const navs = [...root.querySelectorAll('[data-mds-main-menu]')];
+  if (root.matches?.('[data-mds-main-menu]')) navs.unshift(root);
   const cleanups = [];
 
   for (const nav of navs) {
@@ -18,10 +18,10 @@ export function initMainNavigation(root = document) {
     const reducedMotion = win.matchMedia('(prefers-reduced-motion: reduce)');
     const submenuAnimations = new Map();
     const hoverOpened = new WeakSet();
-    const buttons = [...nav.querySelectorAll('.mds-main-navigation__parent[aria-controls]')];
+    const buttons = [...nav.querySelectorAll('.mds-main-menu__parent[aria-controls]')];
     const initialStates = buttons.map(button => button.getAttribute('aria-expanded') === 'true');
     let keyboard = false;
-    const stacked = () => nav.classList.contains('mds-main-navigation--stacked') || media.matches;
+    const stacked = () => nav.classList.contains('mds-main-menu--stacked') || media.matches;
 
     function setExpanded(button, expanded, animate = true) {
       const submenu = button.nextElementSibling;
@@ -78,13 +78,13 @@ export function initMainNavigation(root = document) {
     }
 
     nav.addEventListener('click', event => {
-      const button = event.target.closest('.mds-main-navigation__parent[aria-controls]');
+      const button = event.target.closest('.mds-main-menu__parent[aria-controls]');
       if (button) {
         const confirmHover = !stacked() && hoverOpened.has(button) && (!event.pointerType || event.pointerType === 'mouse');
         if (button.getAttribute('aria-expanded') === 'true' && !confirmHover) setExpanded(button, false);
         else open(button);
       } else if (!stacked() && event.target.closest('a')) {
-        const parent = event.target.closest('.mds-main-navigation__item')?.querySelector('button');
+        const parent = event.target.closest('.mds-main-menu__item')?.querySelector('button');
         closeOthers();
         parent?.focus();
       }
@@ -92,7 +92,7 @@ export function initMainNavigation(root = document) {
 
     nav.addEventListener('keydown', event => {
       keyboard = true;
-      const button = event.target.closest('.mds-main-navigation__item')?.querySelector('button');
+      const button = event.target.closest('.mds-main-menu__item')?.querySelector('button');
       if (!button) return;
       if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
         event.preventDefault();
@@ -116,11 +116,11 @@ export function initMainNavigation(root = document) {
 
     doc.addEventListener('focusin', event => {
       if (stacked()) return;
-      const item = nav.contains(event.target) ? event.target.closest('.mds-main-navigation__item') : null;
+      const item = nav.contains(event.target) ? event.target.closest('.mds-main-menu__item') : null;
       closeOthers(item?.querySelector('button'));
     }, { signal });
 
-    for (const item of nav.querySelectorAll('.mds-main-navigation__item')) {
+    for (const item of nav.querySelectorAll('.mds-main-menu__item')) {
       const button = item.querySelector('button');
       item.addEventListener('pointerenter', event => {
         if (stacked() || !hover.matches || event.pointerType !== 'mouse') return;
@@ -144,8 +144,8 @@ export function initMainNavigation(root = document) {
 
 if (typeof document !== 'undefined') {
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => initMainNavigation(), { once: true });
+    document.addEventListener('DOMContentLoaded', () => initMainMenu(), { once: true });
   } else {
-    initMainNavigation();
+    initMainMenu();
   }
 }

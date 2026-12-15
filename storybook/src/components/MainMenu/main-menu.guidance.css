@@ -1,32 +1,32 @@
-.mds-main-navigation-guidance {
+.mds-main-menu-guidance {
   display: flex;
   flex-direction: column;
   gap: var(--mds-space-md);
   padding-block-end: var(--mds-space-3xl);
 }
 
-#storybook-docs .mds-main-navigation-guidance :is(h1, h2, h3, h4, p, ul, hr) {
+#storybook-docs .mds-main-menu-guidance :is(h1, h2, h3, h4, p, ul, hr) {
   margin-block: 0;
 }
 
-#storybook-docs .mds-main-navigation-guidance h1 {
+#storybook-docs .mds-main-menu-guidance h1 {
   padding-block: var(--mds-space-xs);
 }
 
-#storybook-docs .mds-main-navigation-guidance h4 {
+#storybook-docs .mds-main-menu-guidance h4 {
   font-size: var(--mds-text-heading-font-size-sm);
   line-height: var(--mds-text-heading-line-height-sm);
 }
 
-#storybook-docs .mds-main-navigation-guidance li + li {
+#storybook-docs .mds-main-menu-guidance li + li {
   margin-block-start: 0;
 }
 
-#storybook-docs .mds-main-navigation-guidance p + p {
+#storybook-docs .mds-main-menu-guidance p + p {
   margin-block-start: var(--mds-space-sm);
 }
 
-#storybook-docs .mds-main-navigation-guidance hr {
+#storybook-docs .mds-main-menu-guidance hr {
   width: 100%;
   margin-block: var(--mds-space-2xs);
 }

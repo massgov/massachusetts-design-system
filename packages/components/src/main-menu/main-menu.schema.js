@@ -1,7 +1,7 @@
 const children = () => Array.from({ length: 3 }, () => ({ text: 'Submenu item', href: '#' }));
 
-export const mainNavigationSchema = {
-  id: { type: 'string', default: 'main-navigation' },
+export const mainMenuSchema = {
+  id: { type: 'string', default: 'main-menu' },
   ariaLabel: { type: 'string', default: 'Main menu' },
   variant: { type: 'enum', default: 'Responsive', options: ['Responsive', 'Stacked'] },
   items: {
