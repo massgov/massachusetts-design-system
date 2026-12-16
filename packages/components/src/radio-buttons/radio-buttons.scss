@@ -1,0 +1,124 @@
+@use "pkg:@massds/mds-styles/scss" as mixins;
+@use "../input-wrapper/input-wrapper";
+@use "../text-input/text-input";
+
+$asset-path: "." !default;
+
+.mds-radio-buttons {
+  @include mixins.box-sizing-reset;
+  @include mixins.text("body");
+
+  min-inline-size: 0;
+  inline-size: 380px;
+  max-inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--mds-content-brand-neutral-default);
+
+  [hidden] {
+    display: none;
+  }
+
+  &__legend {
+    float: none;
+    max-inline-size: 100%;
+    margin: 0 0 var(--mds-space-2xs);
+    padding: 0;
+    overflow-wrap: anywhere;
+  }
+
+  &__description {
+    @include mixins.text("caption");
+
+    color: var(--mds-content-brand-neutral-muted);
+    overflow-wrap: anywhere;
+  }
+
+  &__options {
+    width: 100%;
+  }
+
+  &__label {
+    display: flex;
+    align-items: flex-start;
+    min-block-size: 44px;
+    min-inline-size: 44px;
+    padding-block: var(--mds-space-2xs);
+    cursor: pointer;
+  }
+
+  &__input {
+    appearance: none;
+    display: block;
+    flex: 0 0 24px;
+    inline-size: 24px;
+    block-size: 24px;
+    margin: 2px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: url("#{$asset-path}/radio-default.svg") center no-repeat;
+    cursor: pointer;
+
+    &:checked {
+      background-image: url("#{$asset-path}/radio-selected.svg");
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--mds-focus-on-light);
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      background-image: url("#{$asset-path}/radio-disabled.svg");
+      cursor: not-allowed;
+    }
+
+    &:disabled:checked {
+      background-image: url("#{$asset-path}/radio-selected.svg");
+      opacity: 0.45;
+    }
+  }
+
+  &--error &__input:not(:checked, :disabled) {
+    background-image: url("#{$asset-path}/radio-error.svg");
+  }
+
+  &__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--mds-space-3xs);
+    min-inline-size: 0;
+    padding-inline: var(--mds-space-2xs);
+    overflow-wrap: anywhere;
+  }
+
+  &__label--disabled {
+    cursor: not-allowed;
+  }
+
+  &__other {
+    min-inline-size: 0;
+    margin: 0 0 var(--mds-space-2xs) 36px;
+    padding: 0;
+    border: 0;
+  }
+
+  &__visually-hidden {
+    @include mixins.visually-hidden;
+  }
+}
+
+@media (forced-colors: active), print {
+  .mds-radio-buttons .mds-radio-buttons__input {
+    &,
+    &:enabled,
+    &:disabled {
+      appearance: auto;
+      background: none;
+      opacity: 1;
+    }
+  }
+}
