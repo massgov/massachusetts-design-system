@@ -6,14 +6,15 @@ export const describedCheckboxOptions = checkboxDefaults.options.map(option => (
 }));
 
 export const otherCheckboxOptions = [
-  { value: 'email', label: 'Email' },
-  { value: 'phone', label: 'Phone' },
+  { value: 'housing', label: 'Housing assistance' },
+  { value: 'food', label: 'Food assistance' },
+  { value: 'transportation', label: 'Transportation assistance' },
   {
     value: 'other',
-    label: 'Other',
+    label: 'Other type of assistance',
     textInput: {
-      label: 'Other way to contact you',
-      name: 'other-contact-method',
+      label: 'What other assistance do you need?',
+      name: 'other-assistance',
       required: true
     }
   }

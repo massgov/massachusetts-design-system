@@ -41,9 +41,13 @@ Checkboxes can include a required indicator, help text, a [details toggle](?path
 
 ### Checkboxes with an Other option
 
-Use an Other option when people can select multiple choices and may need to add one that is missing from the list. Select Other to reveal a text field directly below it.
+Use an Other option when people may need to share information that is not available in the predefined selections.
 
-<CheckboxExample label="How can we contact you?" options={otherCheckboxOptions} />
+<CheckboxExample
+  label="What types of assistance do you need?"
+  helpText="Select all that apply"
+  options={otherCheckboxOptions}
+/>
 
 ---
 

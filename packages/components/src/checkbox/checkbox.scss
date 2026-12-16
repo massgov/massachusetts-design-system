@@ -14,6 +14,10 @@
   border: 0;
   color: var(--mds-content-brand-neutral-default);
 
+  &:has(.mds-checkbox__other) {
+    inline-size: 388px;
+  }
+
   &__legend {
     max-inline-size: 100%;
     margin: 0 0 var(--mds-space-2xs);
