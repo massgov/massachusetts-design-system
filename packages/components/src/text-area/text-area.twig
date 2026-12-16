@@ -1,0 +1,57 @@
+{# Native textarea behavior requires no JavaScript. detailsContent accepts trusted HTML. #}
+{% set textAreaId = id|default(textAreaDefaults.id) %}
+{% set textAreaName = name|default(textAreaDefaults.name) %}
+{% set textAreaLabel = label|default(textAreaDefaults.label) %}
+{% set textAreaValue = value is defined ? value : textAreaDefaults.value %}
+{% set textAreaPlaceholder = placeholder is defined ? placeholder : textAreaDefaults.placeholder %}
+{% set textAreaHelp = helpText|default('') %}
+{% set textAreaRequired = required is defined ? required : textAreaDefaults.required %}
+{% set textAreaDisabled = disabled is defined ? disabled : textAreaDefaults.disabled %}
+{% set textAreaError = textAreaDisabled ? '' : error|default('') %}
+{% set textAreaRows = rows matches '/^[1-9][0-9]*$/' ? rows : textAreaDefaults.rows %}
+{% set textAreaDescriptions = [] %}
+{% if textAreaHelp %}
+  {% set textAreaDescriptions = textAreaDescriptions|merge([textAreaId ~ '-help']) %}
+{% endif %}
+{% if textAreaError %}
+  {% set textAreaDescriptions = textAreaDescriptions|merge([textAreaId ~ '-error']) %}
+{% endif %}
+
+{%
+  embed 'input-wrapper.twig' with {
+    id: textAreaId,
+    label: textAreaLabel,
+    required: textAreaRequired,
+    helpText: textAreaHelp,
+    detailsText: detailsLabel|default(''),
+    detailsContent: detailsContent|default(''),
+    error: textAreaError ? true : false,
+    errorMessage: textAreaError,
+    disabled: textAreaDisabled
+  }
+%}
+{% block control %}
+  <textarea
+    class="mds-text-area"
+    id="{{ textAreaId|e }}"
+    name="{{ textAreaName|e }}"
+    rows="{{ textAreaRows|e }}"
+    {% if textAreaPlaceholder %}
+      placeholder="{{ textAreaPlaceholder|e }}"
+    {% endif %}
+    {% if textAreaRequired %}
+      required
+    {% endif %}
+    {% if textAreaDisabled %}
+      disabled
+    {% endif %}
+    {% if textAreaError %}
+      aria-invalid="true"
+    {% endif %}
+    {% if textAreaDescriptions|length %}
+      aria-describedby="{{ textAreaDescriptions|join(' ')|e }}"
+    {% endif %}
+  >
+{{ textAreaValue|e }}</textarea>
+{% endblock %}
+{% endembed %}
