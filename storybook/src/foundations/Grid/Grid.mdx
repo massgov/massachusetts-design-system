@@ -30,9 +30,9 @@ export const ColumnLayoutExample = ({ columns }) => (
 
 # Grid
 
-The Massachusetts Design System provides a responsive, 12-column grid that changes to 6 columns at viewport widths of 768px and below. Use grid utility classes or Sass mixins from `@massds/mds-styles` to build layouts.
+The Massachusetts Design System provides a responsive, 12-column grid that changes to 6 columns at viewport widths of 768px and below. 
 
-Both approaches require semantic token CSS from `@massds/mds-tokens`. See [Using Styles](?path=/docs/overview-getting-started-using-styles--docs) for installation and setup.
+> Use grid utility classes or Sass mixins from `@massds/mds-styles` to build layouts. See [Using Styles](?path=/docs/overview-getting-started-using-styles--docs) for installation and setup.
 
 ---
 
@@ -180,6 +180,8 @@ An unprefixed span applies by default. Matching prefixed spans override it. When
 Write the colon literally in HTML. If you write a CSS selector for a prefixed class, escape it: `.md\:mds-grid-span-6`.
 
 At 768px and below, the grid has six columns. Use a maximum span of 6 at these widths. Spans of 7 through 12 remain in the stylesheet but do not shrink automatically; without an override, they can create implicit columns outside the intended grid.
+
+>For system-wide changes to grid gutters, section padding, and type sizes, see [Breakpoints](?path=/docs/foundations-breakpoints--docs).
 
 ---
 
