@@ -16,6 +16,8 @@ Your implementation team chooses its frontend technology and adapts the markup, 
 
 Installing `@massds/mds-components` is optional for this workflow. Your team owns framework integration, data binding, and interaction behavior. See [Using Components](https://designsystem.mass.gov/?path=/docs/overview-getting-started-using-components--docs) for the full adoption guidance.
 
+The State Banner's **Standalone CSS** tab includes its token values. Copy it with the **HTML** tab to use the banner by itself.
+
 ## Use the Experimental Package
 
 The `@massds/mds-components` package exposes the Twig templates, generated static HTML, and compiled CSS as an alternative way to access component files. Teams can consume these files through their own build tools or Twig integration.
@@ -96,6 +98,8 @@ For package consumption, use these public paths instead of reaching into `dist/`
 - CSS: `@massds/mds-components/<component>.css`
 - HTML: `@massds/mds-components/<component>.html`
 - Twig: `@massds/mds-components/<component>.twig`
+
+The State Banner also exports `@massds/mds-components/state-banner-standalone.css`, which bundles the tokens needed by the banner. Pair it with the standard State Banner HTML export.
 
 Use `@massds/mds-components/index.css` instead of individual component CSS imports when you need the aggregate component stylesheet.
 It is compiled from `src/index.scss` in one Sass compilation, so shared

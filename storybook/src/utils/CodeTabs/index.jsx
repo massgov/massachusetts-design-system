@@ -15,13 +15,16 @@ export function CodeTabs({ tabs }) {
     return null;
   }
 
+  const activeTabIdPrefix = `${tabGroupId}-${encodeURIComponent(activeTab.label)}`;
+
   return (
     <div className="mds-docs-code-tabs">
       <div className="mds-docs-code-tabs__list" role="tablist">
         {tabs.map((tab) => {
           const isActive = tab.label === activeTab.label;
-          const tabId = `${tabGroupId}-${tab.label}-tab`;
-          const panelId = `${tabGroupId}-${tab.label}-panel`;
+          const tabIdPrefix = `${tabGroupId}-${encodeURIComponent(tab.label)}`;
+          const tabId = `${tabIdPrefix}-tab`;
+          const panelId = `${tabIdPrefix}-panel`;
 
           return (
             <button
@@ -40,9 +43,9 @@ export function CodeTabs({ tabs }) {
         })}
       </div>
       <div
-        aria-labelledby={`${tabGroupId}-${activeTab.label}-tab`}
+        aria-labelledby={`${activeTabIdPrefix}-tab`}
         className="mds-docs-code-tabs__panel"
-        id={`${tabGroupId}-${activeTab.label}-panel`}
+        id={`${activeTabIdPrefix}-panel`}
         role="tabpanel"
       >
         <Source

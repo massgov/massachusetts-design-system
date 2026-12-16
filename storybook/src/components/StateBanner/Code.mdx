@@ -1,6 +1,7 @@
-import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
 import { stateBannerDefaults } from '../../../../packages/components/src/state-banner/state-banner.data.js';
 import stateBannerCss from '@massds/mds-components/state-banner.css?raw';
+import standaloneStateBannerCss from '@massds/mds-components/state-banner-standalone.css?raw';
 import { renderStateBanner } from '../../utils/component-renderers.js';
 import { StoryCodeTabs } from '../../utils/CodeTabs/index.jsx';
 import * as StateBannerStories from './state-banner.stories.js';
@@ -18,6 +19,11 @@ export const getStateBannerCodeTabs = (args) => [
     label: 'CSS',
     language: 'css',
     code: stateBannerCss
+  },
+  {
+    label: 'Standalone CSS',
+    language: 'css',
+    code: standaloneStateBannerCss
   }
 ];
 
@@ -32,5 +38,7 @@ export const getStateBannerCodeTabs = (args) => [
 
 
 ## Code
+
+Copy the **HTML** tab and choose one stylesheet. Use **CSS** with the design system token stylesheet loaded first. Use **Standalone CSS** for a banner that supplies its own tokens. To override the standalone defaults in a theme, set the relevant tokens on `.mds-state-banner`. Keep the state seal image URL accessible.
 
 <StoryCodeTabs of={StateBannerStories.Playground} getTabs={getStateBannerCodeTabs} />

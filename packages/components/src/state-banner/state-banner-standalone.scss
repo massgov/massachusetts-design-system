@@ -1,0 +1,77 @@
+@use "./state-banner";
+
+// Keep this subset in sync with the primitive and semantic token stylesheets.
+.mds-state-banner {
+  // Primitives
+  --mds-font-family-body: "Noto Sans", Helvetica, Arial, sans-serif;
+  --mds-font-family-label: "Noto Sans", Helvetica, Arial, sans-serif;
+  --mds-font-family-utility: "Noto Sans", Helvetica, Arial, sans-serif;
+  --mds-font-weight-regular: 400;
+  --mds-font-weight-medium: 500;
+  --mds-font-size-175: 0.875rem;
+  --mds-font-size-200: 1rem;
+  --mds-line-height-120: 1.2;
+  --mds-line-height-130: 1.3;
+  --mds-line-height-180: 1.8;
+  --mds-border-radius-50: 0.25rem;
+  --mds-color-utility-base-black: #141414;
+  --mds-color-utility-base-white: #ffffff;
+  --mds-color-utility-focus-blue-600: #0088ff;
+  --mds-space-50: 0.25rem;
+  --mds-space-100: 0.5rem;
+  --mds-space-200: 1rem;
+  --mds-space-300: 1.5rem;
+  --mds-space-400: 2rem;
+  --mds-space-600: 3rem;
+
+  // Semantic tokens
+  --mds-base-black: var(--mds-color-utility-base-black);
+  --mds-base-white: var(--mds-color-utility-base-white);
+  --mds-focus-on-light: var(--mds-color-utility-focus-blue-600);
+  --mds-radius-sm: var(--mds-border-radius-50);
+  --mds-space-3xs: var(--mds-space-50);
+  --mds-space-2xs: var(--mds-space-100);
+  --mds-space-sm: var(--mds-space-200);
+  --mds-text-body-font-family: var(--mds-font-family-body);
+  --mds-text-body-font-weight: var(--mds-font-weight-regular);
+  --mds-text-body-font-size: var(--mds-font-size-200);
+  --mds-text-body-line-height: var(--mds-line-height-180);
+  --mds-text-label-font-family: var(--mds-font-family-label);
+  --mds-text-label-font-weight: var(--mds-font-weight-medium);
+  --mds-text-label-font-size: var(--mds-font-size-200);
+  --mds-text-label-line-height: var(--mds-line-height-120);
+  --mds-text-caption-font-family: var(--mds-font-family-utility);
+  --mds-text-caption-font-weight: var(--mds-font-weight-regular);
+  --mds-text-caption-font-size: var(--mds-font-size-175);
+  --mds-text-caption-line-height: var(--mds-line-height-130);
+  --mds-breakpoint-horizontal-space-gutter: var(--mds-space-300);
+  --mds-breakpoint-horizontal-space-margin: var(--mds-space-600);
+}
+
+@media (max-width: 1024px) {
+  .mds-state-banner {
+    --mds-breakpoint-horizontal-space-gutter: var(--mds-space-300);
+    --mds-breakpoint-horizontal-space-margin: var(--mds-space-600);
+  }
+}
+
+@media (max-width: 768px) {
+  .mds-state-banner {
+    --mds-breakpoint-horizontal-space-gutter: var(--mds-space-300);
+    --mds-breakpoint-horizontal-space-margin: var(--mds-space-400);
+  }
+}
+
+@media (max-width: 480px) {
+  .mds-state-banner {
+    --mds-breakpoint-horizontal-space-gutter: var(--mds-space-200);
+    --mds-breakpoint-horizontal-space-margin: var(--mds-space-300);
+  }
+}
+
+@media (max-width: 320px) {
+  .mds-state-banner {
+    --mds-breakpoint-horizontal-space-gutter: var(--mds-space-200);
+    --mds-breakpoint-horizontal-space-margin: var(--mds-space-200);
+  }
+}

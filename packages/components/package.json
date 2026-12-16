@@ -10,6 +10,7 @@
   ],
   "exports": {
     "./index.css": "./dist/index.css",
+    "./state-banner-standalone.css": "./dist/state-banner/state-banner-standalone.css",
     "./*.css": "./dist/*/*.css",
     "./*.html": "./dist/*/*.html",
     "./*.twig": "./dist/*/*.twig",

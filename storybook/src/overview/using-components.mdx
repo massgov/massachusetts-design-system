@@ -21,7 +21,7 @@ Use any JavaScript examples provided for the component, adapting initialization,
 
 Keep the HTML class names aligned with the copied CSS selectors. Component CSS includes its shared styles and still relies on token values loaded separately.
 
-Start with [State Banner's Code page](?path=/docs/components-state-banner--code) for an example. Installing the components package is optional for this workflow.
+The State Banner also offers a **Standalone CSS** tab with bundled tokens. Copy it with the **HTML** tab when you need only the banner. Installing the components package is optional for this workflow. See the [State Banner Code page](?path=/docs/components-state-banner--code).
 
 ## Adapt components to your technology
 
@@ -50,6 +50,8 @@ Load tokens before component CSS. For example, with a JavaScript bundler:
 import '@massds/mds-tokens/dist/index.css';
 import '@massds/mds-components/state-banner.css';
 ```
+
+For a standalone banner, load `@massds/mds-components/state-banner-standalone.css` on its own. It uses the same banner markup and includes the tokens it needs.
 
 Component exports follow the same flat paths for each component. For example, Vite supports `?raw` imports to read HTML or Twig as strings:
 
