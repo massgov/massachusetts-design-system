@@ -1,6 +1,6 @@
 const initialized = new WeakSet();
 
-/** Initialize mixed states, select-all parents, and at-least-one group validation. */
+/** Initialize mixed states, select-all parents, related inputs, and group validation. */
 export function initCheckbox(root = document) {
   const groups = [...root.querySelectorAll('[data-mds-checkbox]')];
   if (root.matches?.('[data-mds-checkbox]')) groups.unshift(root);
@@ -13,6 +13,7 @@ export function initCheckbox(root = document) {
     const abort = new win.AbortController();
     const { signal } = abort;
     const options = [...group.querySelectorAll('[data-checkbox-option]')];
+    const relatedInputs = new Map([...group.querySelectorAll('[data-checkbox-other]')].map(panel => [panel.id, panel]));
     const parent = group.querySelector('[data-checkbox-parent]');
     const required = group.dataset.required === 'true';
     const message = group.dataset.requiredMessage || 'Select at least one option.';
@@ -25,6 +26,14 @@ export function initCheckbox(root = document) {
 
     function sync() {
       const enabled = options.filter(option => !option.matches(':disabled'));
+      for (const option of options) {
+        const panel = relatedInputs.get(option.getAttribute('aria-controls'));
+        if (!panel) continue;
+        const selected = option.checked && !option.indeterminate;
+        panel.hidden = !selected;
+        const disabled = !selected || option.disabled;
+        if (panel.disabled !== disabled) panel.disabled = disabled;
+      }
       if (parent) {
         const parentDisabled = enabled.length === 0;
         if (parent.disabled !== parentDisabled) parent.disabled = parentDisabled;

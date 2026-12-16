@@ -1,5 +1,6 @@
 @use "pkg:@massds/mds-styles/scss" as mixins;
 @use "../input-wrapper/input-wrapper";
+@use "../text-input/text-input";
 
 .mds-checkbox {
   @include mixins.box-sizing-reset;
@@ -119,6 +120,14 @@
 
   &__options--children {
     padding-inline-start: var(--mds-space-md);
+  }
+
+  &__other {
+    min-inline-size: 0;
+    margin: 0 0 var(--mds-space-2xs);
+    margin-inline-start: 44px;
+    padding: 0;
+    border: 0;
   }
 
   &__visually-hidden {

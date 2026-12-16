@@ -23,7 +23,7 @@ export default {
   argTypes: {
     configuration: { control: 'select', options: checkboxOptions.configuration, description: 'Single renders the first option; Group renders all options.', table: { category: controlCategories.design } },
     label: { control: 'text', description: 'Shared Input wrapper label rendered as a legend. May be empty for a standalone checkbox.', table: { category: controlCategories.content } },
-    options: { control: 'object', description: 'Options accept value, label, description, checked, indeterminate, and disabled. State flags are booleans.', table: { category: controlCategories.content } },
+    options: { control: 'object', description: 'Options accept value, label, description, checked, indeterminate, disabled, and an optional textInput with label, name, and required.', table: { category: controlCategories.content } },
     helpText: { control: 'text', table: { category: controlCategories.content } },
     detailsLabel: { control: 'text', description: 'Text for the shared Input wrapper Details toggle.', table: { category: controlCategories.content } },
     detailsContent: { control: 'text', description: 'Trusted rich HTML for the Details toggle. Both Details fields are needed.', table: { category: controlCategories.content } },

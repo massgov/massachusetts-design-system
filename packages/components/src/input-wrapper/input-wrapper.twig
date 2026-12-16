@@ -30,8 +30,8 @@
   <div class="mds-input-wrapper__label-row">
     <label class="mds-input-wrapper__label" for="{{ inputWrapperId|e }}">
       {{- inputWrapperLabel | e -}}
-      {% if inputWrapperRequired %}
-        <span class="mds-input-wrapper__required" aria-hidden="true">*</span>
+      {% if inputWrapperRequired -%}
+        &nbsp;<span class="mds-input-wrapper__required" aria-hidden="true">*</span>
       {% endif %}
     </label>
   </div>

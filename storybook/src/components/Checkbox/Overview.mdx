@@ -1,6 +1,6 @@
 import { Meta } from '@storybook/addon-docs/blocks';
 import { CheckboxExample } from './CheckboxExample.jsx';
-import { describedCheckboxOptions } from './checkbox.examples.js';
+import { describedCheckboxOptions, otherCheckboxOptions } from './checkbox.examples.js';
 import * as CheckboxStories from './checkbox.stories.js';
 
 <Meta of={CheckboxStories} />
@@ -38,6 +38,12 @@ Checkboxes can include a required indicator, help text, a [details toggle](?path
   detailsContent="Additional information if needed to support the helper text."
   options={describedCheckboxOptions}
 />
+
+### Checkboxes with an Other option
+
+Use an Other option when people can select multiple choices and may need to add one that is missing from the list. Select Other to reveal a text field directly below it.
+
+<CheckboxExample label="How can we contact you?" options={otherCheckboxOptions} />
 
 ---
 

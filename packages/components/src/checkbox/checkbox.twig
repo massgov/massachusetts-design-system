@@ -109,6 +109,8 @@
   >
     {% for option in checkboxItems %}
       {% set optionId = checkboxId ~ '-option-' ~ loop.index %}
+      {% set optionValue = option.value|default('option-' ~ loop.index) %}
+      {% set optionLabel = option.label|default('Checkbox label') %}
       {% set optionDescriptions = checkboxDescriptions %}
       {% if option.description %}
         {% set optionDescriptions = optionDescriptions|merge([optionId ~ '-description']) %}
@@ -120,7 +122,7 @@
             id="{{ optionId|e }}"
             name="{{ checkboxName|e }}"
             type="checkbox"
-            value="{{ option.value|default('option-' ~ loop.index)|e }}"
+            value="{{ optionValue|e }}"
             data-checkbox-option
             data-indeterminate="{{ option.indeterminate|default(false) ? 'true' : 'false' }}"
             aria-labelledby="{{ optionId|e }}-label"
@@ -139,6 +141,9 @@
             {% if optionDescriptions|length %}
               aria-describedby="{{ optionDescriptions|join(' ')|e }}"
             {% endif %}
+            {% if option.textInput %}
+              aria-controls="{{ optionId|e }}-other"
+            {% endif %}
           >
           <span class="mds-checkbox__mark mds-checkbox__mark--check" aria-hidden="true">
             {%- include 'icon.twig' with { name: 'check', size: 'XS', weight: 'Bold' } -%}
@@ -148,7 +153,7 @@
           </span>
         </span>
         <span class="mds-checkbox__text">
-          <span id="{{ optionId|e }}-label">{{ option.label|default('Checkbox label')|e }}</span>
+          <span id="{{ optionId|e }}-label">{{ optionLabel | e }}</span>
           {% if option.description %}
             <span class="mds-checkbox__description" id="{{ optionId|e }}-description">
               {{- option.description | e -}}
@@ -156,6 +161,37 @@
           {% endif %}
         </span>
       </label>
+      {% if option.textInput %}
+        {% set optionSelected = option.checked|default(false) and not option.indeterminate|default(false) %}
+        <fieldset
+          class="mds-checkbox__other"
+          id="{{ optionId|e }}-other"
+          data-checkbox-other
+          {% if not optionSelected %}
+            hidden
+          {% endif %}
+          {% if not optionSelected or option.disabled|default(false) %}
+            disabled
+          {% endif %}
+        >
+          <legend class="mds-checkbox__visually-hidden">{{ optionLabel | e }} details</legend>
+          {%
+            include 'text-input.twig' with {
+              id: optionId ~ '-text',
+              label: option.textInput.label|default('Please specify'),
+              type: 'text',
+              helpText: '',
+              detailsText: '',
+              detailsContent: '',
+              placeholder: '',
+              required: option.textInput.required|default(false),
+              disabled: false,
+              error: false,
+              htmlAttributes: { name: option.textInput.name|default(checkboxName ~ '-' ~ optionValue) }
+            }
+          %}
+        </fieldset>
+      {% endif %}
     {% endfor %}
   </div>
 {% endblock %}
