@@ -60,6 +60,13 @@
     {% endif %}
   </legend>
 {% endblock %}
+{% block wrapper_error_icon %}
+  {% include 'icon.twig' with { name: 'warning-circle', size: 'XS', weight: 'Regular' } %}
+{% endblock %}
+{% block wrapper_controls %}
+  {{ inputWrapperErrorMarkup | raw }}
+  {{ inputWrapperControlMarkup | raw }}
+{% endblock %}
 {% block control %}
   <div class="mds-radio-buttons__options">
     {% for option in groupOptions %}

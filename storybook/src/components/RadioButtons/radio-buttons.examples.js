@@ -12,9 +12,8 @@ export const otherRadioOptions = [
     value: 'other',
     label: 'Other',
     textInput: {
-      label: 'How should we contact you?',
+      label: 'Tell us your preferred way to be contacted.',
       name: 'other-contact-method',
-      helpText: 'Tell us your preferred way to be contacted.',
       required: true
     }
   }

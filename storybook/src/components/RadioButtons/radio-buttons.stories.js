@@ -37,7 +37,7 @@ export default {
     selectedValue: { control: 'text', description: 'Value of the initially selected option; leave empty for no selection.', table: { category: controlCategories.content } },
     required: { control: 'boolean', table: { category: controlCategories.html } },
     disabled: { control: 'boolean', description: 'Disable all options in the group.', table: { category: controlCategories.html } },
-    error: { control: 'text', description: 'Message displayed below the controls by the shared Input wrapper; marks the radios invalid. Suppressed when the group is disabled.', table: { category: controlCategories.content } },
+    error: { control: 'text', description: 'Message displayed above the radio buttons. Marks the radios invalid and is suppressed when the group is disabled.', table: { category: controlCategories.content } },
     id: { control: 'text', table: { category: controlCategories.html } },
     name: { control: 'text', description: 'Submission name shared by all options in the group. Use a unique name for each independent group.', table: { category: controlCategories.html } }
   }
