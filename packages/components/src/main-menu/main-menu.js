@@ -1,6 +1,6 @@
 const initialized = new WeakSet();
 
-/** Wire up disclosures after inserting the Twig markup; call the returned function before removal. */
+/** Initialize menus within root, including root itself. Cleanup covers menus initialized by this call. */
 export function initMainMenu(root = document) {
   const navs = [...root.querySelectorAll('[data-mds-main-menu]')];
   if (root.matches?.('[data-mds-main-menu]')) navs.unshift(root);
@@ -134,18 +134,11 @@ export function initMainMenu(root = document) {
     }
 
     cleanups.push(() => {
+      if (signal.aborted) return;
       abort.abort();
       buttons.forEach((button, index) => setExpanded(button, initialStates[index], false));
       initialized.delete(nav);
     });
   }
   return () => cleanups.forEach(cleanup => cleanup());
-}
-
-if (typeof document !== 'undefined') {
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => initMainMenu(), { once: true });
-  } else {
-    initMainMenu();
-  }
 }

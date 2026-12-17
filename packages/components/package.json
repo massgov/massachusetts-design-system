@@ -13,7 +13,7 @@
     "./*.css": "./dist/*/*.css",
     "./*.html": "./dist/*/*.html",
     "./*.twig": "./dist/*/*.twig",
-    "./main-menu.js": "./dist/main-menu/main-menu.js",
+    "./*.js": "./dist/*/*.js",
     "./dist/*": "./dist/*",
     "./package.json": "./package.json"
   },

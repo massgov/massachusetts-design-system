@@ -9,7 +9,11 @@ import * as MainMenuStories from './main-menu.stories.js';
 export const getMainMenuCodeTabs = (args) => [
   { label: 'HTML', language: 'html', code: renderMainMenu({ ...mainMenuDefaults, ...args }) },
   { label: 'CSS', language: 'css', code: mainMenuCss },
-  { label: 'JavaScript', language: 'javascript', code: mainMenuJs.replace('export function initMainMenu', 'function initMainMenu') }
+  {
+    label: 'JavaScript',
+    language: 'javascript',
+    code: `;(() => {\n${mainMenuJs.trim().replace(/^export /m, '').replace(/^(.+)$/gm, '  $1')}\n\n  initMainMenu(document);\n})();`
+  }
 ];
 
 <Meta of={MainMenuStories} />
@@ -28,16 +32,18 @@ The optional `stackedText` label is used in the vertical layout. Give each navig
 
 ## Setup
 
-Copy the HTML, CSS, and JavaScript tabs into a page or CodePen. The JavaScript initializes Main menu automatically when the page is ready.
+Copy the HTML, CSS, and JavaScript tabs into a page or CodePen. Run the JavaScript after the menu markup is available. Include the snippet once per page. It initializes every Main menu on that page and keeps its variables private.
 
-For projects using modules, import the styles and script:
+For projects using modules, import the styles and call the initializer after rendering the markup.
 
 ```js
 import '@massds/mds-components/main-menu.css';
-import '@massds/mds-components/main-menu.js';
+import { initMainMenu } from '@massds/mds-components/main-menu.js';
+
+initMainMenu(document);
 ```
 
-For navigation added after page load, call the exported `initMainMenu(root)` after inserting its markup. It returns a cleanup function to call before removing that navigation. Repeated initialization does not attach duplicate listeners.
+For navigation added after page load, pass the menu element or its container to `initMainMenu(root)` after inserting the markup. Call the returned cleanup when that part of the page is removed or replaced. Repeated calls skip menus that are already mounted. Each cleanup only owns the instances mounted by its call.
 
 The initializer supports parent buttons, one open section at a time, desktop hover, Arrow Down to open and focus the first child, and Escape to close and return focus to the parent. Tab follows the visible links and buttons in document order. The component requires JavaScript for these interactions.
 
