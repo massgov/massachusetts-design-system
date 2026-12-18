@@ -43,7 +43,7 @@ import { initMainMenu } from '@massds/mds-components/main-menu.js';
 initMainMenu(document);
 ```
 
-For navigation added after page load, pass the menu element or its container to `initMainMenu(root)` after inserting the markup. Call the returned cleanup when that part of the page is removed or replaced. Repeated calls skip menus that are already mounted. Each cleanup only owns the instances mounted by its call.
+For navigation added after page load, pass the menu element or its container to `initMainMenu(root)` after inserting the markup. Call the returned cleanup when that part of the page is removed or replaced. Repeated calls reuse existing listeners and return a cleanup for every menu in the supplied root.
 
 The initializer supports parent buttons, one open section at a time, desktop hover, Arrow Down to open and focus the first child, and Escape to close and return focus to the parent. Tab follows the visible links and buttons in document order. The component requires JavaScript for these interactions.
 

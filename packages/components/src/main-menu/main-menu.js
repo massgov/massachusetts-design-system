@@ -1,14 +1,17 @@
-const initialized = new WeakSet();
+const menuCleanups = new WeakMap();
 
-/** Initialize menus within root, including root itself. Cleanup covers menus initialized by this call. */
+/** Initialize menus within root, including root itself, and return their cleanup. */
 export function initMainMenu(root = document) {
   const navs = [...root.querySelectorAll('[data-mds-main-menu]')];
   if (root.matches?.('[data-mds-main-menu]')) navs.unshift(root);
   const cleanups = [];
 
   for (const nav of navs) {
-    if (initialized.has(nav)) continue;
-    initialized.add(nav);
+    const existingCleanup = menuCleanups.get(nav);
+    if (existingCleanup) {
+      cleanups.push(existingCleanup);
+      continue;
+    }
     const doc = nav.ownerDocument;
     const win = doc.defaultView;
     const abort = new win.AbortController();
@@ -137,12 +140,14 @@ export function initMainMenu(root = document) {
       }, { signal });
     }
 
-    cleanups.push(() => {
+    const cleanup = () => {
       if (signal.aborted) return;
       abort.abort();
+      menuCleanups.delete(nav);
       buttons.forEach((button, index) => setExpanded(button, initialStates[index], false));
-      initialized.delete(nav);
-    });
+    };
+    menuCleanups.set(nav, cleanup);
+    cleanups.push(cleanup);
   }
   return () => cleanups.forEach(cleanup => cleanup());
 }
