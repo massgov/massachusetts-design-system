@@ -90,7 +90,11 @@ export function initMainMenu(root = document) {
       }
     }, { signal });
 
-    nav.addEventListener('keydown', event => {
+    doc.addEventListener('keydown', event => {
+      if (!nav.contains(event.target)) {
+        if (event.key === 'Escape' && !stacked()) closeOthers();
+        return;
+      }
       keyboard = true;
       const button = event.target.closest('.mds-main-menu__item')?.querySelector('button');
       if (!button) return;
