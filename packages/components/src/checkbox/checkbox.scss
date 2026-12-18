@@ -132,6 +132,12 @@
     margin-inline-start: 44px;
     padding: 0;
     border: 0;
+
+    .mds-text-input:disabled {
+      cursor: not-allowed;
+      border-color: var(--mds-border-brand-neutral-low);
+      background: var(--mds-interactive-brand-neutral-disabled);
+    }
   }
 
   &__visually-hidden {
