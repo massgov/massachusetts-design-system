@@ -11,6 +11,7 @@ export const UtilityNavExample = (args) => (
     dangerouslySetInnerHTML={{
       __html: renderUtilityNav({
         ...utilityNavDefaults,
+        navigationType: 'none',
         ...args
       })
     }}
@@ -26,12 +27,11 @@ The utility navigation gives people quick access to global actions and tools fro
 It provides a consistent location for actions such as:
 
 <ul>
-  <li>Opening the main menu</li>
   <li>Changing languages</li>
   <li>Signing in</li>
   <li>Accessing help</li>
 </ul>
-Unlike the Main Navigation, the utility navigation is optional and should only include actions that are relevant across the entire experience. Applications with focused workflows may use the utility navigation without a main navigation.
+Unlike the Main Menu, the utility navigation is optional and should only include actions that are relevant across the entire experience. Applications with focused workflows may use the utility navigation without a main menu.
 
 <UtilityNavExample />
 
@@ -45,26 +45,6 @@ The utility navigation uses the same colors across Commonwealth websites and ser
 ## Variants
 
 Choose the simplest configuration that meets your experience's needs. Include only the global actions that provide value to your users.
-
-### Hamburger menu
-
-<UtilityNavExample actionButtons={[]} />
-
-<strong>Use when:</strong> The experience includes a collapsible main navigation.
-
-A hamburger menu opens and closes the primary navigation. It is commonly used when navigation needs to remain compact or responsive across screen sizes.
-
-
-
-### Hamburger menu and utilities
-
-<UtilityNavExample />
-
-<strong>Use when:</strong> People need access to both primary navigation and language selection.
-
-Use utility navigation buttons to launch supporting components such as menus or dialogs. For example, the language selector may open a menu or native select depending on the implementation.
-
-
 
 ### Utilities only
 
