@@ -332,3 +332,53 @@ two days; configure it when the next release is ready, or recreate it if it expi
 
 An already published version cannot be published again. After the initial local
 publish, bump the version before triggering the first CI release.
+
+## Checkbox
+
+Render `checkbox.twig` with `checkboxDefaults` and `checkboxOptions` from
+`src/checkbox/checkbox.data.js`. Use `configuration: 'Single'` to show only the
+first option or `'Group'` to show the full list. A shared `label` renders as a
+legend; each option has its own `label` and submission `value`. Use a unique `id`
+for each instance. Same-name checkboxes submit multiple values; use
+`FormData.getAll(name)` to read them.
+
+Options support `checked`, `indeterminate`, `disabled`, and an optional
+`description`. Group-level `helpText`, `detailsLabel`/`detailsContent`, `error`,
+`required`, and `disabled` configure supporting content and behavior. Only
+`detailsContent` accepts trusted HTML. Other content is escaped as text.
+
+```js
+import '@massds/mds-components/checkbox.css';
+import { initCheckbox } from '@massds/mds-components/checkbox.js';
+
+const cleanup = initCheckbox(document);
+// Call cleanup() before removing the component.
+```
+
+Initialize after rendering to apply native indeterminate properties, parent-child
+synchronization, and at-least-one validation for required groups. Native inputs
+provide label activation, Tab navigation, Space activation, and state exposure to
+assistive technology. The compiled CSS includes Icon and Details toggle styles.
+
+Selected controls use a blue checkbox with a white checkmark. Indeterminate
+controls use a blue checkbox with a white minus. Rows and label colors remain
+unchanged, and disabled options retain their disabled treatment.
+
+Set `parentLabel` in Group mode to add a select-all parent. The parent represents
+its enabled children: none selected is unchecked, all selected is checked, and a
+partial selection is indeterminate. Activating an indeterminate parent selects
+all enabled children; disabled children remain unchanged. Parent controls do not
+submit a value. Required groups require at least one enabled, checked,
+non-indeterminate child; disabled choices do not satisfy the requirement. With no
+enabled choices, there is no editable control to validate. A required Single
+checkbox also uses native `required` validation.
+
+Selection changes, form reset, page restoration, and changes to disabled
+attributes synchronize the component. When changing `checked` or `indeterminate`
+programmatically, dispatch a bubbling `change` event. The initializer returns a
+cleanup function that removes listeners and group-owned validation.
+
+Labels wrap to fit the container without breakpoint-specific behavior. No
+character limits are enforced. Disabled children remain unchanged during parent
+activation, and an indeterminate parent selects all enabled children, as confirmed
+for this implementation.
