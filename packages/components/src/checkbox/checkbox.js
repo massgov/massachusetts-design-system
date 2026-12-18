@@ -43,10 +43,12 @@ export function initCheckbox(root = document) {
         parent.checked = children.length > 0 && selected === children.length;
         parent.indeterminate = children.some(option => option.indeterminate) || (selected > 0 && selected < children.length);
       }
-      if (validationInput) validationInput.setCustomValidity('');
-      validationInput = enabled[0];
-      if (required && validationInput && !enabled.some(option => option.checked && !option.indeterminate)) {
-        validationInput.setCustomValidity(message);
+      if (required) {
+        if (validationInput) validationInput.setCustomValidity('');
+        validationInput = enabled[0];
+        if (validationInput && !enabled.some(option => option.checked && !option.indeterminate)) {
+          validationInput.setCustomValidity(message);
+        }
       }
     }
 
