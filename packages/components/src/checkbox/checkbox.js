@@ -82,6 +82,11 @@ export function initCheckbox(root = document) {
     win.addEventListener('pageshow', sync, { signal });
     const observer = new win.MutationObserver(sync);
     observer.observe(group, { subtree: true, attributes: true, attributeFilter: ['disabled'] });
+    for (let ancestor = group.parentElement; ancestor; ancestor = ancestor.parentElement) {
+      if (ancestor.tagName === 'FIELDSET') {
+        observer.observe(ancestor, { attributes: true, attributeFilter: ['disabled'] });
+      }
+    }
     restoreMixedStates();
     sync();
     cleanups.push(() => {
