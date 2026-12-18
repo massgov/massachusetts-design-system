@@ -1,0 +1,46 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import '@massds/mds-components/content-divider.css';
+import { contentDividerDefaults } from '../../../../packages/components/src/content-divider/content-divider.data.js';
+import { renderContentDivider } from '../../utils/component-renderers.js';
+import * as ContentDividerStories from './content-divider.stories.js';
+
+export const ContentDividerExample = ({ length, ...args }) => (
+  <div
+    className="sb-unstyled"
+    dangerouslySetInnerHTML={{
+      __html: renderContentDivider({
+        ...contentDividerDefaults,
+        ...args,
+        htmlAttributes: length ? { style: `--mds-content-divider-length: ${length};` } : {}
+      })
+    }}
+  />
+);
+
+<Meta of={ContentDividerStories} />
+
+# Content divider overview
+
+Content dividers visually separate sections of content and controls. Grouping similar information or interface elements helps people tell them apart.
+
+---
+
+## Variants
+
+### Orientation
+
+#### Horizontal
+
+<div className="mds-padding-block-md">
+  <ContentDividerExample orientation="Horizontal" length="280px" />
+</div>
+
+The Horizontal orientation displays a line from left to right to separate elements arranged vertically.
+
+#### Vertical
+
+<div className="mds-padding-block-md">
+  <ContentDividerExample orientation="Vertical" length="60px" />
+</div>
+
+The Vertical orientation displays a line from top to bottom to separate elements arranged side by side.
