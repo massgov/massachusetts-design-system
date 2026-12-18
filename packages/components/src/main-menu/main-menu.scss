@@ -51,6 +51,7 @@
 
   background: var(--mds-base-inverse);
   color: var(--mds-content-brand-neutral-default);
+  box-sizing: border-box;
   width: 100%;
 
   &[hidden],
