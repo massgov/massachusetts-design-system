@@ -7,3 +7,4 @@
 ## Fixed
 
 - Fixed the Content Divider Code canvas and Playground layout so the horizontal divider has a visible parent width.
+- Matched disabled Switch label styling to Text Input and documented the disabled state in the Switch overview.
