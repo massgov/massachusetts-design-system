@@ -47,7 +47,7 @@ export const massdsManagerTheme = create({
   brandUrl: './',
   brandTarget: '_blank',
   base: 'dark',
-  appBg: '#0a2b48',
+  appBg: 'var(--mds-background-section-brand-primary-highest)',
   fontBase,
   fontCode
 });
