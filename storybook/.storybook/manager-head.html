@@ -10,6 +10,16 @@
     display: none !important;
   }
 
+  #storybook-explorer-menu .sidebar-item:is(:hover, :focus-within) {
+    --tree-node-background-hover: var(--mds-interactive-brand-primary-high);
+    background-color: var(--tree-node-background-hover);
+  }
+
+  #storybook-explorer-menu .sidebar-item:is([data-selected="true"], :active) {
+    --tree-node-background-hover: var(--mds-interactive-brand-primary-mid);
+    background-color: var(--tree-node-background-hover);
+  }
+
   /* Restore the gap lost when the icon next to the disclosure arrow is hidden. */
   #storybook-explorer-menu .sidebar-item > button[aria-expanded] > div:first-child {
     margin-inline-end: 6px;
