@@ -9,4 +9,9 @@
   #storybook-explorer-menu .sidebar-item svg {
     display: none !important;
   }
+
+  /* Restore the gap lost when the icon next to the disclosure arrow is hidden. */
+  #storybook-explorer-menu .sidebar-item > button[aria-expanded] > div:first-child {
+    margin-inline-end: 6px;
+  }
 </style>
