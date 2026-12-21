@@ -111,6 +111,52 @@ When adding a new component, keep its distributable files in `dist/<component>/`
 - `dist/<component>/<component>.html`
 - `dist/<component>/<component>.twig`
 
+## Component JavaScript
+
+Interactive components publish an ES module at
+`@massds/mds-components/<component>.js`. Include `<component>.js` in the
+component's `sourceFiles` in `build.js` so it ships with its Twig and HTML.
+
+- Export `init<Component>(root = document)` and leave startup to the caller.
+  The initializer matches the root itself and descendants using a
+  `data-mds-<component>` attribute on each instance.
+- Keep state and DOM queries scoped to each instance. Use data attributes for
+  behavior hooks and give IDs referenced by attributes such as `aria-controls`
+  unique values across the page. Attach event listeners to the instance root
+  where possible.
+- Track initialized elements so repeated calls skip mounted instances. Return a
+  cleanup function for the instances mounted by that call. Cleanup should be
+  safe to repeat and should release listeners, timers, observers, or animations
+  owned by those instances. Use an instance's `AbortController` to remove its
+  event listeners, including any listeners it registers on the document or window.
+- For a static page, call the initializers for the components the page uses from
+  one module entry point after the markup is available. For dynamic markup, call
+  the initializer after mounting, pass the element or containing region, and
+  call the returned cleanup when that region is removed or replaced.
+- For standalone Storybook code snippets, wrap the behavior and its initializer
+  call in an immediately invoked function. Include one copy per component type
+  and run it after the markup is available.
+
+## Main menu
+
+Render `main-menu.twig` using the defaults and options from
+`src/main-menu/main-menu.data.js`. The `Responsive` variant is
+horizontal above 768px and stacked at 768px and below. The `Stacked` variant is
+vertical at every width, with a maximum width of 480px.
+
+Items accept `text`, `href`, optional `children`, `current`, and `expanded`.
+Parents with children disclose links; items without children navigate directly.
+Use a unique `id` for each navigation instance. Initialize after inserting the
+rendered markup:
+
+```js
+import '@massds/mds-components/main-menu.css';
+import { initMainMenu } from '@massds/mds-components/main-menu.js';
+
+const cleanup = initMainMenu(document);
+// Call cleanup() before removing the navigation.
+```
+
 ## Shared Rendering
 
 Shared render helpers live in `src/shared/`. Use `createTwigRenderer()` when a
