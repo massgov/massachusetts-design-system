@@ -216,6 +216,8 @@ const preview = {
           ['Introduction', 'Getting Started', ['Overview', 'Using Tokens', 'Using Styles', 'Using Assets', 'Using Components']],
           'Foundations',
           ['Design Tokens', 'Color Tokens', 'Type Styles', 'Grid', 'Spacing', ['Overview', 'Guidance', 'Code', 'Playground']],
+          'Assets',
+          ['*', ['Overview', 'Guidance', 'Code', 'Playground']],
           'Components',
           ['*', ['Overview', 'Guidance', 'Code', 'Playground']],
           'Templates',
