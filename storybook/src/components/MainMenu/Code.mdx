@@ -1,0 +1,52 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import { mainMenuDefaults } from '../../../../packages/components/src/main-menu/main-menu.data.js';
+import mainMenuCss from '@massds/mds-components/main-menu.css?raw';
+import mainMenuJs from '../../../../packages/components/src/main-menu/main-menu.js?raw';
+import { renderMainMenu } from '../../utils/component-renderers.js';
+import { StoryCodeTabs } from '../../utils/CodeTabs/index.jsx';
+import * as MainMenuStories from './main-menu.stories.js';
+
+export const getMainMenuCodeTabs = (args) => [
+  { label: 'HTML', language: 'html', code: renderMainMenu({ ...mainMenuDefaults, ...args }) },
+  { label: 'CSS', language: 'css', code: mainMenuCss },
+  {
+    label: 'JavaScript',
+    language: 'javascript',
+    code: `;(() => {\n${mainMenuJs.trim().replace(/^export /m, '').replace(/^(.+)$/gm, '  $1')}\n\n  initMainMenu(document);\n})();`
+  }
+];
+
+<Meta of={MainMenuStories} />
+
+# Main menu
+
+<Canvas of={MainMenuStories.Playground} sourceState="none" />
+
+## API
+
+<Controls of={MainMenuStories.Playground} />
+
+Each item accepts `text`, `href`, `children`, `current`, and `expanded`. Parents with children expand their submenu rather than navigate. Use `current: true` on a destination to mark it with `aria-current="page"` and highlight its parent. `expanded: true` sets the initial open section; only one section opens at a time.
+
+The optional `stackedText` label is used in the vertical layout. Give each navigation instance a unique `id` and a descriptive `ariaLabel`.
+
+## Setup
+
+Copy the HTML, CSS, and JavaScript tabs into a page or CodePen. Run the JavaScript after the menu markup is available. Include the snippet once per page. It initializes every Main menu on that page and keeps its variables private.
+
+For projects using modules, import the styles and call the initializer after rendering the markup.
+
+```js
+import '@massds/mds-components/main-menu.css';
+import { initMainMenu } from '@massds/mds-components/main-menu.js';
+
+initMainMenu(document);
+```
+
+For navigation added after page load, pass the menu element or its container to `initMainMenu(root)` after inserting the markup. Call the returned cleanup when that part of the page is removed or replaced. Repeated calls reuse existing listeners and return a cleanup for every menu in the supplied root.
+
+The initializer supports parent buttons, one open section at a time, desktop hover, Arrow Down to open and focus the first child, and Escape to close and return focus to the parent. Tab follows the visible links and buttons in document order. The component requires JavaScript for these interactions.
+
+## Code
+
+<StoryCodeTabs of={MainMenuStories.Playground} getTabs={getMainMenuCodeTabs} />
