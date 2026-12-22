@@ -74,7 +74,7 @@ Style guidance:
 - Use bold icons at 24px and below
 - Use regular icons above 24px
 
-You can browse the icon set in [Storybook](https://designsystem.mass.gov/?path=/docs/foundations-icon--overview).
+You can browse the icon set in [Storybook](https://designsystem.mass.gov/?path=/docs/assets-icons--overview).
 
 ### State Seal
 

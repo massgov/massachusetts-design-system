@@ -185,7 +185,7 @@ const menuControls = {
 };
 
 const meta = {
-  title: 'Components/Menu',
+  title: 'Components/Dropdown Menu',
   render: renderMenuPreview,
   argTypes: menuControls,
   args: {
