@@ -79,6 +79,10 @@
       color: var(--mds-content-brand-neutral-default);
     }
 
+    :is(a, button:enabled):hover .mds-popup-menu__text {
+      text-decoration: underline;
+    }
+
     button:disabled:hover {
       background: transparent;
       color: var(--mds-content-brand-neutral-disabled);
