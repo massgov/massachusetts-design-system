@@ -3,18 +3,15 @@ import {
   contentDividerDefaults,
   contentDividerOptions
 } from '../../../../packages/components/src/content-divider/content-divider.data.js';
-import { renderContentDivider } from '../../utils/component-renderers.js';
 import { controlCategories } from '../../utils/controlCategories.js';
+import { renderContentDividerExample } from './content-divider.examples.js';
 
 export default {
   title: 'Components/Content Divider',
   render: (args) => {
     const preview = document.createElement('div');
     preview.className = 'sb-unstyled';
-    if (args.orientation === 'Vertical') {
-      preview.style.blockSize = '60px';
-    }
-    preview.innerHTML = renderContentDivider(args);
+    preview.innerHTML = renderContentDividerExample(args);
     return preview;
   },
   args: contentDividerDefaults,

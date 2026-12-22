@@ -2,6 +2,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 import '@massds/mds-components/content-divider.css';
 import { contentDividerDefaults } from '../../../../packages/components/src/content-divider/content-divider.data.js';
 import { renderContentDivider } from '../../utils/component-renderers.js';
+import { renderContentDividerExample } from './content-divider.examples.js';
 import * as ContentDividerStories from './content-divider.stories.js';
 
 export const ContentDividerExample = ({ style, ...args }) => (
@@ -14,6 +15,13 @@ export const ContentDividerExample = ({ style, ...args }) => (
         ...args
       })
     }}
+  />
+);
+
+export const ContentDividerWithContentExample = (args) => (
+  <div
+    className="sb-unstyled"
+    dangerouslySetInnerHTML={{ __html: renderContentDividerExample({ ...contentDividerDefaults, ...args }) }}
   />
 );
 
@@ -44,3 +52,15 @@ The Horizontal orientation displays a line from left to right to separate elemen
 </div>
 
 The Vertical orientation displays a line from top to bottom to separate elements arranged side by side. It fills its parent container's available content height.
+
+
+
+## Examples
+
+### Between content groups
+
+Arrange the content groups and vertical divider in a shared row. The divider stretches to match the row's content height.
+
+<div className="mds-padding-block-md">
+  <ContentDividerWithContentExample orientation="Vertical" />
+</div>
