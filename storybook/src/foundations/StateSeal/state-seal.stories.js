@@ -82,7 +82,7 @@ const defaultPlaygroundArgs = {
 };
 
 const meta = {
-  title: 'Foundations/State Seal',
+  title: 'Assets/State Seal',
   render: renderPlayground,
   argTypes: stateSealControls,
   args: defaultPlaygroundArgs

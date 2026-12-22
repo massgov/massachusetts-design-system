@@ -97,7 +97,7 @@ const defaultPlaygroundArgs = {
 };
 
 const meta = {
-  title: 'Foundations/Icon',
+  title: 'Assets/Icons',
   render: renderPlayground,
   argTypes: iconControls,
   args: defaultPlaygroundArgs
