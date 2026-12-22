@@ -9,8 +9,8 @@ export function renderContentDividerExample(args = {}) {
   const contentStyle = vertical ? ' style="flex: 1; min-width: 0; overflow-wrap: anywhere;"' : '';
 
   return `<div style="${layout}">
-  <div${contentStyle}>Content before the divider</div>
+  <div class="mds-text-body"${contentStyle}>Content before the divider</div>
   ${renderContentDivider(args)}
-  <div${contentStyle}>Content after the divider
+  <div class="mds-text-body"${contentStyle}>Content after the divider</div>
 </div>`;
 }
