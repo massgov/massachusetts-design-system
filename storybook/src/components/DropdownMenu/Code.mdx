@@ -1,0 +1,39 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import { dropdownMenuDefaults } from '../../../../packages/components/src/dropdown-menu/dropdown-menu.data.js';
+import dropdownMenuCss from '@massds/mds-components/dropdown-menu.css?raw';
+import { renderDropdownMenu } from '../../utils/component-renderers.js';
+import { StoryCodeTabs } from '../../utils/CodeTabs/index.jsx';
+import * as DropdownMenuStories from './dropdown-menu.stories.js';
+
+export const getDropdownMenuCodeTabs = (args) => [
+  {
+    label: 'HTML',
+    language: 'html',
+    code: renderDropdownMenu({
+      ...dropdownMenuDefaults,
+      ...args
+    })
+  },
+  {
+    label: 'CSS',
+    language: 'css',
+    code: dropdownMenuCss
+  }
+];
+
+<Meta of={DropdownMenuStories} />
+
+# Dropdown Menu
+
+<Canvas
+  of={DropdownMenuStories.DocsPreview}
+  sourceState="none"
+/>
+
+## API
+
+<Controls of={DropdownMenuStories.DocsPreview} />
+
+## Code
+
+<StoryCodeTabs of={DropdownMenuStories.DocsPreview} getTabs={getDropdownMenuCodeTabs} />
