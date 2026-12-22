@@ -1,23 +1,23 @@
 @use "pkg:@massds/mds-styles/scss" as mixins;
 
-.mds-popup-menu {
+.mds-dropdown-menu {
   @include mixins.unordered-list-reset;
   @include mixins.text("caption-lg");
 
-  --mds-popup-menu-offset: var(--mds-space-2xs);
-  --mds-popup-menu-viewport-padding: var(--mds-space-md);
-  --mds-popup-menu-min-width: 288px;
-  --mds-popup-menu-max-width: 480px;
-  --mds-popup-menu-z-index: 1000;
+  --mds-dropdown-menu-offset: var(--mds-space-2xs);
+  --mds-dropdown-menu-viewport-padding: var(--mds-space-md);
+  --mds-dropdown-menu-min-width: 288px;
+  --mds-dropdown-menu-max-width: 480px;
+  --mds-dropdown-menu-z-index: 1000;
 
   display: none;
   min-width: min(
-    var(--mds-popup-menu-min-width),
-    calc(100vw - (var(--mds-popup-menu-viewport-padding) * 2))
+    var(--mds-dropdown-menu-min-width),
+    calc(100vw - (var(--mds-dropdown-menu-viewport-padding) * 2))
   );
   max-width: min(
-    var(--mds-popup-menu-max-width),
-    calc(100vw - (var(--mds-popup-menu-viewport-padding) * 2))
+    var(--mds-dropdown-menu-max-width),
+    calc(100vw - (var(--mds-dropdown-menu-viewport-padding) * 2))
   );
   box-sizing: border-box;
   padding: var(--mds-space-2xs);
@@ -25,13 +25,13 @@
   align-items: flex-start;
   gap: var(--mds-space-3xs);
   position: absolute;
-  z-index: var(--mds-popup-menu-z-index);
+  z-index: var(--mds-dropdown-menu-z-index);
   border-radius: var(--mds-radius-md);
   border: 1px solid var(--mds-border-brand-neutral-low);
   background: var(--mds-base-inverse);
   box-shadow: var(--mds-shadow-modal);
   overflow: auto;
-  max-block-size: calc(100vh - (var(--mds-popup-menu-viewport-padding) * 2));
+  max-block-size: calc(100vh - (var(--mds-dropdown-menu-viewport-padding) * 2));
   inset: auto;
 
   &__list {
@@ -79,7 +79,7 @@
       color: var(--mds-content-brand-neutral-default);
     }
 
-    :is(a, button:enabled):hover .mds-popup-menu__text {
+    :is(a, button:enabled):hover .mds-dropdown-menu__text {
       text-decoration: underline;
     }
 
@@ -139,7 +139,7 @@
 
 // Print styles
 @media print {
-  .mds-popup-menu {
+  .mds-dropdown-menu {
     display: none;
   }
 }
