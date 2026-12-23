@@ -1,0 +1,40 @@
+{% set searchId = id|default('mds-search-input-' ~ random(2147483647) ~ '-' ~ random(2147483647)) %}
+{% set searchLabel = label|default(searchInputDefaults.label) %}
+{% set searchName = name|default(searchInputDefaults.name) %}
+{% set searchAction = action|default(searchInputDefaults.action) %}
+{% set searchPlaceholder = placeholder|default(searchInputDefaults.placeholder) %}
+{% set searchValue = value is defined ? value : searchInputDefaults.value %}
+{% set searchColor = color in searchInputOptions.color ? color : searchInputDefaults.color %}
+{% set searchIconOnly = iconOnly is same as(true) %}
+
+<form
+  class="mds-search-input mds-search-input--{{ searchColor|lower }}"
+  role="search"
+  aria-label="{{ searchLabel|e }}"
+  method="get"
+  {% if searchAction %}
+    action="{{ searchAction|e }}"
+  {% endif %}
+>
+  <label class="mds-search-input__visually-hidden" for="{{ searchId|e }}">
+    {{- searchLabel | e -}}
+  </label>
+  <input
+    class="mds-search-input__field"
+    id="{{ searchId|e }}"
+    name="{{ searchName|e }}"
+    type="search"
+    {% if searchPlaceholder %}
+      placeholder="{{ searchPlaceholder|e }}"
+    {% endif %}
+    value="{{ searchValue|e }}"
+  >
+  <button class="mds-search-input__submit" type="submit">
+    {% if searchIconOnly %}
+      <span class="mds-search-input__visually-hidden">Search</span>
+    {% else %}
+      Search
+    {% endif %}
+    {% include 'icon.twig' with { name: 'magnifying-glass', size: 'MD', weight: 'Regular' } %}
+  </button>
+</form>

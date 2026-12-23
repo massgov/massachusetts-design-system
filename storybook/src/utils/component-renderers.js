@@ -195,6 +195,7 @@ export const renderInlineMessage = createComponentRenderer('inline-message', { i
 export const renderTextInput = createComponentRenderer('text-input', { iconSvgMap });
 export const renderDropdownMenu = createComponentRenderer('dropdown-menu', { iconSvgMap });
 export const renderMainMenu = createComponentRenderer('main-menu', { iconSvgMap });
+export const renderSearchInput = createComponentRenderer('search-input', { iconSvgMap });
 export const renderSemanticHeading = createComponentRenderer('semantic-heading');
 export const renderFooter = createComponentRenderer('footer', { iconSvgMap });
 export const renderSiteHeader = createComponentRenderer('site-header');
