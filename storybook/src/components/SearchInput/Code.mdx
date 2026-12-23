@@ -1,0 +1,28 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import searchInputCss from '@massds/mds-components/search-input.css?raw';
+import { renderSearchInput } from '../../utils/component-renderers.js';
+import { StoryCodeTabs } from '../../utils/CodeTabs/index.jsx';
+import * as SearchInputStories from './search-input.stories.js';
+
+export const getSearchInputCodeTabs = (args) => [
+  { label: 'HTML', language: 'html', code: renderSearchInput(args) },
+  { label: 'CSS', language: 'css', code: searchInputCss }
+];
+
+<Meta of={SearchInputStories} />
+
+# Search input
+
+<Canvas of={SearchInputStories.Playground} sourceState="none" />
+
+## API
+
+<Controls of={SearchInputStories.Playground} />
+
+## Code
+
+Set `action` to your search results URL and `name` to the query parameter that endpoint expects. Pressing Enter in the field or activating the Search button submits the form using GET.
+
+Light and dark styling follows the browser’s color scheme preference. Load the [design tokens stylesheet](?path=/docs/overview-getting-started-using-tokens--docs) alongside the component stylesheet.
+
+<StoryCodeTabs of={SearchInputStories.Playground} getTabs={getSearchInputCodeTabs} />

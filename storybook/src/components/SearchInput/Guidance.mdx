@@ -1,0 +1,59 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as SearchInputStories from './search-input.stories.js';
+
+<Meta of={SearchInputStories} />
+
+# Search input guidance
+
+---
+
+## Design
+
+### Usage
+
+Use Search input when people need to find information by entering and submitting a search term.
+
+### When to use
+
+- To search a website or a collection of information, resources, or services.
+
+Choose Neutral or Primary based on how prominent search should be on the page.
+
+### When not to use
+
+- When people need to filter results using predefined options.
+- When people need to enter information for a purpose other than search.
+
+### Responsive behavior
+
+- Use the icon-only button when space is limited. The button keeps its accessible name.
+
+---
+
+## Accessibility
+
+### Mouse control
+
+- People can click inside the input to position the text cursor and click the Search button to submit.
+
+### Touch control
+
+- People can tap the input or the Search button independently.
+- Provide a tap target of at least 44 × 44 pixels for each control.
+
+### Keyboard control
+
+- People can use <kbd>Tab</kbd> and <kbd>Shift</kbd> + <kbd>Tab</kbd> to move between the input and the Search button.
+- Pressing <kbd>Enter</kbd> in the input submits the search. Pressing <kbd>Enter</kbd> or <kbd>Space</kbd> on the button also submits it.
+- Keep a visible focus indicator around the control that has focus.
+
+### Assistive technology
+
+- Give both the input and the Search button accessible names, including when their labels are visually hidden.
+- Use an input label that describes what people can search for, such as “Search Mass.gov.”
+
+---
+
+## Related components
+
+Use [Text input](?path=/docs/components-text-input--overview) when people need to enter or edit a single line of text.
