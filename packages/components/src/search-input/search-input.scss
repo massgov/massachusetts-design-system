@@ -34,31 +34,26 @@
     --mds-search-input-button-icon-hover: var(--mds-search-input-button-color);
   }
 
-  @media (prefers-color-scheme: dark) {
-    color-scheme: dark;
-
-    --mds-search-input-background: var(--mds-color-brand-gray-1250);
-    --mds-search-input-border: #c4c4c4;
-    --mds-search-input-text: var(--mds-color-brand-gray-300);
-    --mds-search-input-placeholder: #d4d4d4;
-    --mds-search-input-focus: #6ea7db;
-    --mds-search-input-field-focus-border: #5fadf2;
-    --mds-search-input-button-background: var(--mds-base-black);
-    --mds-search-input-button-hover: var(--mds-color-brand-bay-blue-1200);
-    --mds-search-input-button-active: var(--mds-color-brand-bay-blue-1000);
-    --mds-search-input-button-color: var(--mds-color-brand-bay-blue-600);
-    --mds-search-input-button-color-hover: var(--mds-color-brand-bay-blue-300);
-    --mds-search-input-button-color-active: var(--mds-color-brand-bay-blue-100);
-    --mds-search-input-button-icon-hover: #83b4e0;
+  @supports (color: light-dark(white, black)) {
+    --mds-search-input-background: light-dark(var(--mds-base-inverse), var(--mds-color-brand-gray-1250));
+    --mds-search-input-border: light-dark(var(--mds-border-brand-neutral-high), #c4c4c4);
+    --mds-search-input-text: light-dark(var(--mds-content-brand-neutral-default), var(--mds-color-brand-gray-300));
+    --mds-search-input-placeholder: light-dark(var(--mds-content-brand-neutral-muted), #d4d4d4);
+    --mds-search-input-focus: light-dark(var(--mds-focus-on-light), #6ea7db);
+    --mds-search-input-field-focus-border: light-dark(var(--mds-border-brand-primary-mid), #5fadf2);
+    --mds-search-input-button-background: light-dark(var(--mds-interactive-brand-neutral-lowest), var(--mds-base-black));
+    --mds-search-input-button-hover: light-dark(var(--mds-interactive-brand-primary-lowest), var(--mds-color-brand-bay-blue-1200));
+    --mds-search-input-button-active: light-dark(var(--mds-interactive-brand-primary-low), var(--mds-color-brand-bay-blue-1000));
+    --mds-search-input-button-color: light-dark(var(--mds-interactive-brand-primary-mid), var(--mds-color-brand-bay-blue-600));
+    --mds-search-input-button-color-hover: light-dark(var(--mds-interactive-brand-primary-high), var(--mds-color-brand-bay-blue-300));
+    --mds-search-input-button-color-active: light-dark(var(--mds-interactive-brand-primary-highest), var(--mds-color-brand-bay-blue-100));
+    --mds-search-input-button-icon-hover: light-dark(var(--mds-content-brand-primary-mid), #83b4e0);
 
     &--primary {
-      --mds-search-input-button-background: var(--mds-color-brand-bay-blue-600);
-      --mds-search-input-button-hover: var(--mds-color-brand-bay-blue-300);
-      --mds-search-input-button-active: var(--mds-color-brand-bay-blue-100);
-      --mds-search-input-button-color: var(--mds-base-black);
-      --mds-search-input-button-color-hover: var(--mds-search-input-button-color);
-      --mds-search-input-button-color-active: var(--mds-search-input-button-color);
-      --mds-search-input-button-icon-hover: var(--mds-search-input-button-color);
+      --mds-search-input-button-background: light-dark(var(--mds-interactive-brand-primary-mid), var(--mds-color-brand-bay-blue-600));
+      --mds-search-input-button-hover: light-dark(var(--mds-interactive-brand-primary-high), var(--mds-color-brand-bay-blue-300));
+      --mds-search-input-button-active: light-dark(var(--mds-interactive-brand-primary-highest), var(--mds-color-brand-bay-blue-100));
+      --mds-search-input-button-color: light-dark(var(--mds-base-white), var(--mds-base-black));
     }
   }
 
