@@ -32,7 +32,7 @@ const semanticHeadingControls = {
 };
 
 const meta = {
-  title: 'Components/Semantic Heading',
+  title: 'Components/Semantic Headings',
   render: renderPlayground,
   argTypes: semanticHeadingControls,
   args: semanticHeadingDefaults,

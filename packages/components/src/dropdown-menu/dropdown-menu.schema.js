@@ -1,15 +1,15 @@
-export const menuSchema = {
+export const dropdownMenuSchema = {
   id: {
     type: 'string',
-    default: 'mds-menu'
+    default: 'mds-dropdown-menu'
   },
   className: {
     type: 'string',
-    default: 'mds-popup-menu'
+    default: ''
   },
   ariaLabel: {
     type: 'string',
-    default: 'Menu'
+    default: 'Dropdown Menu'
   },
   ariaLabelledby: {
     type: 'string',
