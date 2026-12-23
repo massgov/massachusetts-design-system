@@ -1,0 +1,54 @@
+import { Meta, Story } from '@storybook/addon-docs/blocks';
+import * as NavigationLayouts from './navigation-layouts.stories.js';
+
+<Meta of={NavigationLayouts} />
+
+# Navigation layouts
+
+Navigation layouts show how Site header, Utility navigation, and Main menu work together to identify a site and help people find pages and common actions.
+
+---
+
+## Examples
+
+### Site header with main menu
+
+Place a main menu below the site header when people need to navigate between the main sections of a website.
+
+<Story of={NavigationLayouts.SiteHeaderWithMainMenu} />
+
+### Utility navigation with site header and main menu
+
+Place utility navigation above the site header and the main menu below it. This gives common actions, such as choosing a language or logging in, a separate location from links to the site's main sections.
+
+<Story of={NavigationLayouts.UtilityNavigationWithSiteHeaderAndMainMenu} />
+
+### Utility navigation with site header
+
+Use this layout when people need common actions but the site or service can do without a main menu.
+
+<Story of={NavigationLayouts.UtilityNavigationWithSiteHeader} />
+
+### Utility navigation with stacked main menu and site header
+
+Select Menu in the utility navigation to open the stacked menu over the site header. Select Close to dismiss it.
+
+<Story of={NavigationLayouts.UtilityNavigationWithStackedMainMenuAndSiteHeader} />
+
+### Utility navigation with a link to Mass.gov, site header, and main menu
+
+Use this layout for a Mass.gov subdomain that needs its own main menu and a link to supporting information on Mass.gov.
+
+#### When linking to Mass.gov
+
+Use **Mass.gov** as the link label and point it to the most relevant supporting content for your agency or organization.
+
+<Story of={NavigationLayouts.UtilityNavigationWithMassGovLink} />
+
+---
+
+## Related components
+
+- [Utility navigation](?path=/docs/components-utility-navigation--overview)
+- [Site header](?path=/docs/components-site-header--overview)
+- [Main menu](?path=/docs/components-main-menu--overview)

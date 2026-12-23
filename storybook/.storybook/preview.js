@@ -219,6 +219,7 @@ const preview = {
           'Components',
           ['*', ['Overview', 'Guidance', 'Code', 'Playground']],
           'Templates',
+          ['*', ['Overview', 'Code', 'Playground']],
         ],
         includeNames: true
       }

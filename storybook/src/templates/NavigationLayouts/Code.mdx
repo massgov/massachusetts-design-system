@@ -1,0 +1,41 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import buttonCss from '@massds/mds-components/button.css?raw';
+import mainMenuCss from '@massds/mds-components/main-menu.css?raw';
+import mainMenuJs from '@massds/mds-components/main-menu.js?raw';
+import siteHeaderCss from '@massds/mds-components/site-header.css?raw';
+import utilityNavCss from '@massds/mds-components/utility-nav.css?raw';
+import { StoryCodeTabs } from '../../utils/CodeTabs/index.jsx';
+import layoutCss from './navigation-layouts.css?raw';
+import layoutJs from './navigation-layouts.js?raw';
+import { renderNavigationLayout } from './navigation-layouts-renderer.js';
+import * as NavigationLayouts from './navigation-layouts.stories.js';
+
+export const getNavigationLayoutCodeTabs = (args) => {
+  const mainMenu = mainMenuJs.trim().replace(/^export /m, '');
+  const layout = layoutJs.trim().replace(/^import [^\n]+\n\n/, '').replace(/^export /m, '');
+  return [
+    { label: 'HTML', language: 'html', code: renderNavigationLayout(args).outerHTML },
+    { label: 'CSS', language: 'css', code: [buttonCss, siteHeaderCss, utilityNavCss, mainMenuCss, layoutCss].join('\n\n') },
+    {
+      label: 'JavaScript',
+      language: 'javascript',
+      code: `;(() => {\n${mainMenu}\n\n${layout}\n\ndocument.querySelectorAll('.mds-navigation-layout').forEach(initNavigationLayout);\n})();`
+    }
+  ];
+};
+
+<Meta of={NavigationLayouts} />
+
+# Navigation layouts
+
+<Canvas of={NavigationLayouts.Playground} sourceState="none" />
+
+## API
+
+<Controls of={NavigationLayouts.Playground} />
+
+## Code
+
+Load the [design tokens stylesheet](?path=/docs/overview-getting-started-using-tokens--docs) alongside the CSS below. Run the JavaScript after inserting the HTML. Give each main menu a unique ID and use the same ID in the Menu button's `aria-controls` when the layout includes that button.
+
+<StoryCodeTabs of={NavigationLayouts.Playground} getTabs={getNavigationLayoutCodeTabs} />
