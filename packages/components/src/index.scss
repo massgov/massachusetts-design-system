@@ -1,6 +1,7 @@
 // Compile all component styles together so Sass includes shared modules once.
 @use "action-link/action-link";
 @use "button/button";
+@use "checkbox/checkbox";
 @use "details-toggle/details-toggle";
 @use "footer/footer";
 @use "icon/icon";
