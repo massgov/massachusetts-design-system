@@ -1,0 +1,77 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as BadgeStories from './badge.stories.js';
+
+<Meta of={BadgeStories} />
+
+# Badge guidance
+
+---
+
+## Content
+
+### Best practices
+
+#### Do
+
+- Use short, descriptive labels that identify a status, count, or category
+- Keep labels to 20 characters or fewer so they fit on one line
+- Use text that communicates the meaning of the badge without relying on color alone
+- Write labels in sentence case; the component displays them in uppercase
+
+#### Don't
+
+- Use vague labels that require people to look elsewhere to understand their meaning
+- Use badges for instructions or lengthy explanations
+- Use labels that suggest a different status than the selected variant
+
+---
+
+## Design
+
+### Usage
+
+#### When to use
+
+**Use badges to:**
+
+- Identify the status of an application, project, event, or other item
+- Display counts, such as messages or pending tasks
+- Identify content categories, such as news or article topics
+- Draw attention to information that people need to notice without taking an immediate action
+
+#### When not to use
+
+**Don't use badges to:**
+
+- Trigger an action or navigate to another page. Use a [Button](?path=/docs/components-button--guidance) or [Link](?path=/docs/components-inline-link--guidance) instead.
+- Display active filters that people can remove or change. Use a Chip instead.
+- Let people select an option or change a status. Badges display information and are not interactive.
+
+---
+
+## Accessibility
+
+### Mouse control
+
+Badges are non-interactive and do not require mouse interaction.
+
+### Touch control
+
+Badges are non-interactive and do not require touch interaction.
+
+### Keyboard control
+
+Badges do not require keyboard interaction.
+
+### Assistive technology
+
+- Communicate the meaning of the badge through text rather than color alone
+- Be sure that any iconography that conveys meaning in a badge has an appropriate text alternative
+
+---
+
+## Related components
+
+[Link](?path=/docs/components-inline-link--guidance) — use when people need to navigate to another page or resource.
+
+[Button](?path=/docs/components-button--guidance) — use when people need to perform an action.
