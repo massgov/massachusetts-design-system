@@ -1,5 +1,5 @@
 import '@massds/mds-components/switch.css';
-import { useArgs } from 'storybook/preview-api';
+import { useArgs, useEffect, useMemo } from 'storybook/preview-api';
 import { switchDefaults } from '../../../../packages/components/src/switch/switch.data.js';
 import { initSwitches } from '../../../../packages/components/src/switch/switch.js';
 import { renderSwitch } from '../../utils/component-renderers.js';
@@ -9,12 +9,24 @@ export default {
   title: 'Components/Switch',
   render: (args) => {
     const [, updateArgs] = useArgs();
-    const preview = document.createElement('div');
-    preview.innerHTML = renderSwitch(args);
-    initSwitches(preview);
-    preview.addEventListener('change', (event) => {
-      updateArgs({ checked: event.target.getAttribute('aria-checked') === 'true' });
-    });
+    const markup = renderSwitch({ ...args, checked: false });
+    const preview = useMemo(() => {
+      const element = document.createElement('div');
+      element.innerHTML = markup;
+      return element;
+    }, [markup]);
+    preview.querySelector('[data-mds-switch]').setAttribute('aria-checked', String(!!args.checked));
+    useEffect(() => {
+      const destroy = initSwitches(preview);
+      const handleChange = (event) => {
+        updateArgs({ checked: event.target.getAttribute('aria-checked') === 'true' });
+      };
+      preview.addEventListener('change', handleChange);
+      return () => {
+        preview.removeEventListener('change', handleChange);
+        destroy();
+      };
+    }, [preview, updateArgs]);
     return preview;
   },
   args: switchDefaults,
