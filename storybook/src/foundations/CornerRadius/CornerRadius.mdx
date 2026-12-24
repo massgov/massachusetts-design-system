@@ -1,0 +1,59 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { radiusScale } from './radius-examples.js';
+import './radius.examples.css';
+
+<Meta title="Foundations/Corner Radius" />
+
+# Corner radius
+
+Corner radius determines how rounded an element's corners appear. Use the predefined radius utility classes to maintain consistent corner treatments across components and layouts.
+
+
+- Choose a radius that matches the intended shape and visual treatment of the element.
+- Use the same radius class for elements that share a visual treatment.
+- Use the provided utility classes or semantic tokens to keep corner radii consistent.
+
+>- Corner radius tokens require `@massds/mds-tokens`. For setup, see [Using Tokens](?path=/docs/overview-getting-started-using-tokens--docs).
+>- Corner radius utility classes come from `@massds/mds-styles` and use the radius tokens. For setup, see [Using Styles](?path=/docs/overview-getting-started-using-styles--docs).
+
+---
+
+## Available classes
+
+<div className="sb-unstyled mds-docs-radius-scale mds-gap-md mds-margin-block-md">
+  {radiusScale.map(({ size }) => (
+    <figure className="mds-docs-radius-example mds-gap-xs" key={size}>
+      <div
+        aria-hidden="true"
+        className={`mds-docs-radius-swatch mds-radius-${size} mds-border-brand-primary-mid mds-background-section-brand-primary-lowest`}
+      />
+      <figcaption><code>{`.mds-radius-${size}`}</code></figcaption>
+    </figure>
+  ))}
+</div>
+
+The pixel equivalents for `rem` values assume a 16px root font size. The maximum radius gives typical controls a circular or pill-shaped appearance, depending on their dimensions.
+
+<div className="mds-docs-reference-table-scroll" role="region" aria-label="Corner radius tokens and classes" tabIndex={0}>
+  <table className="mds-docs-reference-table">
+    <thead>
+      <tr>
+        <th scope="col">Token name</th>
+        <th scope="col">Utility class</th>
+        <th scope="col">Size</th>
+        <th scope="col">Common uses</th>
+      </tr>
+    </thead>
+    <tbody>
+      {radiusScale.map(({ size, value, uses }) => (
+        <tr key={size}>
+          <td><code>{`--mds-radius-${size}`}</code></td>
+          <td><code>{`.mds-radius-${size}`}</code></td>
+          <td>{value}</td>
+          <td>{uses}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+

@@ -1,25 +1,25 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import '@massds/mds-components/menu.css';
-import { menuDefaults } from '../../../../packages/components/src/menu/menu.data.js';
-import { renderMenu } from '../../utils/component-renderers.js';
-import * as MenuStories from './menu.stories.js';
-import './menu.examples.css';
+import '@massds/mds-components/dropdown-menu.css';
+import { dropdownMenuDefaults } from '../../../../packages/components/src/dropdown-menu/dropdown-menu.data.js';
+import { renderDropdownMenu } from '../../utils/component-renderers.js';
+import * as DropdownMenuStories from './dropdown-menu.stories.js';
+import './dropdown-menu.examples.css';
 
-export const MenuExample = (args) => (
+export const DropdownMenuExample = (args) => (
   <div
-    className="sb-unstyled mds-menu-story-static-example"
+    className="sb-unstyled mds-dropdown-menu-story-static-example"
     dangerouslySetInnerHTML={{
-      __html: renderMenu({
-        ...menuDefaults,
+      __html: renderDropdownMenu({
+        ...dropdownMenuDefaults,
         ...args
       })
     }}
   />
 );
 
-<Meta of={MenuStories} />
+<Meta of={DropdownMenuStories} />
 
-# Menu overview
+# Dropdown Menu overview
 
 A temporary menu that appears when a user selects a button, icon, or other element. It shows actions or options related to what the user selected. The menu disappears when the user chooses an option or interacts elsewhere on the screen.
 
@@ -27,11 +27,11 @@ A temporary menu that appears when a user selects a button, icon, or other eleme
 
 ## Variants
 
-### Menu
+### Dropdown Menu
 
 Menu items adapt dynamically based on user interaction. Ensure high contrast and visible focus indicators across all modes.
 
-<MenuExample
+<DropdownMenuExample
   noIcons={true}
   items={[
     { type: 'button', buttonType: 'button', label: 'View profile' },
@@ -41,11 +41,11 @@ Menu items adapt dynamically based on user interaction. Ensure high contrast and
   ]}
 />
 
-### Menu with icons
+### Dropdown Menu with icons
 
 Use icons only when they add helpful context or make an action easier to recognize.
 
-<MenuExample
+<DropdownMenuExample
   items={[
     {
       type: 'button',

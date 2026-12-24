@@ -1,13 +1,13 @@
-import '@massds/mds-components/menu.css';
-import '../../../../packages/components/src/menu/menu.js';
+import '@massds/mds-components/dropdown-menu.css';
+import '../../../../packages/components/src/dropdown-menu/dropdown-menu.js';
 import {
-  menuDefaults
-} from '../../../../packages/components/src/menu/menu.data.js';
-import { renderMenu } from '../../utils/component-renderers.js';
+  dropdownMenuDefaults
+} from '../../../../packages/components/src/dropdown-menu/dropdown-menu.data.js';
+import { renderDropdownMenu } from '../../utils/component-renderers.js';
 import { controlCategories } from '../../utils/controlCategories.js';
-import './menu.examples.css';
+import './dropdown-menu.examples.css';
 
-let menuStoryInstanceCount = 0;
+let dropdownMenuStoryInstanceCount = 0;
 
 // Storybook render functions return an HTML element.
 function createPreview(html, className = '') {
@@ -22,72 +22,72 @@ function createPreview(html, className = '') {
   return preview;
 }
 
-function createUniqueMenuArgs(args) {
-  menuStoryInstanceCount += 1;
+function createUniqueDropdownMenuArgs(args) {
+  dropdownMenuStoryInstanceCount += 1;
 
   return {
     ...args,
-    id: `${args.id || 'mds-menu'}-story-${menuStoryInstanceCount}`
+    id: `${args.id || 'mds-dropdown-menu'}-story-${dropdownMenuStoryInstanceCount}`
   };
 }
 
-function createInteractiveMenuMarkup(args) {
+function createInteractiveDropdownMenuMarkup(args) {
   return `
     <button
       type="button"
-      class="mds-popup-menu-trigger"
+      class="mds-dropdown-menu-trigger"
       aria-haspopup="true"
       aria-controls="${args.id}"
     >
       Open Menu
     </button>
-    ${renderMenu(args)}
+    ${renderDropdownMenu(args)}
   `;
 }
 
-function renderMenuPreview(args) {
-  const renderedArgs = createUniqueMenuArgs(args);
+function renderDropdownMenuPreview(args) {
+  const renderedArgs = createUniqueDropdownMenuArgs(args);
   const preview = createPreview(
-    createInteractiveMenuMarkup(renderedArgs),
-    'mds-menu-story-playground'
+    createInteractiveDropdownMenuMarkup(renderedArgs),
+    'mds-dropdown-menu-story-playground'
   );
 
   queueMicrotask(() => {
-    if (!window.popupMenu) {
+    if (!window.dropdownMenu) {
       return;
     }
 
-    window.popupMenu.init(preview);
+    window.dropdownMenu.init(preview);
   });
 
   return preview;
 }
 
-function renderDocsMenuPreview(args) {
-  const renderedArgs = createUniqueMenuArgs(args);
+function renderDocsDropdownMenuPreview(args) {
+  const renderedArgs = createUniqueDropdownMenuArgs(args);
 
   return createPreview(
-    renderMenu(renderedArgs),
-    'mds-menu-story-preview'
+    renderDropdownMenu(renderedArgs),
+    'mds-dropdown-menu-story-preview'
   );
 }
 
-const menuExamples = [
+const dropdownMenuExamples = [
   {
     label: 'Default menu example',
     args: {
-      ...menuDefaults,
+      ...dropdownMenuDefaults,
       noIcons: true
     }
   },
   {
     label: 'Menu items with icons',
-    args: menuDefaults
+    args: dropdownMenuDefaults
   },
   {
     label: 'Menu with disabled items',
     args: {
-      ...menuDefaults,
+      ...dropdownMenuDefaults,
       items: [
         {
           type: 'button',
@@ -120,14 +120,14 @@ const menuExamples = [
   }
 ];
 
-function renderMenuExample(example) {
-  const renderedArgs = createUniqueMenuArgs(example.args);
+function renderDropdownMenuExample(example) {
+  const renderedArgs = createUniqueDropdownMenuArgs(example.args);
 
   return `
-    <section class="mds-menu-story-examples__item" aria-label="${example.label}">
-      <h3 class="mds-menu-story-examples__heading">${example.label}</h3>
-      <div class="mds-menu-story-preview">
-        ${renderMenu(renderedArgs)}
+    <section class="mds-dropdown-menu-story-examples__item" aria-label="${example.label}">
+      <h3 class="mds-dropdown-menu-story-examples__heading">${example.label}</h3>
+      <div class="mds-dropdown-menu-story-preview">
+        ${renderDropdownMenu(renderedArgs)}
       </div>
     </section>
   `;
@@ -136,14 +136,14 @@ function renderMenuExample(example) {
 function renderAllExamples() {
   let examplesHtml = '';
 
-  for (const example of menuExamples) {
-    examplesHtml += renderMenuExample(example);
+  for (const example of dropdownMenuExamples) {
+    examplesHtml += renderDropdownMenuExample(example);
   }
 
-  return createPreview(examplesHtml, 'mds-menu-story-examples');
+  return createPreview(examplesHtml, 'mds-dropdown-menu-story-examples');
 }
 
-const menuControls = {
+const dropdownMenuControls = {
   id: {
     control: 'text',
     table: {
@@ -185,11 +185,11 @@ const menuControls = {
 };
 
 const meta = {
-  title: 'Components/Menu',
-  render: renderMenuPreview,
-  argTypes: menuControls,
+  title: 'Components/Dropdown Menu',
+  render: renderDropdownMenuPreview,
+  argTypes: dropdownMenuControls,
   args: {
-    ...menuDefaults,
+    ...dropdownMenuDefaults,
     noIcons: true
   },
   parameters: {
@@ -201,12 +201,12 @@ export default meta;
 
 export const Playground = {
   args: {
-    id: "mds-menu-5-story-2"
+    id: "mds-dropdown-menu-5-story-2"
   }
 };
 
 export const DocsPreview = {
-  render: renderDocsMenuPreview,
+  render: renderDocsDropdownMenuPreview,
   tags: ['!dev']
 };
 

@@ -1,0 +1,102 @@
+{#
+  Dropdown Menu data:
+  - id is the element id a trigger's aria-controls should reference.
+  - ariaLabel or ariaLabelledby provides the accessible menu label.
+  - noIcons hides all item icons and removes icon alignment padding.
+  - items accepts link or button menu entries.
+#}
+{% set dropdownMenuId = id|default(dropdownMenuDefaults.id) %}
+{% set dropdownMenuClassName = className|default(dropdownMenuDefaults.className) %}
+{% set dropdownMenuAriaLabel = ariaLabel|default(dropdownMenuDefaults.ariaLabel) %}
+{% set dropdownMenuAriaLabelledby = ariaLabelledby|default(dropdownMenuDefaults.ariaLabelledby) %}
+{% set dropdownMenuNoIcons = noIcons is same as(true) ? true : dropdownMenuDefaults.noIcons %}
+{% set dropdownMenuItems = items is iterable ? items : dropdownMenuDefaults.items %}
+{% set dropdownMenuClasses = ['mds-dropdown-menu'] %}
+
+{% if dropdownMenuNoIcons %}
+  {% set dropdownMenuClasses = dropdownMenuClasses|merge(['mds-dropdown-menu--no-icons']) %}
+{% endif %}
+
+{% if dropdownMenuClassName %}
+  {% set dropdownMenuClasses = dropdownMenuClasses|merge([dropdownMenuClassName]) %}
+{% endif %}
+
+<div
+  class="{{ dropdownMenuClasses|join(' ')|e }}"
+  role="menu"
+  data-mds-dropdown-menu
+  {% if dropdownMenuId %}
+    id="{{ dropdownMenuId|e }}"
+  {% endif -%}
+  {% if dropdownMenuAriaLabelledby %}
+    aria-labelledby="{{ dropdownMenuAriaLabelledby|e }}"
+  {% elseif dropdownMenuAriaLabel %}
+    aria-label="{{ dropdownMenuAriaLabel|e }}"
+  {% endif %}
+>
+  <ul class="mds-dropdown-menu__list">
+    {% for item in dropdownMenuItems %}
+      {% set itemType = item.type in dropdownMenuItemTypes ? item.type : dropdownMenuItemTypes[0] %}
+      {% set itemLabel = item.label|default('') %}
+      {% set itemHref = item.href|default('#') %}
+      {% set itemButtonType = item.buttonType in dropdownMenuButtonTypes ? item.buttonType : dropdownMenuButtonTypes[0] %}
+      {% set itemDisabled = item.disabled is same as(true) %}
+      {% set itemIconName = item.iconName in iconOptions.name ? item.iconName : '' %}
+      {% set itemIconWeight = item.iconWeight in iconOptions.weight ? item.iconWeight : iconDefaults.weight %}
+      {% set itemIconSize = item.iconSize in iconOptions.size ? item.iconSize : iconDefaults.size %}
+      {% set showItemIcon = not dropdownMenuNoIcons and itemIconName %}
+      {% set labelClasses = ['mds-dropdown-menu__label'] %}
+
+      {% if not dropdownMenuNoIcons and not showItemIcon %}
+        {% set labelClasses = labelClasses|merge(['mds-dropdown-menu__label--no-icon']) %}
+      {% endif %}
+
+      <li class="mds-dropdown-menu__item">
+        {% if itemType == 'button' %}
+          <button
+            type="{{ itemButtonType|e }}"
+            role="menuitem"
+            {% if itemDisabled %}
+              disabled
+            {% endif %}
+          >
+            <span class="{{ labelClasses|join(' ')|e }}">
+              {% if showItemIcon %}
+                <span class="mds-dropdown-menu__icon" aria-hidden="true">
+                  {%
+                    include 'icon.twig' with {
+                      name: itemIconName,
+                      size: itemIconSize,
+                      weight: itemIconWeight
+                    }
+                  %}
+                </span>
+              {% endif %}
+              <span class="mds-dropdown-menu__text">{{ itemLabel | e }}</span>
+            </span>
+          </button>
+        {% else %}
+          <a
+            href="{{ itemHref|e }}"
+            role="menuitem"
+          >
+            <span class="{{ labelClasses|join(' ')|e }}">
+              {% if showItemIcon %}
+                <span class="mds-dropdown-menu__icon" aria-hidden="true">
+                  {%
+                    include 'icon.twig' with {
+                      name: itemIconName,
+                      size: itemIconSize,
+                      weight: itemIconWeight
+                    }
+                  %}
+                </span>
+              {% endif %}
+              <span class="mds-dropdown-menu__text">{{ itemLabel | e }}</span>
+            </span>
+          </a>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</div>
