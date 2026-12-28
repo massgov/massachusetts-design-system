@@ -1,0 +1,36 @@
+{#
+  Switch data:
+  - checked supplies the initial on/off state; switch.js updates aria-checked on activation.
+  - Native button behavior supplies click, Space, and Enter activation without submitting a form.
+  - showLabel hides the label visually while preserving the accessible name.
+  - htmlAttributes applies native HTML, ARIA, and data attributes to the button.
+#}
+{% set switchText = text|default(switchDefaults.text) %}
+{% set switchChecked = checked|default(switchDefaults.checked) %}
+{% set switchDisabled = disabled|default(switchDefaults.disabled) %}
+{% set switchShowLabel = showLabel is defined ? showLabel : switchDefaults.showLabel %}
+{% set switchHtmlAttributes = htmlAttributes|default({}) %}
+{% set switchClassName = switchHtmlAttributes.class|default('') %}
+{% set switchClass = 'mds-switch' ~ (switchClassName ? ' ' ~ switchClassName : '') %}
+
+<button
+  class="{{ switchClass|e }}"
+  type="button"
+  role="switch"
+  aria-checked="{{ switchChecked ? 'true' : 'false' }}"
+  data-mds-switch
+  {% if switchDisabled %}
+    disabled
+  {% endif %}
+  {%
+    include 'shared/html-attributes.twig' with {
+      attributes: switchHtmlAttributes,
+      exclude: ['class', 'type', 'role', 'aria-checked', 'checked', 'disabled', 'data-mds-switch']
+    }
+  %}
+>
+  <span class="mds-switch__label{{ not switchShowLabel ? ' mds-switch__label--hidden' : '' }}">
+    {{- switchText | e -}}
+  </span>
+  <span class="mds-switch__track" aria-hidden="true"></span>
+</button>

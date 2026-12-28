@@ -1,0 +1,16 @@
+{# Content dividers are decorative and remain hidden from assistive technology. #}
+{% set contentDividerOrientation = orientation in contentDividerOptions.orientation ? orientation : contentDividerDefaults.orientation %}
+{% set contentDividerHtmlAttributes = htmlAttributes|default({}) %}
+{% set contentDividerClassName = contentDividerHtmlAttributes.class|default('') %}
+{% set contentDividerClass = 'mds-content-divider mds-content-divider--orientation-' ~ contentDividerOrientation|lower ~ (contentDividerClassName ? ' ' ~ contentDividerClassName : '') %}
+
+<hr
+  class="{{ contentDividerClass|e }}"
+  aria-hidden="true"
+  {%
+    include 'shared/html-attributes.twig' with {
+      attributes: contentDividerHtmlAttributes,
+      exclude: ['class', 'aria-hidden', 'role', 'aria-orientation', 'tabindex']
+    }
+  %}
+>
