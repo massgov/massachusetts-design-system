@@ -278,3 +278,16 @@
     max-width: 100%;
   }
 }
+
+#storybook-docs .mds-docs-status-table {
+  max-width: 632px;
+}
+
+#storybook-docs .mds-docs-status-scroll {
+  contain: inline-size;
+}
+
+#storybook-docs .mds-docs-status-table a {
+  color: var(--mds-interactive-brand-primary-mid);
+  text-decoration: underline;
+}
