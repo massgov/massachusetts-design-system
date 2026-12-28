@@ -1,0 +1,94 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import '@massds/mds-components/badge.css';
+import { renderBadge } from '../utils/component-renderers.js';
+
+<Meta title="Overview/Component Status" />
+
+# Component status
+
+Each Massachusetts Design System component has a status that tracks its development in Figma and in code.
+
+All components are created in the [Core Component Figma Library](https://www.figma.com/design/D5Ju48AoqIXmdCopPwBr6N/Core-Components?node-id=0-1), tested across a variety of use cases, then developed in partnership with design and accessibility reviewers.
+
+**Status definitions**
+
+- Ready - available for use in your digital project
+- Partial release - some of the variants available in Figma have been developed
+- In progress - to be included in the next release
+- To do - to be included in a future release
+- Planned - on the roadmap, not started
+
+export const badgeTypes = {
+  'Ready': 'Success',
+  'Partial release': 'Warning',
+  'In progress': 'Informative',
+  'To do': 'Neutral',
+  'Planned': 'Danger'
+};
+
+export const components = [
+  ['Accordion', 'Ready', 'In progress'],
+  ['Action Link', 'Ready', 'Ready', 'action-link'],
+  ['Badge', 'Ready', 'Ready', 'badge'],
+  ['Breadcrumb', 'Ready', 'Planned'],
+  ['Button', 'Ready', 'Ready', 'button'],
+  ['Cards', 'Ready', 'To do'],
+  ['Checkboxes', 'Ready', 'In progress'],
+  ['Chip', 'Ready', 'To do'],
+  ['Combobox', 'To do', 'To do'],
+  ['Content Divider', 'Ready', 'Ready', 'content-divider'],
+  ['Details Toggle', 'Ready', 'Ready', 'details-toggle'],
+  ['Dropdown Menu', 'Ready', 'Ready', 'dropdown-menu'],
+  ['Footer', 'Ready', 'Ready', 'footer'],
+  ['Icon Button', 'Ready', 'Ready', 'icon-button'],
+  ['Inline Link', 'Ready', 'Ready', 'inline-link'],
+  ['Inline Message', 'Ready', 'Ready', 'inline-message'],
+  ['Lists', 'Ready', 'In progress'],
+  ['Header Navigation', 'Ready', 'Ready'],
+  ['Side Navigation', 'To do', 'Planned'],
+  ['Modal', 'Ready', 'To do'],
+  ['Password Input', 'Ready', 'To do'],
+  ['Phone Input', 'Ready', 'Planned'],
+  ['Radio Buttons', 'Ready', 'In progress'],
+  ['Search', 'Ready', 'In progress'],
+  ['Select', 'Ready', 'In progress'],
+  ['Semantic Headings', 'Ready', 'Ready', 'semantic-headings'],
+  ['Site Header', 'Ready', 'Partial release', 'site-header'],
+  ['Site Wide Alert', 'Ready', 'Planned'],
+  ['State Banner', 'Ready', 'Ready', 'state-banner'],
+  ['Step Indicator', 'Ready', 'To do'],
+  ['Switch', 'Ready', 'Ready', 'switch'],
+  ['Table', 'Ready', 'To do'],
+  ['Tabs', 'Ready', 'To do'],
+  ['Text Area', 'Ready', 'In progress'],
+  ['Text Input', 'Ready', 'Ready'],
+  ['Utility Navigation', 'Ready', 'Planned', 'utility-navigation'],
+  ['Validation Summary', 'To do', 'To do']
+];
+
+<div className="mds-docs-reference-table-scroll mds-docs-status-scroll sb-unstyled" role="region" aria-label="Component status" tabIndex={0}>
+  <table className="mds-docs-reference-table mds-docs-status-table">
+    <thead>
+      <tr>
+        <th scope="col">Component</th>
+        <th scope="col">Figma library</th>
+        <th scope="col">Code resources</th>
+      </tr>
+    </thead>
+    <tbody>
+      {components.map(([name, figma, code, slug]) => (
+        <tr key={name}>
+          <td>{slug ? <a href={`?path=/docs/components-${slug}--overview`}>{name}</a> : name}</td>
+          <td dangerouslySetInnerHTML={{ __html: renderBadge({ text: figma, type: badgeTypes[figma] }) }} />
+          <td dangerouslySetInnerHTML={{ __html: renderBadge({ text: code, type: badgeTypes[code] }) }} />
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+---
+
+## Looking for a component that isn’t on our roadmap?
+
+Please [send us your feedback](https://www.mass.gov/forms/help-us-improve-our-storybook-resources) to help inform our priorities. We want to hear from you!
