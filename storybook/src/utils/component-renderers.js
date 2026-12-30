@@ -204,3 +204,4 @@ export const renderStateBanner = createComponentRenderer('state-banner', { iconS
 export const renderStateSeal = createComponentRenderer('state-seal');
 export const renderSwitch = createComponentRenderer('switch');
 export const renderUtilityNav = createComponentRenderer('utility-nav', { iconSvgMap });
+export const renderTextArea = createComponentRenderer('text-area', { iconSvgMap });

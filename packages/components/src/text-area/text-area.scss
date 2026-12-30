@@ -1,0 +1,37 @@
+@use "pkg:@massds/mds-styles/scss" as mixins;
+@use "../input-wrapper/input-wrapper";
+
+.mds-text-area {
+  @include mixins.box-sizing-reset;
+  @include mixins.text("caption-lg");
+  @include mixins.focus;
+
+  display: block;
+  width: var(--mds-text-area-width, 448px);
+  min-width: 0;
+  max-width: 100%;
+  min-height: 96px;
+  margin: 0;
+  padding: var(--mds-space-xs);
+  border: 1px solid var(--mds-border-brand-neutral-high);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-base-inverse);
+  color: var(--mds-content-brand-neutral-default);
+
+  &::placeholder {
+    color: var(--mds-content-brand-neutral-muted);
+    opacity: 1;
+  }
+
+  &[aria-invalid="true"] {
+    border-color: var(--mds-border-utility-danger-mid);
+  }
+
+  &:disabled {
+    border-color: var(--mds-border-brand-neutral-low);
+    background-color: var(--mds-interactive-brand-neutral-disabled);
+    color: var(--mds-content-brand-neutral-muted);
+    cursor: not-allowed;
+    opacity: 1;
+  }
+}
