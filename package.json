@@ -26,7 +26,8 @@
     "demo:styles": "npm run demo --workspace @massds/mds-styles",
     "storybook": "npm run storybook --workspace @massds/storybook",
     "watch:styles": "npm run watch --workspace @massds/mds-styles",
-    "watch:components": "npm run watch --workspace @massds/mds-components"
+    "watch:components": "npm run watch --workspace @massds/mds-components",
+    "chromatic": "npx chromatic --build-script-name=build:storybook"
   },
   "volta": {
     "node": "24.14.0",
