@@ -77,11 +77,18 @@ const config = {
         }
       }
     },
-    '@storybook/addon-a11y'
+    '@storybook/addon-a11y',
+    ...(process.env.NODE_ENV === 'development' ? ['@chromatic-com/storybook'] : [])
   ],
   framework: {
     name: '@storybook/html-vite',
     options: {}
+  },
+  build: {
+    test: {
+      // Page Layout imports an MDX module, so test builds still need addon-docs.
+      disabledAddons: []
+    }
   },
   docs: {
     autodocs: 'tag'
