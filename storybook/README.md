@@ -22,6 +22,28 @@ To create a static build locally, run:
 npm run build:storybook
 ```
 
+### Run Chromatic visual tests locally
+
+Run `npm run storybook` from the repository root. The Visual tests addon is
+available in the development server. Starting Storybook does not run a test.
+When you run visual tests, the addon sends a Storybook build to Chromatic's
+cloud and uses the selected account's snapshot allowance.
+
+1. Open [Button → Playground](http://127.0.0.1:6006/?path=/story/components-button--playground&addonPanel=chromaui%2Faddon-visual-tests%2Fpanel) and select **Visual tests** in the addons panel.
+2. Choose **Sign in with Chromatic**, then select or create a project. For
+   a trial, you can use an [unlinked project](https://docs.chromatic.com/docs/quickstart/).
+   The addon saves the project selection in `storybook/chromatic.config.json`,
+   which Git ignores. The panel uses your sign-in and needs no project token.
+3. Choose **Catch a UI change** or **Run visual tests** to establish a baseline.
+   The default run covers the published story definitions, including grouped
+   examples. Standalone MDX pages and unsaved changes in Controls are outside
+   that coverage.
+4. To try a diff, temporarily change `export const Playground = {};` in
+   `storybook/src/components/Button/button.stories.js` to
+   `export const Playground = { args: { disabled: true } };`. Save, rerun the
+   tests and inspect the highlighted change. Restore the original line and
+   rerun without accepting the temporary change.
+
 ## Deployment caching
 
 Dev, stage, and production use the same cache headers for root sites, branch
